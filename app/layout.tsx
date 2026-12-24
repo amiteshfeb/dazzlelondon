@@ -15,7 +15,7 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  title: 'Dazzle: Commercial & Office Cleaning | London · Est. 2011',
+  title: 'Commercial & Office Cleaning | London · Est. 2011',
   description:
     "London's most trusted commercial office cleaning company. Delivering consistently high standards to 500+ businesses across London since 2011.",
 };

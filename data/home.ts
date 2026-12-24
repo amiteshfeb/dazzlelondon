@@ -48,7 +48,7 @@ export function calculateCleaningEstimate(
 }
 
 export const HERO_DATA: HeroSectionData = {
-  badge: 'Dazzle: Commercial & Office Cleaning | London · Est. 2011',
+  badge: 'Commercial & Office Cleaning | London · Est. 2011',
   title: "London's most trusted commercial office cleaning company",
   lead: 'Delivering consistently high standards to 500+ businesses, with a secondary tier of workplace wellbeing solutions that improve the daily experience for your staff and visitors.',
   primaryCta: { label: 'Get a Free Quote', href: '#quote' },
