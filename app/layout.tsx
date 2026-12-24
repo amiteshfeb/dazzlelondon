@@ -15,9 +15,31 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  title: 'Commercial & Office Cleaning | London · Est. 2011',
+  metadataBase: new URL('https://dazzle.london'),
+  title: {
+    default: 'Dazzle: Commercial & Office Cleaning | London · Est. 2011',
+    template: '%s | Dazzle',
+  },
   description:
     "London's most trusted commercial office cleaning company. Delivering consistently high standards to 500+ businesses across London since 2011.",
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'Dazzle: Commercial & Office Cleaning | London · Est. 2011',
+    description:
+      "London's most trusted commercial office cleaning company. Delivering consistently high standards to 500+ businesses across London since 2011.",
+    url: '/',
+    siteName: 'Dazzle London',
+    locale: 'en_GB',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Dazzle: Commercial & Office Cleaning | London · Est. 2011',
+    description:
+      "London's most trusted commercial office cleaning company. Delivering consistently high standards to 500+ businesses across London since 2011.",
+  },
 };
 
 export default function RootLayout({
