@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import React from 'react';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import {
   CONTACT_INFO,
   FOOTER_COLUMNS,
@@ -48,7 +51,7 @@ export function Footer({
   return (
     <>
       {showSocialsBar && (
-        <div className="socials-bar">
+        <Reveal className="socials-bar" y={12} duration={0.45}>
           <div className="container socials-inner">
             <strong>Check Our Socials!</strong>
             <div className="social-links">
@@ -59,13 +62,13 @@ export function Footer({
               ))}
             </div>
           </div>
-        </div>
+        </Reveal>
       )}
 
       <footer className="site-footer">
         <div className="container">
-          <div className="footer-grid">
-            <div className="footer-brand">
+          <Stagger className="footer-grid" staggerDelay={0.06}>
+            <StaggerItem className="footer-brand" y={14}>
               <Link href="/">
                 <img src={FOOTER_META.logoSrc} alt={FOOTER_META.logoAlt} />
               </Link>
@@ -83,10 +86,10 @@ export function Footer({
                 {' · '}
                 <a href={CONTACT_INFO.emailHref}>{CONTACT_INFO.emailDisplay}</a>
               </p>
-            </div>
+            </StaggerItem>
 
             {columns.map((column) => (
-              <div key={column.title} className="footer-col">
+              <StaggerItem key={column.title} className="footer-col" y={14}>
                 <h4>{column.title}</h4>
                 <ul>
                   {column.links.map((link) => (
@@ -95,11 +98,11 @@ export function Footer({
                     </li>
                   ))}
                 </ul>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
 
-          <div className="footer-bottom">
+          <Reveal className="footer-bottom" y={10} delay={0.1}>
             <span>{FOOTER_META.copyright}</span>
             <div className="footer-legal">
               {FOOTER_META.legalLinks.map((link) => (
@@ -108,7 +111,7 @@ export function Footer({
                 </FooterNavLink>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </footer>
     </>

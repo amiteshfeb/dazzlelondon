@@ -1,11 +1,12 @@
 import { Button } from '@/components/common';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { SERVICES_DATA } from '@/data/home';
 
 export function ServicesSection() {
   return (
     <section className="section section--blush" id={SERVICES_DATA.id}>
       <div className="container">
-        <div className="services-header">
+        <Reveal className="services-header">
           <div className="services-title-wrap">
             <h2>{SERVICES_DATA.title}</h2>
             <img
@@ -22,11 +23,15 @@ export function ServicesSection() {
             />
           </div>
           <p className="services-subtitle">{SERVICES_DATA.subtitle}</p>
-        </div>
+        </Reveal>
 
-        <div className="services-grid">
+        <Stagger className="services-grid" staggerDelay={0.08}>
           {SERVICES_DATA.services.map((service) => (
-            <article key={service.id} className="service-card">
+            <StaggerItem
+              key={service.id}
+              className="service-card"
+              whileHover={{ y: -5 }}
+            >
               <div className="service-media">
                 <img src={service.imageSrc} alt={service.imageAlt} />
                 <span className="service-icon-badge" aria-hidden="true">
@@ -40,15 +45,15 @@ export function ServicesSection() {
                   {service.linkLabel}
                 </Button>
               </div>
-            </article>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
 
-        <div className="services-cta-wrap">
+        <Reveal className="services-cta-wrap" delay={0.1}>
           <Button variant="primary" href={SERVICES_DATA.ctaHref} showArrow>
             {SERVICES_DATA.ctaLabel}
           </Button>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

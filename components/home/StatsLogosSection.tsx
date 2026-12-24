@@ -1,21 +1,26 @@
+import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { STATS_LOGOS_DATA } from '@/data/home';
 
 export function StatsLogosSection() {
   return (
     <section className="section section--dark stats-section">
       <div className="container">
-        <div className="stats-logos-wrap">
+        <Reveal className="stats-logos-wrap">
           <h2>{STATS_LOGOS_DATA.title}</h2>
           <div className="logos-row">
             {STATS_LOGOS_DATA.logos.map((logo) => (
               <img key={logo.src} src={logo.src} alt={logo.alt} />
             ))}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="stats-cards-grid">
+        <Stagger className="stats-cards-grid" staggerDelay={0.08}>
           {STATS_LOGOS_DATA.stats.map((stat) => (
-            <div key={stat.id} className="stat-accent-card">
+            <StaggerItem
+              key={stat.id}
+              className="stat-accent-card"
+              whileHover={{ y: -4 }}
+            >
               <div className="stat-accent-bar" />
               <div
                 className={
@@ -30,9 +35,9 @@ export function StatsLogosSection() {
                 )}
               </div>
               <div className="stat-accent-desc">{stat.description}</div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

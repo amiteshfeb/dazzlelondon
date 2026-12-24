@@ -1,18 +1,19 @@
 import { Button } from '@/components/common';
+import { Reveal, Scroll3D, Stagger, StaggerItem } from '@/components/motion';
 import { TECH_PORTAL_DATA } from '@/data/home';
 
 export function TechPortalSection() {
   return (
     <section className="section section--plum" id={TECH_PORTAL_DATA.id}>
       <div className="container">
-        <div className="section-head">
+        <Reveal className="section-head">
           <span className="eyebrow">{TECH_PORTAL_DATA.eyebrow}</span>
           <h2>{TECH_PORTAL_DATA.title}</h2>
           <p>{TECH_PORTAL_DATA.description}</p>
-        </div>
+        </Reveal>
 
         <div className="portal-shell">
-          <div className="portal-window">
+          <Scroll3D className="portal-window" rotateX={10} y={40}>
             <div className="portal-top">
               <span className="portal-brand">{TECH_PORTAL_DATA.brandName}</span>
               <div className="portal-nav">
@@ -65,9 +66,9 @@ export function TechPortalSection() {
                 </table>
               </div>
             </div>
-          </div>
+          </Scroll3D>
 
-          <div className="phone-mock">
+          <Scroll3D className="phone-mock" rotateX={6} y={24}>
             <small className="phone-eyebrow">
               {TECH_PORTAL_DATA.phone.eyebrow}
             </small>
@@ -88,17 +89,17 @@ export function TechPortalSection() {
             <Button variant="primary" size="sm" fullWidth>
               {TECH_PORTAL_DATA.phone.ctaLabel}
             </Button>
-          </div>
+          </Scroll3D>
         </div>
 
-        <div className="tech-features">
+        <Stagger className="tech-features" staggerDelay={0.06}>
           {TECH_PORTAL_DATA.features.map((feat) => (
-            <div key={feat.label} className="tech-feat">
+            <StaggerItem key={feat.label} className="tech-feat">
               <img src={feat.iconSrc} alt="" aria-hidden="true" />
               <span>{feat.label}</span>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

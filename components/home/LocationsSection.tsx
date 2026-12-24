@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { LOCATIONS_DATA } from '@/data/home';
 
 export function LocationsSection() {
@@ -11,13 +12,13 @@ export function LocationsSection() {
   return (
     <section className="section section--alt" id={LOCATIONS_DATA.id}>
       <div className="container">
-        <div className="section-head">
+        <Reveal className="section-head">
           <span className="eyebrow">{LOCATIONS_DATA.eyebrow}</span>
           <h2>{LOCATIONS_DATA.title}</h2>
           <p>{LOCATIONS_DATA.description}</p>
-        </div>
+        </Reveal>
 
-        <div className="district-chips">
+        <Reveal className="district-chips" delay={0.08}>
           {LOCATIONS_DATA.districts.map((district) => {
             const isActive = activeArea === district.area;
             return (
@@ -33,23 +34,28 @@ export function LocationsSection() {
               </button>
             );
           })}
-        </div>
+        </Reveal>
 
-        <div className="districts-grid">
+        <Stagger className="districts-grid" staggerDelay={0.05}>
           {LOCATIONS_DATA.districts.map((district) => {
             const isActive = activeArea === district.area;
             return (
-              <div
+              <StaggerItem
                 key={district.area}
-                className={isActive ? 'district-card active' : 'district-card'}
-                data-area={district.area}
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.2 }}
               >
-                <h4>{district.name}</h4>
-                <p>{district.description}</p>
-              </div>
+                <div
+                  className={isActive ? 'district-card active' : 'district-card'}
+                  data-area={district.area}
+                >
+                  <h4>{district.name}</h4>
+                  <p>{district.description}</p>
+                </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

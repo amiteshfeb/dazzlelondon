@@ -1,7 +1,46 @@
+export type MegaMenuKey = 'services' | 'industries' | 'locations' | 'about';
+
 export interface NavItem {
   label: string;
   href: string;
   hasDropdown?: boolean;
+  megaMenuKey?: MegaMenuKey;
+}
+
+export interface MegaMenuLink {
+  label: string;
+  href: string;
+  description?: string;
+  imageSrc?: string;
+  badge?: string;
+}
+
+export interface MegaMenuCategory {
+  id: string;
+  label: string;
+  tagline: string;
+  imageSrc: string;
+  imageAlt: string;
+  links: MegaMenuLink[];
+}
+
+export interface MegaMenuLocationCard {
+  city: string;
+  region: string;
+  description: string;
+  href: string;
+  imageSrc: string;
+  imageAlt: string;
+  hq?: boolean;
+}
+
+export interface MegaMenuAboutCard {
+  label: string;
+  eyebrow: string;
+  description: string;
+  href: string;
+  imageSrc: string;
+  imageAlt: string;
 }
 
 export interface RatingItem {

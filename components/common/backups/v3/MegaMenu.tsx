@@ -1,0 +1,277 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+import {
+  ABOUT_MEGA_MENU,
+  CONTACT_INFO,
+  INDUSTRIES_MEGA_MENU,
+  LOCATIONS_MEGA_MENU,
+  SERVICES_MEGA_MENU,
+} from '@/data/navigation';
+import type { MegaMenuCategory, MegaMenuKey, MegaMenuLink } from '@/types/dazzle';
+
+export interface MegaMenuProps {
+  activeKey: MegaMenuKey | null;
+  onClose: () => void;
+  onMouseEnter: () => void;
+  onMouseLeave: () => void;
+}
+
+function ArrowIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3.5 8H12.5" />
+      <path d="M8.5 4L12.5 8L8.5 12" />
+    </svg>
+  );
+}
+
+interface CategoryExplorerProps {
+  categories: MegaMenuCategory[];
+  menuLabel: string;
+  ctaHref: string;
+  ctaLabel: string;
+  onClose: () => void;
+}
+
+function CategoryExplorer({
+  categories,
+  menuLabel,
+  ctaHref,
+  ctaLabel,
+  onClose,
+}: CategoryExplorerProps) {
+  const [activeCatId, setActiveCatId] = useState<string>(categories[0]?.id ?? '');
+  const [hoveredLink, setHoveredLink] = useState<MegaMenuLink | null>(null);
+
+  const activeCategory =
+    categories.find((cat) => cat.id === activeCatId) ?? categories[0];
+
+  if (!activeCategory) return null;
+
+  const previewImage = hoveredLink?.imageSrc ?? activeCategory.imageSrc;
+  const previewTitle = hoveredLink?.label ?? activeCategory.label;
+  const previewDesc = hoveredLink?.description ?? activeCategory.tagline;
+  const previewHref = hoveredLink?.href ?? ctaHref;
+
+  return (
+    <div className="mm-v3-explorer">
+      <div className="mm-v3-topbar" role="tablist" aria-label={`${menuLabel} categories`}>
+        {categories.map((cat) => {
+          const isActive = cat.id === activeCategory.id;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={isActive ? 'mm-v3-tab active' : 'mm-v3-tab'}
+              onMouseEnter={() => {
+                setActiveCatId(cat.id);
+                setHoveredLink(null);
+              }}
+              onFocus={() => {
+                setActiveCatId(cat.id);
+                setHoveredLink(null);
+              }}
+              onClick={() => {
+                setActiveCatId(cat.id);
+                setHoveredLink(null);
+              }}
+            >
+              <span>{cat.label}</span>
+              <span className="mm-v3-count">{cat.links.length}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mm-v3-body">
+        <div className="mm-v3-links-col">
+          <p className="mm-v3-tagline">{activeCategory.tagline}</p>
+          <ul className="mm-v3-links-grid">
+            {activeCategory.links.map((link) => (
+              <li key={`${activeCategory.id}-${link.label}`}>
+                <a
+                  href={link.href}
+                  className="mm-v3-link"
+                  onMouseEnter={() => setHoveredLink(link)}
+                  onFocus={() => setHoveredLink(link)}
+                  onClick={onClose}
+                >
+                  <span className="mm-v3-link-row">
+                    <span className="mm-v3-link-title">{link.label}</span>
+                    <span className="mm-link-arrow">
+                      <ArrowIcon />
+                    </span>
+                  </span>
+                  {link.description && (
+                    <span className="mm-v3-link-desc">{link.description}</span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <a href={previewHref} className="mm-v3-feature" onClick={onClose}>
+          <div className="mm-v3-feature-media">
+            <img
+              key={previewImage}
+              src={previewImage}
+              alt={previewTitle}
+            />
+          </div>
+          <div className="mm-v3-feature-body">
+            <h4>{previewTitle}</h4>
+            <p>{previewDesc}</p>
+            <span className="mm-v3-feature-cta">
+              {hoveredLink ? 'View service' : ctaLabel} <ArrowIcon />
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export function MegaMenu({
+  activeKey,
+  onClose,
+  onMouseEnter,
+  onMouseLeave,
+}: MegaMenuProps) {
+  if (!activeKey) return null;
+
+  return (
+    <div
+      className="mm-stage"
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      role="region"
+      aria-label="Mega menu"
+    >
+      <div className="container">
+        <div className="mm-panel" key={activeKey}>
+          {activeKey === 'services' && (
+            <CategoryExplorer
+              categories={SERVICES_MEGA_MENU}
+              menuLabel="Services"
+              ctaHref="/#quote"
+              ctaLabel="Get a free quote"
+              onClose={onClose}
+            />
+          )}
+
+          {activeKey === 'industries' && (
+            <CategoryExplorer
+              categories={INDUSTRIES_MEGA_MENU}
+              menuLabel="Industries"
+              ctaHref="/#quote"
+              ctaLabel="Tailored sector quote"
+              onClose={onClose}
+            />
+          )}
+
+          {activeKey === 'locations' && (
+            <div className="mm-locations">
+              <div className="mm-section-head">
+                <span className="mm-eyebrow">UK Coverage</span>
+                <p className="mm-tagline">
+                  Local operational hubs delivering consistent, Real Living Wage cleaning across major cities.
+                </p>
+              </div>
+              <div className="mm-locations-grid">
+                {LOCATIONS_MEGA_MENU.map((loc, index) => (
+                  <a
+                    key={loc.city}
+                    href={loc.href}
+                    className="mm-float-card"
+                    style={{ '--mm-i': index } as React.CSSProperties}
+                    onClick={onClose}
+                  >
+                    <div className="mm-float-media">
+                      <img src={loc.imageSrc} alt={loc.imageAlt} />
+                      {loc.hq && <span className="mm-hq-pill">HQ</span>}
+                    </div>
+                    <div className="mm-float-body">
+                      <span className="mm-float-eyebrow">{loc.region}</span>
+                      <div className="mm-float-title-row">
+                        <h4>{loc.city}</h4>
+                        <span className="mm-link-arrow">
+                          <ArrowIcon />
+                        </span>
+                      </div>
+                      <p>{loc.description}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeKey === 'about' && (
+            <div className="mm-about">
+              <div className="mm-section-head">
+                <span className="mm-eyebrow">Dazzle London</span>
+                <p className="mm-tagline">
+                  Award-winning workplace wellbeing partner driven by people, compliance and sustainability.
+                </p>
+              </div>
+              <div className="mm-about-grid">
+                {ABOUT_MEGA_MENU.map((card, index) => (
+                  <a
+                    key={card.label}
+                    href={card.href}
+                    className="mm-float-card"
+                    style={{ '--mm-i': index } as React.CSSProperties}
+                    onClick={onClose}
+                  >
+                    <div className="mm-float-media">
+                      <img src={card.imageSrc} alt={card.imageAlt} />
+                    </div>
+                    <div className="mm-float-body">
+                      <span className="mm-float-eyebrow">{card.eyebrow}</span>
+                      <div className="mm-float-title-row">
+                        <h4>{card.label}</h4>
+                        <span className="mm-link-arrow">
+                          <ArrowIcon />
+                        </span>
+                      </div>
+                      <p>{card.description}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mm-footer">
+            <span className="mm-footer-note">
+              Mobilisation in 7 working days or less · £10M insured
+            </span>
+            <div className="mm-footer-right">
+              <a href={CONTACT_INFO.phoneHref} className="mm-footer-phone">
+                {CONTACT_INFO.phoneDisplay}
+              </a>
+              <Link href="/#quote" className="mm-footer-cta" onClick={onClose}>
+                Request a site survey <ArrowIcon />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

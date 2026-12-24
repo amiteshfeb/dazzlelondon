@@ -1,7 +1,9 @@
 'use client';
 
+import { motion } from 'motion/react';
 import { useState } from 'react';
 import { Button } from '@/components/common';
+import { EASE_OUT, Reveal } from '@/components/motion';
 import {
   CALCULATOR_CONFIG,
   FULL_PRICING_DATA,
@@ -73,16 +75,18 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
             </div>
             <div className="days-grid" id="hero-days">
               {CALCULATOR_CONFIG.dayOptions.map((day) => (
-                <button
+                <motion.button
                   key={day}
                   type="button"
                   className={days === day ? 'day-btn active' : 'day-btn'}
                   data-days={day}
                   aria-pressed={days === day}
                   onClick={() => setDays(day)}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.12, ease: EASE_OUT }}
                 >
                   {day}
-                </button>
+                </motion.button>
               ))}
             </div>
           </div>
@@ -100,10 +104,17 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
               />{' '}
               {calculator.outputLabel}
             </small>
-            <div className="calc-price" id="hero-price">
+            <motion.div
+              className="calc-price"
+              id="hero-price"
+              key={estimate.formattedRange}
+              initial={{ opacity: 0.4, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, ease: EASE_OUT }}
+            >
               {estimate.formattedRange}{' '}
               <span className="calc-price-suffix">{calculator.perMonthSuffix}</span>
-            </div>
+            </motion.div>
             <p className="calc-note">{calculator.note}</p>
           </div>
           <Button
@@ -124,7 +135,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
     <section className="section section--blush" id={FULL_PRICING_DATA.id}>
       <div className="container">
         <div className="full-calc">
-          <div>
+          <Reveal x={-16} y={0}>
             <span className="eyebrow">{FULL_PRICING_DATA.eyebrow}</span>
             <h2>{FULL_PRICING_DATA.title}</h2>
             <p className="full-calc-sub">{FULL_PRICING_DATA.subtitle}</p>
@@ -158,16 +169,18 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
               </div>
               <div className="days-grid" id="full-days">
                 {CALCULATOR_CONFIG.dayOptions.map((day) => (
-                  <button
+                  <motion.button
                     key={day}
                     type="button"
                     className={days === day ? 'day-btn active' : 'day-btn'}
                     data-days={day}
                     aria-pressed={days === day}
                     onClick={() => setDays(day)}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ duration: 0.12, ease: EASE_OUT }}
                   >
                     {day}
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </div>
@@ -180,27 +193,36 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                 {CALCULATOR_CONFIG.extras.map((extra) => {
                   const active = selectedExtras.includes(extra.id);
                   return (
-                    <button
+                    <motion.button
                       key={extra.id}
                       type="button"
                       className={active ? 'extra-btn active' : 'extra-btn'}
                       data-extra={extra.cost}
                       aria-pressed={active}
                       onClick={() => toggleExtra(extra.id)}
+                      whileTap={{ scale: 0.96 }}
+                      transition={{ duration: 0.12, ease: EASE_OUT }}
                     >
                       {extra.label}
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="calc-output full-calc-output">
+          <Reveal className="calc-output full-calc-output" delay={0.1}>
             <small>{FULL_PRICING_DATA.outputLabel}</small>
-            <div className="calc-price" id="full-price">
+            <motion.div
+              className="calc-price"
+              id="full-price"
+              key={estimate.formattedRange}
+              initial={{ opacity: 0.4, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, ease: EASE_OUT }}
+            >
               {estimate.formattedRange}
-            </div>
+            </motion.div>
             <p className="calc-note">{FULL_PRICING_DATA.note}</p>
             <ul className="full-calc-bullets">
               {FULL_PRICING_DATA.bullets.map((bullet) => (
@@ -214,7 +236,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
             >
               {FULL_PRICING_DATA.ctaLabel}
             </Button>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

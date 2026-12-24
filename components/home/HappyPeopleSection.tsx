@@ -1,4 +1,5 @@
 import { Button } from '@/components/common';
+import { Reveal, Scroll3D, Stagger, StaggerItem } from '@/components/motion';
 import { HAPPY_PEOPLE_DATA } from '@/data/home';
 import type { HappyBenefitIconKey } from '@/types/dazzle';
 
@@ -115,7 +116,7 @@ export function HappyPeopleSection() {
       <div className="hp-soft-glow" aria-hidden="true" />
       <div className="hp-wrap">
         <div className="hp-grid">
-          <div className="hp-content">
+          <Reveal className="hp-content" y={18}>
             <h2>
               <span className="hp-title-main">{HAPPY_PEOPLE_DATA.titleMain}</span>
               {' '}
@@ -125,29 +126,32 @@ export function HappyPeopleSection() {
             </h2>
             <p className="hp-lead">{HAPPY_PEOPLE_DATA.lead}</p>
 
-            <div className="hp-benefits">
+            <Stagger className="hp-benefits" staggerDelay={0.06}>
               {HAPPY_PEOPLE_DATA.benefits.map((benefit) => (
-                <div key={benefit.id} className="hp-benefit-card">
+                <StaggerItem
+                  key={benefit.id}
+                  className="hp-benefit-card"
+                  whileHover={{ y: -3 }}
+                >
                   <span className="hp-benefit-icon">
                     <BenefitIcon iconKey={benefit.iconKey} />
                   </span>
                   <span className="hp-benefit-label">{benefit.label}</span>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
 
             <Button
               variant="primary"
               href={HAPPY_PEOPLE_DATA.ctaHref}
               showArrow
-              arrowSize={{ width: 12, height: 10.5 }}
               className="hp-cta"
             >
               {HAPPY_PEOPLE_DATA.ctaLabel}
             </Button>
-          </div>
+          </Reveal>
 
-          <div className="hp-media">
+          <Scroll3D className="hp-media" rotateX={7} y={28}>
             <div className="hp-star-glow" aria-hidden="true">
               <svg
                 width="420"
@@ -249,7 +253,7 @@ export function HappyPeopleSection() {
                 height={16}
               />
             </div>
-          </div>
+          </Scroll3D>
         </div>
       </div>
     </section>

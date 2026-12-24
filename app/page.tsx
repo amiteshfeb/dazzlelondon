@@ -1,5 +1,6 @@
 import '@/styles/home.css';
 import { Footer, Header } from '@/components/common';
+import { ScrollReveal } from '@/components/common/ScrollReveal';
 import {
   CaseStudiesSection,
   EsgSection,
@@ -44,6 +45,7 @@ export default function HomePage() {
         <QuoteSection />
       </main>
       <Footer />
+      <ScrollReveal />
     </>
   );
 }
