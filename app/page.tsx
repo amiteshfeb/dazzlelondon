@@ -1,0 +1,49 @@
+import '@/styles/home.css';
+import { Footer, Header } from '@/components/common';
+import {
+  CaseStudiesSection,
+  EsgSection,
+  FaqSection,
+  HappyPeopleSection,
+  HeroSection,
+  HowItWorksSection,
+  IndustriesSection,
+  InsightsSection,
+  LocationsSection,
+  PeopleSection,
+  PriceCalculator,
+  QuoteSection,
+  ReviewsSection,
+  ServicesSection,
+  StatsLogosSection,
+  TechPortalSection,
+  WhyDifferentSection,
+} from '@/components/home';
+
+export default function HomePage() {
+  return (
+    <>
+      <Header variant="overlay" />
+      <main id="top">
+        <HeroSection />
+        <EsgSection />
+        <StatsLogosSection />
+        <ServicesSection />
+        <TechPortalSection />
+        <WhyDifferentSection />
+        <HappyPeopleSection />
+        <PeopleSection />
+        <IndustriesSection />
+        <LocationsSection />
+        <CaseStudiesSection />
+        <HowItWorksSection />
+        <ReviewsSection />
+        <PriceCalculator mode="full" />
+        <FaqSection />
+        <InsightsSection />
+        <QuoteSection />
+      </main>
+      <Footer />
+    </>
+  );
+}
