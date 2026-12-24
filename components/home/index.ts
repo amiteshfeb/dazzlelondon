@@ -1,0 +1,18 @@
+export { HeroSection } from './HeroSection';
+export { PriceCalculator } from './PriceCalculator';
+export type { PriceCalculatorProps } from './PriceCalculator';
+export { EsgSection } from './EsgSection';
+export { StatsLogosSection } from './StatsLogosSection';
+export { ServicesSection } from './ServicesSection';
+export { TechPortalSection } from './TechPortalSection';
+export { WhyDifferentSection } from './WhyDifferentSection';
+export { HappyPeopleSection } from './HappyPeopleSection';
+export { PeopleSection } from './PeopleSection';
+export { IndustriesSection } from './IndustriesSection';
+export { LocationsSection } from './LocationsSection';
+export { CaseStudiesSection } from './CaseStudiesSection';
+export { HowItWorksSection } from './HowItWorksSection';
+export { ReviewsSection } from './ReviewsSection';
+export { FaqSection } from './FaqSection';
+export { InsightsSection } from './InsightsSection';
+export { QuoteSection } from './QuoteSection';

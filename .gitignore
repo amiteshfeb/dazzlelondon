@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Local environment files
+.env*.local
+
+.gsd
+.gsd/
+
+*.*md
+*.*MD

@@ -1,0 +1,690 @@
+import type {
+  CalculatorConfig,
+  CaseStudiesSectionData,
+  CleaningEstimate,
+  EsgSectionData,
+  FaqSectionData,
+  FullPricingSectionData,
+  HappyPeopleSectionData,
+  HeroSectionData,
+  HowItWorksSectionData,
+  IndustriesSectionData,
+  InsightsSectionData,
+  LocationsSectionData,
+  PeopleSectionData,
+  QuoteSectionData,
+  ReviewsSectionData,
+  ServicesSectionData,
+  StatsLogosSectionData,
+  TechPortalSectionData,
+  WhyDifferentSectionData,
+} from '@/types/dazzle';
+
+export const CALCULATOR_CONFIG: CalculatorConfig = {
+  minSize: 500,
+  maxSize: 50000,
+  stepSize: 500,
+  defaultSize: 3000,
+  defaultDays: 5,
+  dayOptions: [1, 2, 3, 4, 5, 6, 7],
+  extras: [
+    { id: 'consumables', label: 'Consumables', cost: 120 },
+    { id: 'sanitary', label: 'Sanitary bins', cost: 80 },
+    { id: 'windows', label: 'Windows', cost: 150 },
+    { id: 'carpets', label: 'Carpets', cost: 200 },
+  ],
+};
+
+export function calculateCleaningEstimate(
+  sizeSqFt: number,
+  daysPerWeek: number,
+  extrasTotal = 0
+): CleaningEstimate {
+  const base = (sizeSqFt / 3000) * (daysPerWeek / 5) * 955 + extrasTotal;
+  const low = Math.round((base * 0.9) / 10) * 10;
+  const high = Math.round((base * 1.1) / 10) * 10;
+  const formattedRange = `£${low.toLocaleString('en-GB')}–${high.toLocaleString('en-GB')}`;
+  return { low, high, formattedRange };
+}
+
+export const HERO_DATA: HeroSectionData = {
+  badge: 'Dazzle: Commercial & Office Cleaning | London · Est. 2011',
+  title: "London's most trusted commercial office cleaning company",
+  lead: 'Delivering consistently high standards to 500+ businesses, with a secondary tier of workplace wellbeing solutions that improve the daily experience for your staff and visitors.',
+  primaryCta: { label: 'Get a Free Quote', href: '#quote' },
+  secondaryCta: { label: 'Price my office', href: '#pricing' },
+  bgImage: { src: '/assets/img_1e766c26.webp', alt: 'Spotless modern London office' },
+  trustPills: [
+    '£10M insured',
+    'DBS-vetted teams',
+    'Mobilisation in 7 working days or less',
+    'Uniformed staff available',
+    '90-Day Performance Guarantee',
+    'ISO 9001 · 14001 · 45001 aligned',
+  ],
+  calculator: {
+    sizeLabel: 'Office size',
+    daysLabel: 'Visits per week',
+    outputLabel: 'Estimated cost',
+    perMonthSuffix: '/ month',
+    note: 'Estimate only. Your fixed quote follows a free site survey.',
+    ctaLabel: 'Get my fixed quote',
+    ctaHref: '#quote',
+  },
+};
+
+export const ESG_DATA: EsgSectionData = {
+  eyebrow: 'ESG & Compliance',
+  title: 'Does your business require ESG-compliant suppliers?',
+  description:
+    "Dazzle meets the environmental, social and governance requirements of London's leading corporates, financial institutions, and professional services firms. View our full ESG framework, B Corp progress, and supply chain compliance documentation.",
+  ctaLabel: 'View Our ESG',
+  ctaHref: '#quote',
+  cards: [
+    {
+      id: 'safecontractor',
+      imageSrc: '/assets/img_ccdb713d.webp',
+      imageAlt: 'SafeContractor Gold',
+      title: 'SafeContractor Gold',
+      description: 'Highest H&S accreditation level in the sector',
+    },
+    {
+      id: 'ecologi',
+      imageSrc: '/assets/img_f2655351.webp',
+      imageAlt: 'Ecologi Partner',
+      title: 'Ecologi Partner',
+      description: 'Carbon-offset cleaning operations, London-wide',
+    },
+    {
+      id: 'living-wage',
+      imageSrc: '/assets/img_9a09b54a.webp',
+      imageAlt: 'Real Living Wage',
+      title: 'Real Living Wage',
+      description: 'Accredited employer · every operative, every site',
+    },
+    {
+      id: 'ev-fleet',
+      imageSrc: '/assets/img_68d02747.webp',
+      imageAlt: '100% EV Fleet',
+      title: '100% EV Fleet',
+      description: 'Electric vehicles across all London operations',
+    },
+    {
+      id: 'b-corp',
+      imageSrc: '/assets/img_5f3580b5.webp',
+      imageAlt: 'B Corp Pending',
+      title: 'B Corp Pending',
+      description: 'Certified to the highest ethical business standards',
+    },
+    {
+      id: 'insured',
+      metricText: '£10M',
+      title: '£10M insured',
+      description: '£10 million public liability insurance',
+    },
+  ],
+};
+
+export const STATS_LOGOS_DATA: StatsLogosSectionData = {
+  title: 'Trusted by 500+ clients including',
+  logos: [
+    { src: '/assets/img_115a6ec3.webp', alt: 'Vodafone' },
+    { src: '/assets/img_71a23c9d.webp', alt: 'Lacoste' },
+    { src: '/assets/img_7e6f6363.webp', alt: 'Wayfair' },
+    { src: '/assets/img_b6ffa2ab.webp', alt: 'Client logo' },
+    { src: '/assets/img_daafd0bf.webp', alt: 'Bolt' },
+    { src: '/assets/img_737ab7ce.webp', alt: 'Client logo' },
+    { src: '/assets/img_7fc69352.webp', alt: 'Client logo' },
+  ],
+  stats: [
+    {
+      id: 'businesses',
+      value: '500',
+      suffix: '+',
+      description: 'Businesses served across London & UK-wide',
+    },
+    {
+      id: 'operatives',
+      value: '375',
+      suffix: '+',
+      description: 'Trained cleaning operatives',
+    },
+    {
+      id: 'coverage',
+      value: 'UK',
+      accentOnly: true,
+      description: 'London HQ · operating nationwide',
+    },
+    {
+      id: 'heritage',
+      value: '14',
+      suffix: 'yr',
+      description: 'Trading since 2011',
+    },
+  ],
+};
+
+export const SERVICES_DATA: ServicesSectionData = {
+  id: 'services',
+  title: 'Commercial & office cleaning services across London',
+  subtitle:
+    'A fully managed suite of cleaning services — tailored to your building type, sector, and schedule. One supplier. One account manager. Zero guesswork.',
+  services: [
+    {
+      id: 'office-cleaning',
+      title: 'Office Cleaning',
+      description:
+        'Daily, weekly, and bespoke contract office cleaning for London businesses of all sizes. Desks, washrooms, kitchens, meeting rooms, and communal areas covered as standard. Out-of-hours available.',
+      imageSrc: '/assets/img_ac330fe7.webp',
+      imageAlt: 'Office Cleaning',
+      iconSrc: '/assets/figma-svc-office.svg',
+      href: '#quote',
+      linkLabel: 'Learn More',
+    },
+    {
+      id: 'commercial-cleaning',
+      title: 'Commercial Cleaning',
+      description:
+        'Contract cleaning for retail spaces, showrooms, gyms, schools, cinemas, museums, and high-footfall commercial environments across London and the UK. Sector-trained teams.',
+      imageSrc: '/assets/img_7366beac.webp',
+      imageAlt: 'Commercial Cleaning',
+      iconSrc: '/assets/figma-svc-commercial.svg',
+      href: '#quote',
+      linkLabel: 'Learn More',
+    },
+    {
+      id: 'daytime-porters',
+      title: 'Daytime Cleaning & Porters',
+      description:
+        'Daytime operatives and dedicated porters to maintain standards throughout the working day — ideal for high-traffic offices, co-working spaces, and premium reception areas.',
+      imageSrc: '/assets/img_ace02cdc.webp',
+      imageAlt: 'Daytime Cleaning & Porters',
+      iconSrc: '/assets/figma-svc-daytime.svg',
+      href: '#quote',
+      linkLabel: 'Learn More',
+    },
+    {
+      id: 'communal-block',
+      title: 'Communal & Block Cleaning',
+      description:
+        'Flexible waste collection and recycling services designed for offices, commercial buildings and multi-site businesses.',
+      imageSrc: '/assets/img_06b49aa2.webp',
+      imageAlt: 'Communal & Block Cleaning',
+      iconSrc: '/assets/figma-svc-communal.svg',
+      href: '#quote',
+      linkLabel: 'Learn More',
+    },
+    {
+      id: 'washroom-consumables',
+      title: 'Washroom & Consumables Management',
+      description:
+        'Fully managed washroom hygiene and consumables supply – toilet tissue, hand soap, sanitisers, and dispensers kept stocked automatically.',
+      imageSrc: '/assets/img_1cc35105.webp',
+      imageAlt: 'Washroom & Consumables Management',
+      iconSrc: '/assets/figma-svc-washroom.svg',
+      href: '#quote',
+      linkLabel: 'Learn More',
+    },
+    {
+      id: 'window-specialist',
+      title: 'Window & Specialist Cleaning',
+      description:
+        'Internal and external window cleaning, hard floor restoration, carpet cleaning, and high-level cleaning for commercial premises.',
+      imageSrc: '/assets/img_8f378603.webp',
+      imageAlt: 'Window & Specialist Cleaning',
+      iconSrc: '/assets/figma-svc-window.svg',
+      href: '#quote',
+      linkLabel: 'Learn More',
+    },
+  ],
+  ctaLabel: 'Get a Free Quote',
+  ctaHref: '#quote',
+};
+
+export const TECH_PORTAL_DATA: TechPortalSectionData = {
+  id: 'why-us',
+  eyebrow: 'Why choose Dazzle',
+  title: 'Proprietary technology & operations',
+  description:
+    'We run our national cleaning operation on a bespoke technology stack — real-time time and attendance, digital audit trails, and client dashboards.',
+  brandName: 'dazzle',
+  navTabs: ['Dashboard', 'Sites', 'Check-ins', 'Reports'],
+  activeTab: 'Dashboard',
+  liveLabel: 'Tonight · Live',
+  kpis: [
+    { label: 'Operatives checked in', value: '6 / 6' },
+    { label: 'Floors signed off', value: '6 / 6' },
+    { label: 'Audit score', value: '98%' },
+  ],
+  rows: [
+    { site: '[Client] · Shoreditch office', checkedIn: '21:02', checkedOut: '05:48', status: 'Completed' },
+    { site: '[Client] · Canary Wharf', checkedIn: '20:45', checkedOut: '05:30', status: 'Completed' },
+    { site: '[Client] · Mayfair', checkedIn: '21:15', checkedOut: '05:55', status: 'Completed' },
+    { site: '[Client] · Holborn', checkedIn: '20:58', checkedOut: '05:41', status: 'Completed' },
+    { site: "[Client] · King's Cross", checkedIn: '21:10', checkedOut: '06:02', status: 'Completed' },
+  ],
+  phone: {
+    eyebrow: 'Check-in',
+    time: '21:02',
+    site: '[Client] · Shoreditch office',
+    badge: 'On site · GPS verified',
+    statusLabel: 'Status',
+    statusValue: 'Checked in',
+    teamMeta: '21:02 · Team of 6',
+    ctaLabel: 'Check out',
+  },
+  features: [
+    { iconSrc: '/assets/figma-tech-phone.svg', label: 'Check-in / check-out app' },
+    { iconSrc: '/assets/figma-tech-gps.svg', label: 'GPS time & attendance' },
+    { iconSrc: '/assets/figma-tech-dash.svg', label: 'Live client dashboard' },
+  ],
+};
+
+export const WHY_DIFFERENT_DATA: WhyDifferentSectionData = {
+  title: 'How we deliver commercial cleaning in London differently',
+  lead: 'At Dazzle, we set the standard for what commercial cleaning in London should look like — technology-led, fully accountable, sustainability-first, and built around genuine workplace wellbeing.',
+  imageSrc: '/assets/img_cd1f073a.webp',
+  imageAlt: 'Dazzle cleaning operative',
+  items: [
+    {
+      iconSrc: '/assets/figma-why-1.svg',
+      title: 'Proprietary technology & operations',
+      description:
+        'We run our national cleaning operation on a bespoke technology stack — real-time time and attendance, digital audit trails, and client dashboards.',
+    },
+    {
+      iconSrc: '/assets/figma-why-2.svg',
+      title: 'Real Living Wage, always',
+      description:
+        'A cleaner workplace is a healthier, more productive one. Dazzle was built around the belief that cleaning and workplace wellbeing are inseparable.',
+    },
+    {
+      iconSrc: '/assets/figma-why-3.svg',
+      title: 'Workplace wellbeing, not just cleaning',
+      description:
+        'Dazzle helps businesses create healthier workplaces through fresh fruit boxes, healthy snacks, office yoga and meditation—keeping teams happier, healthier and more productive.',
+    },
+    {
+      iconSrc: '/assets/figma-why-4.svg',
+      title: 'Full transparency, no surprises',
+      description:
+        'Every member of our cleaning team is paid the Real Living Wage — not because we have to, but because well-paid staff deliver better results.',
+    },
+    {
+      iconSrc: '/assets/figma-why-5.svg',
+      title: 'Genuinely sustainable operations',
+      description:
+        'Dedicated account manager. On-the-ground supervisors. Central ops team available 24/7. Real-time attendance tracking at every London site.',
+    },
+    {
+      iconSrc: '/assets/figma-why-6.svg',
+      title: 'Compliance, accreditations & insurance',
+      description:
+        'SafeContractor Gold Partnership accreditation — the highest H&S compliance standard, required by many London procurement teams.',
+    },
+  ],
+};
+
+export const HAPPY_PEOPLE_DATA: HappyPeopleSectionData = {
+  titleMain: 'Happy people.',
+  titleAccent: 'Spotless workplaces.',
+  lead: 'We invest in our cleaners through fair pay, ongoing training and genuine support. The result? A motivated team you can rely on, day in, day out.',
+  ctaLabel: 'Get your free quote',
+  ctaHref: '#quote',
+  imageSrc: '/assets/img_10ffedfd.webp',
+  imageAlt: 'Dazzle team members',
+  benefits: [
+    { id: 'pay', label: 'Competitive pay', iconKey: 'pay' },
+    { id: 'holidays', label: 'Paid holidays', iconKey: 'holidays' },
+    { id: 'sick', label: 'Sick pay', iconKey: 'sick' },
+    { id: 'training', label: 'Professional training', iconKey: 'training' },
+    { id: 'rewards', label: 'Staff rewards', iconKey: 'rewards' },
+    { id: 'wellbeing', label: 'Wellbeing support', iconKey: 'wellbeing' },
+  ],
+};
+
+export const PEOPLE_DATA: PeopleSectionData = {
+  id: 'people',
+  eyebrow: 'Leadership & Ops',
+  title: 'Our people',
+  people: [
+    { imageSrc: '/assets/img_48416308.webp', imageAlt: 'Team member', role: '[Job title]', name: '[Name]' },
+    { imageSrc: '/assets/img_48067c86.webp', imageAlt: 'Team member', role: '[Job title]', name: '[Name]' },
+    { imageSrc: '/assets/img_095a2294.webp', imageAlt: 'Team member', role: '[Job title]', name: '[Name]' },
+    {
+      imageSrc: '/assets/img_f6adba87.webp',
+      imageAlt: 'Team member',
+      role: '[Job title]',
+      name: '[Name]',
+      featured: true,
+    },
+    { imageSrc: '/assets/img_72023927.webp', imageAlt: 'Team member', role: '[Job title]', name: '[Name]' },
+    { imageSrc: '/assets/img_e5f38870.webp', imageAlt: 'Team member', role: '[Job title]', name: '[Name]' },
+    { imageSrc: '/assets/img_48653057.webp', imageAlt: 'Team member', role: '[Job title]', name: '[Name]' },
+  ],
+};
+
+export const INDUSTRIES_DATA: IndustriesSectionData = {
+  id: 'industries',
+  eyebrow: 'Industry sectors',
+  title: 'Sector-specialist cleaning for every London industry',
+  description:
+    'Every sector has different standards, compliance requirements, and occupancy patterns. Our teams are trained specifically for the environment they clean — not sent in with a generic checklist.',
+  industries: [
+    { title: 'Corporate Offices', imageSrc: '/assets/img_8a2448d7.webp', imageAlt: 'Corporate Offices', href: '#quote' },
+    { title: 'Financial Services', imageSrc: '/assets/img_7cbbe398.webp', imageAlt: 'Financial Services', href: '#quote' },
+    {
+      title: 'Technology & AI Companies',
+      imageSrc: '/assets/img_6af07208.webp',
+      imageAlt: 'Technology & AI Companies',
+      href: '#quote',
+    },
+    {
+      title: 'Law Firms & Legal Services',
+      imageSrc: '/assets/img_52c4f188.webp',
+      imageAlt: 'Law Firms & Legal Services',
+      href: '#quote',
+    },
+    {
+      title: 'Education & Schools',
+      imageSrc: '/assets/img_fde9dfad.webp',
+      imageAlt: 'Education & Schools',
+      href: '#quote',
+    },
+    {
+      title: 'Luxury Retail & Fashion',
+      imageSrc: '/assets/img_66b6f9d9.webp',
+      imageAlt: 'Luxury Retail & Fashion',
+      href: '#quote',
+    },
+  ],
+  ctaLabel: 'Get a Free Quote',
+  ctaHref: '#quote',
+};
+
+export const LOCATIONS_DATA: LocationsSectionData = {
+  id: 'locations',
+  eyebrow: 'Where we work',
+  title: 'Commercial cleaning across every London district',
+  description:
+    'London-headquartered and London-focused. Dedicated local teams, area supervisors, and account managers for each district — with national coverage for multi-site clients.',
+  defaultArea: 'city',
+  districts: [
+    {
+      area: 'city',
+      name: 'City of London',
+      description: 'Financial district & Square Mile offices — Moorgate, Liverpool Street, Bank',
+    },
+    {
+      area: 'shoreditch',
+      name: 'Shoreditch & Old Street',
+      description: 'Tech companies, creative agencies, studios, co-working spaces',
+    },
+    {
+      area: 'westend',
+      name: 'West End & Mayfair',
+      description: 'Luxury retail, flagship stores, corporate offices — W1 & WC2',
+    },
+    {
+      area: 'canary',
+      name: 'Canary Wharf & Docklands',
+      description: 'Financial services, managed towers, large-scale commercial buildings',
+    },
+    {
+      area: 'south',
+      name: 'South London & Victoria',
+      description: 'Vauxhall, Nine Elms, Victoria, Bermondsey, London Bridge — SE1 & SW1',
+    },
+    {
+      area: 'holborn',
+      name: 'Holborn & Midtown',
+      description: 'Law firms, professional services, WC1 & WC2 corporate offices',
+    },
+    {
+      area: 'kingscross',
+      name: "King's Cross & Euston",
+      description: 'Corporate HQs, Google campus, co-working — N1C & NW1',
+    },
+    {
+      area: 'stratford',
+      name: 'Stratford & East London',
+      description: 'E15, E20, Westfield & Olympic Park commercial estates',
+    },
+  ],
+};
+
+export const CASE_STUDIES_DATA: CaseStudiesSectionData = {
+  eyebrow: 'Case studies',
+  title: 'Proven results across London',
+  cases: [
+    {
+      imageSrc: '/assets/img_22d8bf72.webp',
+      imageAlt: 'Case study',
+      icon: '🏢',
+      clientType: '[Client type]',
+      area: '[Area]',
+      size: '[Size]',
+      frequency: '[Frequency]',
+      duration: '[Length of time]',
+      quote: '[One result or short client quote. Room for around two to three lines of text.]',
+    },
+    {
+      imageSrc: '/assets/img_0cca2db2.webp',
+      imageAlt: 'Case study',
+      icon: '🏢',
+      clientType: '[Client type]',
+      area: '[Area]',
+      size: '[Size]',
+      frequency: '[Frequency]',
+      duration: '[Length of time]',
+      quote: '[One result or short client quote. Room for around two to three lines of text.]',
+    },
+    {
+      imageSrc: '/assets/img_61927826.webp',
+      imageAlt: 'Case study',
+      icon: '🏢',
+      clientType: '[Client type]',
+      area: '[Area]',
+      size: '[Size]',
+      frequency: '[Frequency]',
+      duration: '[Length of time]',
+      quote: '[One result or short client quote. Room for around two to three lines of text.]',
+    },
+  ],
+};
+
+export const HOW_IT_WORKS_DATA: HowItWorksSectionData = {
+  eyebrow: 'How it works',
+  title: 'From quote to first clean in 7 working days or less',
+  steps: [
+    {
+      num: '01',
+      title: 'Request a quote',
+      description:
+        "Complete our quick quote form. It takes less than 10 seconds, and we'll come back to you with a free monthly quote.",
+    },
+    {
+      num: '02',
+      title: 'Free site survey',
+      description:
+        'Where required, we can visit your premises to understand your building, sector and schedule.',
+    },
+    {
+      num: '03',
+      title: 'Fixed, itemised quote',
+      description: 'A written cleaning specification and a fixed, itemised quote. No hidden fees.',
+    },
+    {
+      num: '04',
+      title: 'Start in 7 working days or less',
+      description:
+        'Our Governance and Operations teams mobilise your service, and your named Account Manager stays your single point of contact.',
+    },
+  ],
+  guarantees: [
+    { value: '90-Day', label: 'Performance Guarantee' },
+    { value: '7 days', label: 'from quote to first clean' },
+    { value: '30 minutes', label: 'to respond to your quote request' },
+  ],
+};
+
+export const REVIEWS_DATA: ReviewsSectionData = {
+  eyebrow: 'Client reviews',
+  title: 'What London businesses say about Dazzle',
+  badges: [
+    { score: '4.8', starsColor: '#fbbf24', caption: 'Excellent · 108 reviews · Google' },
+    { score: '4.9', starsColor: '#00b67a', caption: 'Excellent on Trustpilot · Verified' },
+  ],
+  reviews: [
+    {
+      avatar: 'F',
+      author: 'Four Seasons Hotel',
+      quote: 'Five-star standards from a five-star partner. Immaculate presentation, every single day.',
+    },
+    {
+      avatar: 'N',
+      author: 'NHS',
+      quote:
+        'Dazzle meet the rigorous hygiene standards our environment requires, with trained, DBS-checked staff and meticulous reporting.',
+    },
+    {
+      avatar: 'P',
+      author: 'Panasonic UK',
+      quote:
+        'Efficient, eco-conscious and utterly reliable. Dazzle’s EV fleet and Living Wage ethos align perfectly with our values.',
+    },
+  ],
+};
+
+export const FULL_PRICING_DATA: FullPricingSectionData = {
+  id: 'pricing',
+  eyebrow: 'Instant estimate',
+  title: 'What will your office cleaning cost?',
+  subtitle: 'Free monthly estimate. No contact details needed.',
+  sizeLabel: 'Office size',
+  minLabel: '500 sq ft',
+  maxLabel: '50,000 sq ft',
+  daysLabel: 'Visits per week',
+  extrasLabel: 'Extras',
+  outputLabel: 'Estimated monthly cost',
+  note: 'Estimate only. Your fixed quote follows a free site survey.',
+  bullets: [
+    '✓ Transparent, itemised pricing — no hidden fees',
+    '✓ Mobilisation in 7 working days or less',
+  ],
+  ctaLabel: 'Get a Free Quote',
+  ctaHref: '#quote',
+};
+
+export const FAQ_DATA: FaqSectionData = {
+  id: 'faq',
+  eyebrow: 'FAQ',
+  title: 'Questions about commercial cleaning companies in London',
+  description:
+    'Everything facilities managers and office managers ask before appointing a commercial or office cleaning company in London.',
+  items: [
+    {
+      question: 'What is included in a commercial cleaning contract in London?',
+      answer:
+        'A commercial cleaning contract in London typically covers routine daily or weekly cleaning of all workspaces — desks, floors, kitchens, washrooms, meeting rooms, and communal areas. At Dazzle, every contract is bespoke and includes a dedicated account manager, real-time attendance tracking, on-site supervision, and a clearly defined task schedule. Additional services such as window cleaning, carpet cleaning, deep cleans, daytime porter cover, and consumables management can be added to create a fully managed facilities solution under one contract.',
+    },
+    {
+      question: 'What is the difference between office cleaning and commercial cleaning in London?',
+      answer:
+        'Office cleaning focuses on workspaces such as desks, kitchens, meeting rooms, and washrooms. Commercial cleaning encompasses a broader range of premises including retail stores, gyms, schools, medical facilities, and high-footfall venues.',
+    },
+    {
+      question: 'How much does commercial cleaning cost in London?',
+      answer:
+        'Costs depend on square footage, visit frequency, sector requirements, and any specialist extras. Use our interactive calculator above for an instant monthly estimate before requesting a fixed, itemised quote.',
+    },
+    {
+      question: 'Do you offer daily office cleaning in London?',
+      answer:
+        'Yes — from 1 to 7 days per week, including out-of-hours evening, early morning, and weekend cleaning schedules.',
+    },
+    {
+      question: 'Can office cleaning be carried out during working hours?',
+      answer:
+        'Yes. Our daytime operatives and dedicated porters maintain standards throughout the working day with minimal disruption.',
+    },
+    {
+      question: 'What accreditations should a London commercial cleaning company hold?',
+      answer:
+        'Look for SafeContractor Gold, Real Living Wage accreditation, ISO 9001/14001/45001 alignment, and at least £10M public liability insurance — all held by Dazzle.',
+    },
+    {
+      question: 'How quickly can you start a new office cleaning contract in London?',
+      answer:
+        'Our Governance and Operations teams can mobilise most new London contracts in 7 working days or less.',
+    },
+    {
+      question: 'Is Dazzle a Real Living Wage employer?',
+      answer: 'Yes. Every member of our cleaning team is paid the Real Living Wage across every site we serve.',
+    },
+  ],
+};
+
+export const INSIGHTS_DATA: InsightsSectionData = {
+  id: 'insights',
+  title: 'Insights & ideas',
+  ctaLabel: 'View all blogs',
+  ctaHref: '#insights',
+  posts: [
+    {
+      imageSrc: '/assets/img_e88a280c.webp',
+      imageAlt: 'Retail Cleaning',
+      date: 'December 2, 2026',
+      title: 'Retail Cleaning: How to Maintain a Clean, Welcoming and Professional Store',
+      excerpt:
+        'A clean retail environment is essential for creating a positive customer experience. Retail cleaning helps businesses maintain attractive premises, protect their products, and support staff wellbeing.',
+    },
+    {
+      imageSrc: '/assets/img_b5305c4d.webp',
+      imageAlt: 'How Often Should an Office Be Cleaned',
+      date: 'November 3, 2026',
+      title: 'How Often Should an Office Be Cleaned? A London Guide',
+      excerpt:
+        'Ask ten facilities managers how often their office should be cleaned and you’ll get ten different replies. The honest answer is it is contingent upon your footfall and occupancy.',
+    },
+    {
+      imageSrc: '/assets/img_416626e6.webp',
+      imageAlt: 'Office Cleaning Cost London',
+      date: 'October 7, 2026',
+      title: 'How Much Does Office Cleaning Cost in London? A 2026 Pricing Guide',
+      excerpt:
+        'If you’re researching office cleaning costs in London, one of the first questions you’ll probably ask is: How much should I actually expect to pay?',
+    },
+  ],
+};
+
+export const QUOTE_DATA: QuoteSectionData = {
+  id: 'quote',
+  eyebrow: 'Quotes responded to within 30 minutes',
+  title: "Get a free quote from London's leading commercial cleaning company",
+  description:
+    "Tell us about your premises and we'll come back within 30 minutes with a transparent, tailored quote. No pushy sales calls. No hidden charges.",
+  phoneDisplay: '020 3551 9997',
+  phoneHref: 'tel:02035519997',
+  emailDisplay: 'hello@dazzle.london',
+  emailHref: 'mailto:hello@dazzle.london',
+  formTitle: 'Request your free quote',
+  formSubtitle: 'No spam. No hard sell. Just a clear, honest quote from our London team.',
+  serviceOptions: [
+    'Office Cleaning',
+    'Commercial Cleaning',
+    'Daytime Cleaning & Porters',
+    'Communal & Block Cleaning',
+    'Washroom & Consumables',
+    'Window & Specialist Cleaning',
+  ],
+  submitLabel: 'Get a Free Quote',
+  successMessage: 'Thank you! Our London team will respond within 30 minutes.',
+  proofs: [
+    { stars: '★★★★★', starsColor: '#fbbf24', value: '4.8', valueSuffix: '/5', label: '108 Google reviews' },
+    { stars: '★★★★★', starsColor: '#34d399', value: '4.9', valueSuffix: '/5', label: 'Trustpilot rating' },
+    { value: '500+', label: 'London businesses served' },
+    { valuePrefix: 'Est.', value: '2011', label: '14+ years in London' },
+    { value: '30', valueSuffix: 'mins', label: 'Quote response time' },
+  ],
+};
