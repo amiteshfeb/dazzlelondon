@@ -1,8 +1,30 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { LOCATIONS_DATA } from '@/data/home';
+
+function CardArrowSvg() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 18 18"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M3.75 9H14.25M9.75 4.5L14.25 9L9.75 13.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export function LocationsSection() {
   const [activeArea, setActiveArea] = useState<string>(
@@ -16,6 +38,11 @@ export function LocationsSection() {
           <span className="eyebrow">{LOCATIONS_DATA.eyebrow}</span>
           <h2>{LOCATIONS_DATA.title}</h2>
           <p>{LOCATIONS_DATA.description}</p>
+          <div className="locations-cta-wrap">
+            <Link href="/locations" className="card-link">
+              View all locations <CardArrowSvg />
+            </Link>
+          </div>
         </Reveal>
 
         <Reveal className="district-chips" delay={0.08}>
@@ -51,6 +78,12 @@ export function LocationsSection() {
                 >
                   <h4>{district.name}</h4>
                   <p>{district.description}</p>
+                  <Link
+                    href={`/locations/${district.slug}`}
+                    className="card-link"
+                  >
+                    Explore area <CardArrowSvg />
+                  </Link>
                 </div>
               </StaggerItem>
             );

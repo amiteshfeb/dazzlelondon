@@ -760,7 +760,11 @@
 }
 
 .services-cta-wrap {
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
   margin-top: 44px;
 }
 
@@ -1588,7 +1592,14 @@
   gap: 18px;
 }
 
+.locations-cta-wrap {
+  margin-top: 12px;
+}
+
 .district-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: 22px;
   border-radius: var(--radius-md);
   background: #fff;
@@ -1610,6 +1621,12 @@
 .district-card p {
   font-size: 13px;
   color: var(--text-muted);
+  flex: 1;
+}
+
+.district-card .card-link {
+  margin-top: 10px;
+  font-size: 13px;
 }
 
 /* ===== Case Studies Section ===== */
@@ -1997,6 +2014,22 @@
   gap: 12px;
   font-size: 18px;
   font-weight: 600;
+}
+
+.quote-contact-page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pink-soft);
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.quote-contact-page-link:hover {
+  color: #ffffff;
+  transform: translateX(2px);
 }
 
 .quote-form {

@@ -6,25 +6,52 @@ export function OfficeProductivitySection() {
   return (
     <section className="section section--alt oc-section">
       <div className="container">
-        <div className="oc-prod-grid">
-          <Reveal x={-16} y={0} className="oc-prod-intro">
+        <div className="oc-readiness-grid">
+          <Reveal x={-16} y={0} className="oc-readiness-intro">
             <span className="eyebrow">{OFFICE_PRODUCTIVITY_DATA.eyebrow}</span>
             <h2>{OFFICE_PRODUCTIVITY_DATA.title}</h2>
-            <p className="oc-prod-lead">{OFFICE_PRODUCTIVITY_DATA.lead}</p>
+            <p className="oc-readiness-lead">{OFFICE_PRODUCTIVITY_DATA.lead}</p>
 
-            <div className="oc-prod-showcase">
-              <span className="oc-prod-showcase-eyebrow">
-                {OFFICE_PRODUCTIVITY_DATA.showcaseEyebrow}
-              </span>
-              <h3>{OFFICE_PRODUCTIVITY_DATA.showcaseTitle}</h3>
-              <div className="oc-prod-stats">
-                {OFFICE_PRODUCTIVITY_DATA.showcaseStats.map((stat) => (
-                  <div key={stat.value} className="oc-prod-stat">
-                    <strong>{stat.value}</strong>
-                    <span>{stat.label}</span>
-                  </div>
-                ))}
+            <figure className="oc-photo-frame oc-photo-frame--clay oc-readiness-photo">
+              <div className="oc-photo-media">
+                <img
+                  src={OFFICE_PRODUCTIVITY_DATA.showcaseImage.src}
+                  alt={OFFICE_PRODUCTIVITY_DATA.showcaseImage.alt}
+                  width={OFFICE_PRODUCTIVITY_DATA.showcaseImage.width}
+                  height={OFFICE_PRODUCTIVITY_DATA.showcaseImage.height}
+                  loading="lazy"
+                  decoding="async"
+                  className={
+                    OFFICE_PRODUCTIVITY_DATA.showcaseImage.focal === 'portrait'
+                      ? 'oc-photo-img oc-photo-img--portrait'
+                      : 'oc-photo-img'
+                  }
+                />
               </div>
+              {OFFICE_PRODUCTIVITY_DATA.showcaseImage.caption && (
+                <figcaption className="oc-photo-caption">
+                  {OFFICE_PRODUCTIVITY_DATA.showcaseImage.caption}
+                </figcaption>
+              )}
+            </figure>
+
+            <div className="oc-deck-stack">
+              {OFFICE_PRODUCTIVITY_DATA.readinessCards.map((card, index) => (
+                <article
+                  key={card.id}
+                  className={`oc-deck-card oc-deck-card--${index + 1}`}
+                >
+                  <div className="oc-deck-card-top">
+                    <span className="oc-deck-time">{card.time}</span>
+                    <span className="oc-deck-status">
+                      <span className="oc-deck-status-dot" aria-hidden="true" />
+                      {card.status}
+                    </span>
+                  </div>
+                  <h3>{card.title}</h3>
+                  <p>{card.detail}</p>
+                </article>
+              ))}
             </div>
 
             <Button
@@ -36,14 +63,14 @@ export function OfficeProductivitySection() {
             </Button>
           </Reveal>
 
-          <Stagger className="oc-focus-grid" staggerDelay={0.07}>
+          <Stagger className="oc-timeline" staggerDelay={0.07}>
             {OFFICE_PRODUCTIVITY_DATA.items.map((item) => (
               <StaggerItem key={item.id}>
-                <article className="oc-clay-card oc-focus-card">
-                  <span className="oc-focus-num" aria-hidden="true">
+                <article className="oc-timeline-item">
+                  <span className="oc-clay-sphere" aria-hidden="true">
                     {item.number}
                   </span>
-                  <div className="oc-focus-body">
+                  <div className="oc-timeline-body">
                     <h3>{item.title}</h3>
                     <p>{item.description}</p>
                   </div>

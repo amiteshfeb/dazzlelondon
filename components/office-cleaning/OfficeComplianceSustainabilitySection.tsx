@@ -1,7 +1,10 @@
 import { Button } from '@/components/common';
 import { Reveal } from '@/components/motion';
 import { OFFICE_COMPLIANCE_SUSTAINABILITY_DATA } from '@/data/office-cleaning';
-import { OfficePhotoPanel } from './OfficePhotoPanel';
+import {
+  ComplianceShield3DArt,
+  SustainabilityEco3DArt,
+} from './OfficeCleaning3DArt';
 
 function CheckBadgeIcon() {
   return (
@@ -24,71 +27,69 @@ export function OfficeComplianceSustainabilitySection() {
   return (
     <section className="section section--dark oc-section">
       <div className="container">
-        <div className="oc-gov-stack">
-          <Reveal className="oc-gov-split">
+        <div className="oc-gov-split">
+          <Reveal className="oc-gov-col">
+            <ComplianceShield3DArt />
+
             <div className="oc-gov-copy">
               <span className="eyebrow">{compliance.eyebrow}</span>
               <h2>{compliance.title}</h2>
               <p className="oc-gov-desc">{compliance.description}</p>
 
-              <div className="oc-gov-points">
+              <ul className="oc-hairline-list">
                 {compliance.points.map((point) => (
-                  <article
-                    key={point.title}
-                    className="oc-clay-card oc-clay-card--dark oc-gov-point"
-                  >
-                    <span className="oc-gov-check" aria-hidden="true">
+                  <li key={point.title} className="oc-hairline-row">
+                    <span className="oc-hairline-check" aria-hidden="true">
                       <CheckBadgeIcon />
                     </span>
-                    <div>
+                    <div className="oc-hairline-body">
                       <h3>{point.title}</h3>
                       <p>{point.detail}</p>
                     </div>
-                  </article>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
-              <p className="oc-gov-note">{compliance.closingNote}</p>
+              <p className="oc-gov-note" style={{ marginTop: 18 }}>
+                {compliance.closingNote}
+              </p>
             </div>
-
-            <OfficePhotoPanel src="https://dazzle.london/wp-content/uploads/2026/01/people-taking-care-office-cleaning-1024x681.jpg" alt="Dazzle cleaning staff caring for a professional office environment" label="Security-ready spaces" />
           </Reveal>
 
-          <Reveal className="oc-gov-split oc-gov-split--reverse">
-            <OfficePhotoPanel src="https://dazzle.london/wp-content/uploads/2026/01/Window-Cleaning-Images-768x1151.jpg" alt="Professional cleaner maintaining bright office windows" label="Lower-impact operations" />
+          <Reveal className="oc-gov-col" delay={0.08}>
+            <SustainabilityEco3DArt />
 
             <div className="oc-gov-copy">
               <span className="eyebrow">{sustainability.eyebrow}</span>
               <h2>{sustainability.title}</h2>
               <p className="oc-gov-desc">{sustainability.description}</p>
 
-              <div className="oc-gov-points">
+              <ul className="oc-hairline-list">
                 {sustainability.points.map((point) => (
-                  <article
-                    key={point.title}
-                    className="oc-clay-card oc-clay-card--dark oc-gov-point"
-                  >
-                    <span className="oc-gov-check" aria-hidden="true">
+                  <li key={point.title} className="oc-hairline-row">
+                    <span className="oc-hairline-check" aria-hidden="true">
                       <CheckBadgeIcon />
                     </span>
-                    <div>
+                    <div className="oc-hairline-body">
                       <h3>{point.title}</h3>
                       <p>{point.detail}</p>
                     </div>
-                  </article>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
-              <p className="oc-gov-note">{sustainability.closingNote}</p>
+              <p className="oc-gov-note" style={{ marginTop: 18 }}>
+                {sustainability.closingNote}
+              </p>
             </div>
           </Reveal>
-
-          <Reveal className="oc-gov-cta-wrap">
-            <Button variant="primary" href={ctaHref} showArrow>
-              {ctaLabel}
-            </Button>
-          </Reveal>
         </div>
+
+        <Reveal className="oc-gov-cta-wrap">
+          <Button variant="primary" href={ctaHref} showArrow>
+            {ctaLabel}
+          </Button>
+        </Reveal>
       </div>
     </section>
   );

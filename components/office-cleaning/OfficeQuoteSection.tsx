@@ -5,6 +5,8 @@ import { Button } from '@/components/common';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { OFFICE_QUOTE_DATA } from '@/data/office-cleaning';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function OfficeQuoteSection() {
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -19,10 +21,11 @@ export function OfficeQuoteSection() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    const trimmedEmail = email.trim();
     const requiredValues = [
       name.trim(),
       company.trim(),
-      email.trim(),
+      trimmedEmail,
       phone.trim(),
       postcode.trim(),
       scope.trim(),
@@ -32,6 +35,12 @@ export function OfficeQuoteSection() {
     if (requiredValues.some((value) => value.length === 0)) {
       setSubmitted(false);
       setErrorMessage(OFFICE_QUOTE_DATA.validationErrorMessage);
+      return;
+    }
+
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      setSubmitted(false);
+      setErrorMessage(OFFICE_QUOTE_DATA.emailErrorMessage);
       return;
     }
 

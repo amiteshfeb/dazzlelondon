@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import type React from 'react';
 import { useState } from 'react';
 import {
   ABOUT_MEGA_MENU,
@@ -10,6 +11,60 @@ import {
   SERVICES_MEGA_MENU,
 } from '@/data/navigation';
 import type { MegaMenuCategory, MegaMenuKey, MegaMenuLink } from '@/types/dazzle';
+
+const EXTERNAL_OR_PROTOCOL_RE = /^(https?:\/\/|tel:|mailto:)/i;
+const EXTERNAL_HTTP_RE = /^https?:\/\//i;
+
+interface MegaMenuNavLinkProps {
+  href: string;
+  className?: string;
+  style?: React.CSSProperties;
+  onClick?: () => void;
+  onMouseEnter?: () => void;
+  onFocus?: () => void;
+  children: React.ReactNode;
+}
+
+function MegaMenuNavLink({
+  href,
+  className,
+  style,
+  onClick,
+  onMouseEnter,
+  onFocus,
+  children,
+}: MegaMenuNavLinkProps) {
+  if (EXTERNAL_OR_PROTOCOL_RE.test(href)) {
+    const isHttp = EXTERNAL_HTTP_RE.test(href);
+    return (
+      <a
+        href={href}
+        className={className}
+        style={style}
+        target={isHttp ? '_blank' : undefined}
+        rel={isHttp ? 'noopener noreferrer' : undefined}
+        onClick={onClick}
+        onMouseEnter={onMouseEnter}
+        onFocus={onFocus}
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <Link
+      href={href}
+      className={className}
+      style={style}
+      onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      onFocus={onFocus}
+    >
+      {children}
+    </Link>
+  );
+}
 
 export interface MegaMenuProps {
   activeKey: MegaMenuKey | null;
@@ -44,6 +99,8 @@ interface CategoryExplorerProps {
   menuLabel: string;
   ctaHref: string;
   ctaLabel: string;
+  viewAllHref?: string;
+  viewAllLabel?: string;
   onClose: () => void;
 }
 
@@ -52,6 +109,8 @@ function CategoryExplorer({
   menuLabel,
   ctaHref,
   ctaLabel,
+  viewAllHref,
+  viewAllLabel,
   onClose,
 }: CategoryExplorerProps) {
   const [activeCatId, setActiveCatId] = useState<string>(categories[0]?.id ?? '');
@@ -107,12 +166,22 @@ function CategoryExplorer({
         <div className="mm-links-head">
           <span className="mm-eyebrow">{activeCategory.label}</span>
           <p className="mm-tagline">{activeCategory.tagline}</p>
+          {viewAllHref && viewAllLabel && (
+            <MegaMenuNavLink
+              href={viewAllHref}
+              className="card-link"
+              style={{ color: 'var(--pink-soft)', marginLeft: 'auto' }}
+              onClick={onClose}
+            >
+              {viewAllLabel} <ArrowIcon />
+            </MegaMenuNavLink>
+          )}
         </div>
 
         <ul className="mm-links-grid">
           {activeCategory.links.map((link) => (
             <li key={`${activeCategory.id}-${link.label}`}>
-              <a
+              <MegaMenuNavLink
                 href={link.href}
                 className="mm-link-item"
                 onMouseEnter={() => setHoveredLink(link)}
@@ -128,13 +197,13 @@ function CategoryExplorer({
                 {link.description && (
                   <p className="mm-link-desc">{link.description}</p>
                 )}
-              </a>
+              </MegaMenuNavLink>
             </li>
           ))}
         </ul>
       </div>
 
-      <a
+      <MegaMenuNavLink
         href={previewHref}
         className="mm-preview"
         onClick={onClose}
@@ -154,7 +223,7 @@ function CategoryExplorer({
             {hoveredLink ? 'View service' : ctaLabel} <ArrowIcon />
           </span>
         </div>
-      </a>
+      </MegaMenuNavLink>
     </div>
   );
 }
@@ -181,8 +250,10 @@ export function MegaMenu({
             <CategoryExplorer
               categories={SERVICES_MEGA_MENU}
               menuLabel="Services"
-              ctaHref="/#quote"
+              ctaHref="/contact"
               ctaLabel="Get a free quote"
+              viewAllHref="/services"
+              viewAllLabel="View all services"
               onClose={onClose}
             />
           )}
@@ -191,7 +262,7 @@ export function MegaMenu({
             <CategoryExplorer
               categories={INDUSTRIES_MEGA_MENU}
               menuLabel="Industries"
-              ctaHref="/#quote"
+              ctaHref="/contact"
               ctaLabel="Tailored sector quote"
               onClose={onClose}
             />
@@ -204,10 +275,18 @@ export function MegaMenu({
                 <p className="mm-tagline">
                   Local operational hubs delivering consistent, Real Living Wage cleaning across major cities.
                 </p>
+                <MegaMenuNavLink
+                  href="/locations"
+                  className="card-link"
+                  style={{ color: 'var(--pink-soft)', marginLeft: 'auto' }}
+                  onClick={onClose}
+                >
+                  View all locations <ArrowIcon />
+                </MegaMenuNavLink>
               </div>
               <div className="mm-locations-grid">
                 {LOCATIONS_MEGA_MENU.map((loc, index) => (
-                  <a
+                  <MegaMenuNavLink
                     key={loc.city}
                     href={loc.href}
                     className="mm-float-card"
@@ -228,7 +307,7 @@ export function MegaMenu({
                       </div>
                       <p>{loc.description}</p>
                     </div>
-                  </a>
+                  </MegaMenuNavLink>
                 ))}
               </div>
             </div>
@@ -244,7 +323,7 @@ export function MegaMenu({
               </div>
               <div className="mm-about-grid">
                 {ABOUT_MEGA_MENU.map((card, index) => (
-                  <a
+                  <MegaMenuNavLink
                     key={card.label}
                     href={card.href}
                     className="mm-float-card"
@@ -264,7 +343,7 @@ export function MegaMenu({
                       </div>
                       <p>{card.description}</p>
                     </div>
-                  </a>
+                  </MegaMenuNavLink>
                 ))}
               </div>
             </div>
@@ -278,7 +357,7 @@ export function MegaMenu({
               <a href={CONTACT_INFO.phoneHref} className="mm-footer-phone">
                 {CONTACT_INFO.phoneDisplay}
               </a>
-              <Link href="/#quote" className="mm-footer-cta" onClick={onClose}>
+              <Link href="/contact" className="mm-footer-cta" onClick={onClose}>
                 Request a site survey <ArrowIcon />
               </Link>
             </div>

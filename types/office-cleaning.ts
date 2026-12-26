@@ -23,10 +23,25 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
-export interface OfficeHeroCallout {
-  id: string;
-  value: string;
+export type HeroZoneId = 'desks' | 'kitchens' | 'washrooms' | 'floors';
+
+export interface OfficeImageAsset {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+  focal?: 'center' | 'portrait';
+}
+
+export interface OfficeHeroZone {
+  id: HeroZoneId;
   label: string;
+  badge: string;
+  title: string;
+  detail: string;
+  metric: string;
+  image: OfficeImageAsset;
 }
 
 export interface OfficeHeroData {
@@ -37,7 +52,7 @@ export interface OfficeHeroData {
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
   trustPills: string[];
-  artCallouts: OfficeHeroCallout[];
+  zones: OfficeHeroZone[];
 }
 
 export interface OfficeWhyPillar {
@@ -47,11 +62,21 @@ export interface OfficeWhyPillar {
   description: string;
 }
 
+export interface OfficeWhyAnchorCard {
+  eyebrow: string;
+  liveAuditScore: string;
+  liveAuditLabel: string;
+  auditBadges: string[];
+  image: OfficeImageAsset;
+  features: OfficeWhyPillar[];
+}
+
 export interface OfficeWhyChooseData {
   eyebrow: string;
   title: string;
   lead: string;
   bridgeNote: string;
+  anchorCard: OfficeWhyAnchorCard;
   pillars: OfficeWhyPillar[];
 }
 
@@ -68,6 +93,8 @@ export interface OfficeProgrammeItem {
   iconKey: ProgrammeIconKey;
   title: string;
   description: string;
+  highlights: string[];
+  image: OfficeImageAsset;
 }
 
 export interface OfficeProgrammesData {
@@ -76,6 +103,14 @@ export interface OfficeProgrammesData {
   subtitle: string;
   filters: OfficeProgrammeFilter[];
   programmes: OfficeProgrammeItem[];
+}
+
+export interface OfficeReadinessCard {
+  id: string;
+  time: string;
+  title: string;
+  status: string;
+  detail: string;
 }
 
 export interface OfficeFocusItem {
@@ -91,9 +126,8 @@ export interface OfficeProductivityData {
   lead: string;
   ctaLabel: string;
   ctaHref: string;
-  showcaseEyebrow: string;
-  showcaseTitle: string;
-  showcaseStats: { value: string; label: string }[];
+  showcaseImage: OfficeImageAsset;
+  readinessCards: OfficeReadinessCard[];
   items: OfficeFocusItem[];
 }
 
@@ -134,6 +168,7 @@ export interface OfficeMultiSiteData {
   eyebrow: string;
   title: string;
   lead: string;
+  galleryImages: OfficeImageAsset[];
   capabilities: OfficeMultiSiteItem[];
   differentiatorsTitle: string;
   differentiatorsSubtitle: string;
@@ -196,5 +231,6 @@ export interface OfficeQuoteData {
   submitLabel: string;
   successMessage: string;
   validationErrorMessage: string;
+  emailErrorMessage: string;
   proofs: OfficeQuoteProof[];
 }

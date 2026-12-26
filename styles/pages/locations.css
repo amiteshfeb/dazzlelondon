@@ -1,0 +1,390 @@
+/* ==========================================================================
+   Dazzle London — /locations (Main Locations Directory Page)
+   --------------------------------------------------------------------------
+   Strictly .lc-* scoped classes using tokens from styles/common.css.
+   ========================================================================== */
+
+.lc-section {
+  position: relative;
+  overflow-x: clip;
+}
+
+.lc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.lc-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.lc-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(249, 198, 220, 0.24);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.lc-trust-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--pink);
+  box-shadow: 0 0 8px rgba(238, 38, 121, 0.7);
+  flex-shrink: 0;
+}
+
+/* Filter Tabs */
+.lc-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+
+.lc-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--violet-950);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lc-filter-btn:hover {
+  border-color: var(--pink);
+  color: var(--pink-dark);
+}
+
+.lc-filter-btn.is-active {
+  background: var(--grad-pink);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(238, 38, 121, 0.28);
+}
+
+.lc-filter-btn:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.lc-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(28, 10, 38, 0.08);
+  color: inherit;
+}
+
+.lc-filter-btn.is-active .lc-filter-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Group Headings inside Explorer */
+.lc-group {
+  margin-bottom: 56px;
+}
+
+.lc-group:last-child {
+  margin-bottom: 0;
+}
+
+.lc-group-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+.lc-group-head .eyebrow {
+  width: fit-content;
+  margin-bottom: 4px;
+}
+
+.lc-group-head h2 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  color: var(--violet-950);
+}
+
+.lc-group-head p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* UK Hubs Grid (4 columns on wide, 2 tablet, 1 mobile) */
+.lc-hubs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lc-hubs-grid > * {
+  min-width: 0;
+}
+
+/* London Districts Grid (4 columns on wide, 2 tablet, 1 mobile) */
+.lc-districts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lc-districts-grid > * {
+  min-width: 0;
+}
+
+.lc-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lc-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(238, 38, 121, 0.35);
+  box-shadow: 0 18px 38px rgba(28, 10, 38, 0.12);
+}
+
+.lc-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--violet-950);
+}
+
+.lc-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.lc-card:hover .lc-card-media img {
+  transform: scale(1.04);
+}
+
+.lc-hq-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--grad-pink);
+  box-shadow: 0 6px 14px rgba(238, 38, 121, 0.38);
+}
+
+.lc-postcode-pill {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(28, 10, 38, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lc-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.lc-card-region {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pink-dark);
+  margin-bottom: 6px;
+}
+
+.lc-card h3 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--violet-950);
+  margin-bottom: 8px;
+}
+
+.lc-card-summary {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.lc-card-address {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--violet-950);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 12px;
+}
+
+.lc-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--violet-950);
+  padding: 10px 0;
+  margin-bottom: 12px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.lc-meta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--pink);
+  flex-shrink: 0;
+}
+
+/* Multi-site Dark Band */
+.lc-multisite-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.lc-multisite-grid > * {
+  min-width: 0;
+}
+
+.lc-multisite-copy h2 {
+  font-size: clamp(28px, 3.6vw, 44px);
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.lc-multisite-copy p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-light);
+  margin-bottom: 24px;
+}
+
+.lc-multisite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lc-multisite-panel {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--violet-900);
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 20px 44px rgba(10, 3, 16, 0.34);
+}
+
+.lc-multisite-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.lc-multisite-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.lc-check-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(238, 38, 121, 0.24);
+  color: var(--pink-soft);
+}
+
+@media (max-width: 1120px) {
+  .lc-hubs-grid,
+  .lc-districts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lc-multisite-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 680px) {
+  .lc-hero-actions,
+  .lc-multisite-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lc-hero-actions .btn,
+  .lc-multisite-actions .btn {
+    width: 100%;
+  }
+
+  .lc-hubs-grid,
+  .lc-districts-grid {
+    grid-template-columns: 1fr;
+  }
+}

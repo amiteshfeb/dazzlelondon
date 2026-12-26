@@ -294,6 +294,7 @@ export interface IndustriesSectionData {
 
 export interface DistrictItem {
   area: string;
+  slug: string;
   name: string;
   description: string;
 }

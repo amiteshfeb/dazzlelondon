@@ -178,7 +178,7 @@ export const SERVICES_DATA: ServicesSectionData = {
       imageSrc: '/assets/img_ac330fe7.webp',
       imageAlt: 'Office Cleaning',
       iconSrc: '/assets/figma-svc-office.svg',
-      href: '#quote',
+      href: '/services/office-cleaning-london',
       linkLabel: 'Learn More',
     },
     {
@@ -189,7 +189,7 @@ export const SERVICES_DATA: ServicesSectionData = {
       imageSrc: '/assets/img_7366beac.webp',
       imageAlt: 'Commercial Cleaning',
       iconSrc: '/assets/figma-svc-commercial.svg',
-      href: '#quote',
+      href: '/services/commercial-cleaning-london',
       linkLabel: 'Learn More',
     },
     {
@@ -200,7 +200,7 @@ export const SERVICES_DATA: ServicesSectionData = {
       imageSrc: '/assets/img_ace02cdc.webp',
       imageAlt: 'Daytime Cleaning & Porters',
       iconSrc: '/assets/figma-svc-daytime.svg',
-      href: '#quote',
+      href: '/services/daytime-office-cleaning-janitorial-services-london',
       linkLabel: 'Learn More',
     },
     {
@@ -211,7 +211,7 @@ export const SERVICES_DATA: ServicesSectionData = {
       imageSrc: '/assets/img_06b49aa2.webp',
       imageAlt: 'Communal & Block Cleaning',
       iconSrc: '/assets/figma-svc-communal.svg',
-      href: '#quote',
+      href: '/services/communal-block-cleaning',
       linkLabel: 'Learn More',
     },
     {
@@ -222,7 +222,7 @@ export const SERVICES_DATA: ServicesSectionData = {
       imageSrc: '/assets/img_1cc35105.webp',
       imageAlt: 'Washroom & Consumables Management',
       iconSrc: '/assets/figma-svc-washroom.svg',
-      href: '#quote',
+      href: '/services/washroom-services-london',
       linkLabel: 'Learn More',
     },
     {
@@ -233,7 +233,7 @@ export const SERVICES_DATA: ServicesSectionData = {
       imageSrc: '/assets/img_8f378603.webp',
       imageAlt: 'Window & Specialist Cleaning',
       iconSrc: '/assets/figma-svc-window.svg',
-      href: '#quote',
+      href: '/services/window-cleaning-london',
       linkLabel: 'Learn More',
     },
   ],
@@ -412,41 +412,49 @@ export const LOCATIONS_DATA: LocationsSectionData = {
   districts: [
     {
       area: 'city',
+      slug: 'city-of-london',
       name: 'City of London',
       description: 'Financial district & Square Mile offices — Moorgate, Liverpool Street, Bank',
     },
     {
       area: 'shoreditch',
+      slug: 'shoreditch',
       name: 'Shoreditch & Old Street',
       description: 'Tech companies, creative agencies, studios, co-working spaces',
     },
     {
       area: 'westend',
+      slug: 'west-end',
       name: 'West End & Mayfair',
       description: 'Luxury retail, flagship stores, corporate offices — W1 & WC2',
     },
     {
       area: 'canary',
+      slug: 'canary-wharf',
       name: 'Canary Wharf & Docklands',
       description: 'Financial services, managed towers, large-scale commercial buildings',
     },
     {
       area: 'south',
+      slug: 'south-london',
       name: 'South London & Victoria',
       description: 'Vauxhall, Nine Elms, Victoria, Bermondsey, London Bridge — SE1 & SW1',
     },
     {
       area: 'holborn',
+      slug: 'holborn',
       name: 'Holborn & Midtown',
       description: 'Law firms, professional services, WC1 & WC2 corporate offices',
     },
     {
       area: 'kingscross',
+      slug: 'kings-cross',
       name: "King's Cross & Euston",
       description: 'Corporate HQs, Google campus, co-working — N1C & NW1',
     },
     {
       area: 'stratford',
+      slug: 'stratford',
       name: 'Stratford & East London',
       description: 'E15, E20, Westfield & Olympic Park commercial estates',
     },

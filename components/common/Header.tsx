@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
+import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/common/Button';
 import { MegaMenu } from '@/components/common/MegaMenu';
@@ -25,6 +26,42 @@ export interface HeaderProps {
   navItems?: NavItem[];
   ctaHref?: string;
   ctaLabel?: string;
+}
+
+const EXTERNAL_OR_PROTOCOL_RE = /^(https?:\/\/|tel:|mailto:)/i;
+const EXTERNAL_HTTP_RE = /^https?:\/\//i;
+
+function MobileNavLink({
+  href,
+  style,
+  onClick,
+  children,
+}: {
+  href: string;
+  style?: React.CSSProperties;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  if (EXTERNAL_OR_PROTOCOL_RE.test(href)) {
+    const isHttp = EXTERNAL_HTTP_RE.test(href);
+    return (
+      <a
+        href={href}
+        style={style}
+        target={isHttp ? '_blank' : undefined}
+        rel={isHttp ? 'noopener noreferrer' : undefined}
+        onClick={onClick}
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} style={style} onClick={onClick}>
+      {children}
+    </Link>
+  );
 }
 
 function isNavItemActive(pathname: string | null, href: string): boolean {
@@ -340,39 +377,75 @@ export function Header({
                             transition={{ duration: 0.22, ease: EASE_OUT }}
                             style={{ overflow: 'hidden' }}
                           >
-                            {item.megaMenuKey === 'services' &&
-                              SERVICES_MEGA_MENU.map((cat) => (
-                                <div key={cat.id} className="mobile-sub-group">
-                                  <span className="mobile-sub-title">{cat.label}</span>
-                                  {cat.links.map((link) => (
-                                    <a key={link.label} href={link.href} onClick={closeDrawer}>
-                                      {link.label}
-                                    </a>
-                                  ))}
-                                </div>
-                              ))}
+                            {item.megaMenuKey === 'services' && (
+                              <>
+                                {SERVICES_MEGA_MENU.map((cat) => (
+                                  <div key={cat.id} className="mobile-sub-group">
+                                    <span className="mobile-sub-title">{cat.label}</span>
+                                    {cat.links.map((link) => (
+                                      <MobileNavLink
+                                        key={link.label}
+                                        href={link.href}
+                                        onClick={closeDrawer}
+                                      >
+                                        {link.label}
+                                      </MobileNavLink>
+                                    ))}
+                                  </div>
+                                ))}
+                                <MobileNavLink
+                                  href="/services"
+                                  style={{ color: 'var(--pink-soft)', fontWeight: 600 }}
+                                  onClick={closeDrawer}
+                                >
+                                  View all Services →
+                                </MobileNavLink>
+                              </>
+                            )}
                             {item.megaMenuKey === 'industries' &&
                               INDUSTRIES_MEGA_MENU.map((cat) => (
                                 <div key={cat.id} className="mobile-sub-group">
                                   <span className="mobile-sub-title">{cat.label}</span>
                                   {cat.links.map((link) => (
-                                    <a key={link.label} href={link.href} onClick={closeDrawer}>
+                                    <MobileNavLink
+                                      key={link.label}
+                                      href={link.href}
+                                      onClick={closeDrawer}
+                                    >
                                       {link.label}
-                                    </a>
+                                    </MobileNavLink>
                                   ))}
                                 </div>
                               ))}
-                            {item.megaMenuKey === 'locations' &&
-                              LOCATIONS_MEGA_MENU.map((loc) => (
-                                <a key={loc.city} href={loc.href} onClick={closeDrawer}>
-                                  {loc.city}
-                                </a>
-                              ))}
+                            {item.megaMenuKey === 'locations' && (
+                              <>
+                                {LOCATIONS_MEGA_MENU.map((loc) => (
+                                  <MobileNavLink
+                                    key={loc.city}
+                                    href={loc.href}
+                                    onClick={closeDrawer}
+                                  >
+                                    {loc.city}
+                                  </MobileNavLink>
+                                ))}
+                                <MobileNavLink
+                                  href="/locations"
+                                  style={{ color: 'var(--pink-soft)', fontWeight: 600 }}
+                                  onClick={closeDrawer}
+                                >
+                                  View all Locations →
+                                </MobileNavLink>
+                              </>
+                            )}
                             {item.megaMenuKey === 'about' &&
                               ABOUT_MEGA_MENU.map((card) => (
-                                <a key={card.label} href={card.href} onClick={closeDrawer}>
+                                <MobileNavLink
+                                  key={card.label}
+                                  href={card.href}
+                                  onClick={closeDrawer}
+                                >
                                   {card.label}
-                                </a>
+                                </MobileNavLink>
                               ))}
                           </motion.div>
                         )}

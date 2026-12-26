@@ -1,7 +1,5 @@
 export {
-  CleaningHero3DArt,
   ComplianceShield3DArt,
-  MultiSiteConstellation3DArt,
   Programme3DIcon,
   SustainabilityEco3DArt,
   WhyPillar3DIcon,

@@ -1,0 +1,536 @@
+/* ==========================================================================
+   Dazzle London — /locations/[slug] (Dynamic Location Detail Template)
+   --------------------------------------------------------------------------
+   Strictly .ld-* scoped classes using tokens from styles/common.css.
+   ========================================================================== */
+
+.ld-section {
+  position: relative;
+  overflow-x: clip;
+}
+
+.ld-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.ld-hero-grid > * {
+  min-width: 0;
+}
+
+.ld-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.ld-hero-media {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ld-hero-frame {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(249, 198, 220, 0.24);
+  background: var(--violet-900);
+  box-shadow: 0 24px 48px rgba(12, 4, 20, 0.38);
+}
+
+.ld-hero-img-wrap {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.ld-hero-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ld-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ld-stat-card {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(249, 198, 220, 0.22);
+  min-width: 0;
+}
+
+.ld-stat-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pink-soft);
+  margin-bottom: 4px;
+}
+
+.ld-stat-value {
+  display: block;
+  font-family: var(--font-sora), 'Sora', var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+}
+
+/* Local Coverage & Highlights */
+.ld-coverage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.ld-coverage-layout > * {
+  min-width: 0;
+}
+
+.ld-areas-panel {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ld-areas-panel h3 {
+  font-size: 20px;
+  color: var(--violet-950);
+}
+
+.ld-areas-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ld-area-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--violet-950);
+}
+
+.ld-office-box {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--violet-950);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ld-office-eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pink-soft);
+}
+
+.ld-office-address {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.45;
+}
+
+.ld-sectors-block h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--violet-950);
+  margin-bottom: 10px;
+}
+
+.ld-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ld-highlights-grid > * {
+  min-width: 0;
+}
+
+.ld-highlight-card {
+  padding: 26px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.ld-highlight-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(238, 38, 121, 0.1);
+  color: var(--pink-dark);
+  font-family: var(--font-sora), 'Sora', var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ld-highlight-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--violet-950);
+}
+
+.ld-highlight-card p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Available Services Band */
+.ld-services-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.ld-services-head h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  color: var(--violet-950);
+  margin-bottom: 8px;
+}
+
+.ld-services-head p {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 620px;
+}
+
+.ld-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ld-services-grid > * {
+  min-width: 0;
+}
+
+.ld-service-card {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ld-service-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(238, 38, 121, 0.35);
+}
+
+.ld-service-media {
+  position: relative;
+  min-height: 160px;
+  background: var(--violet-950);
+}
+
+.ld-service-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ld-service-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ld-service-cat {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pink-dark);
+}
+
+.ld-service-body h3 {
+  font-size: 18px;
+  color: var(--violet-950);
+}
+
+.ld-service-body p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+/* Location FAQs */
+.ld-faq-list {
+  max-width: 880px;
+  margin: 0 auto 64px;
+  display: grid;
+  gap: 14px;
+}
+
+.ld-faq-item {
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 22px rgba(28, 10, 38, 0.05);
+  overflow: hidden;
+}
+
+.ld-faq-item[open] {
+  border-color: rgba(238, 38, 121, 0.34);
+}
+
+.ld-faq-summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 60px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-sora), 'Sora', var(--font-inter), sans-serif;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--violet-950);
+}
+
+.ld-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ld-faq-summary:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: -2px;
+}
+
+.ld-faq-chevron {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(238, 38, 121, 0.1);
+  color: var(--pink-dark);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.ld-faq-item[open] .ld-faq-chevron {
+  transform: rotate(180deg);
+  background: var(--grad-pink);
+  color: #fff;
+}
+
+.ld-faq-answer {
+  padding: 0 24px 22px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* Nearby Areas */
+.ld-nearby-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.ld-nearby-head h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  color: var(--violet-950);
+}
+
+.ld-nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ld-nearby-grid > * {
+  min-width: 0;
+}
+
+.ld-nearby-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ld-nearby-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(238, 38, 121, 0.35);
+  box-shadow: var(--shadow-card);
+}
+
+.ld-nearby-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--violet-950);
+}
+
+.ld-nearby-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ld-nearby-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ld-nearby-region {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pink-dark);
+  margin-bottom: 6px;
+}
+
+.ld-nearby-body h3 {
+  font-size: 18px;
+  color: var(--violet-950);
+  margin-bottom: 8px;
+}
+
+.ld-nearby-body p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+/* Plum CTA Banner */
+.ld-cta-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.ld-cta-box h2 {
+  font-size: clamp(28px, 3.6vw, 42px);
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.ld-cta-box p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+.ld-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 1120px) {
+  .ld-hero-grid,
+  .ld-coverage-layout,
+  .ld-services-grid,
+  .ld-cta-box {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .ld-nearby-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ld-cta-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 680px) {
+  .ld-hero-actions,
+  .ld-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ld-hero-actions .btn,
+  .ld-cta-actions .btn {
+    width: 100%;
+  }
+
+  .ld-stats-strip,
+  .ld-highlights-grid,
+  .ld-nearby-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ld-service-card {
+    grid-template-columns: 1fr;
+  }
+
+  .ld-service-media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .ld-areas-panel {
+    padding: 22px 18px;
+  }
+
+  .ld-faq-summary {
+    padding: 16px 18px;
+    font-size: 15.5px;
+  }
+
+  .ld-faq-answer {
+    padding: 0 18px 18px;
+  }
+}

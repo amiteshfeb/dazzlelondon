@@ -16,7 +16,7 @@ export { CALCULATOR_CONFIG, calculateCleaningEstimate };
 export const OFFICE_HERO_DATA: OfficeHeroData = {
   breadcrumbs: [
     { label: 'Home', href: '/' },
-    { label: 'Services', href: '/#services' },
+    { label: 'Services', href: '/services' },
     { label: 'Office Cleaning London' },
   ],
   eyebrow: 'Office Cleaning · London · Est. 2011',
@@ -27,12 +27,74 @@ export const OFFICE_HERO_DATA: OfficeHeroData = {
   trustPills: [
     '£10M Public Liability',
     'DBS-Vetted & Site-Trained',
-    'Mobilisation in ≤ 7 Working Days',
+    '≤ 7-Day Mobilisation',
     'SafeContractor Gold',
   ],
-  artCallouts: [
-    { id: 'audit-score', value: '98%', label: 'Digital Audit Score' },
-    { id: 'living-wage', value: '100%', label: 'Real Living Wage' },
+  zones: [
+    {
+      id: 'desks',
+      label: 'Desks',
+      badge: 'Touchpoint Hygiene',
+      title: 'Workstations & Hot-Desking Zones',
+      detail: 'Screen-safe sanitising for monitors, keyboards, phone booths, and shared desk banks.',
+      metric: '98% Digital Audit',
+      image: {
+        src: '/assets/office-cleaning-london-team.webp',
+        alt: 'Dazzle London office cleaning team wiping a glass-walled workspace desk',
+        width: 720,
+        height: 405,
+        caption: 'DBS-vetted London operatives on morning workstation detail',
+        focal: 'portrait',
+      },
+    },
+    {
+      id: 'kitchens',
+      label: 'Kitchens',
+      badge: 'Food-Safe Care',
+      title: 'Tea Points, Coffee Bars & Breakouts',
+      detail: 'Hygienic prep counters, sinks, microwaves, fridges, and dining tables before 08:30.',
+      metric: 'Eco-Certified',
+      image: {
+        src: '/assets/office-kitchen-breakout-cleaning-london.webp',
+        alt: 'Spotless modern London office kitchen and breakout dining area after cleaning',
+        width: 453,
+        height: 287,
+        caption: 'Food-safe tea point, coffee bar, and breakout sanitation',
+        focal: 'center',
+      },
+    },
+    {
+      id: 'washrooms',
+      label: 'Washrooms',
+      badge: 'Auto-Restock',
+      title: 'Executive Washrooms & Changing Suites',
+      detail: 'Hospital-grade disinfection with automated soap, tissue, towel, and sanitiser replenishment.',
+      metric: '100% Colour-Coded',
+      image: {
+        src: '/assets/office-washroom-cleaning-london.webp',
+        alt: 'Gloved Dazzle cleaner sanitising a modern London office washroom basin and tap',
+        width: 427,
+        height: 285,
+        caption: 'Hospital-grade disinfection and automated stock replenishment',
+        focal: 'center',
+      },
+    },
+    {
+      id: 'floors',
+      label: 'Floors & Glass',
+      badge: 'Presentation Ready',
+      title: 'Reception Marble, Carpets & Glazing',
+      detail: 'HEPA-filtered extraction, neutral-pH stone care, and streak-free boardroom partitions.',
+      metric: '≤ 7-Day Start',
+      image: {
+        src: '/assets/office-glass-partition-cleaning-london.webp',
+        alt: 'Uniformed Dazzle cleaner polishing an interior glass office partition in London',
+        width: 427,
+        height: 285,
+        caption: 'Streak-free boardroom glazing and reception stone care',
+        focal: 'portrait',
+      },
+    },
   ],
 };
 
@@ -42,143 +104,263 @@ export const OFFICE_WHY_CHOOSE_DATA: OfficeWhyChooseData = {
   lead: 'A clean office isn’t a luxury — it’s a business necessity. It shapes staff wellbeing, daily productivity, client perception, and brand reputation. Dazzle delivers dependable, compliant office cleaning across London — combining experienced teams, modern audit technology, and proactive account management.',
   bridgeNote:
     'We understand that offices require more than basic cleaning. They require reliability, discretion, and accountability.',
-  pillars: [
-    {
-      id: 'account-managers',
-      iconKey: 'manager',
-      title: 'Dedicated Account Managers',
-      description:
-        'A single named point of contact conducting regular site walks, SLA reviews, and proactive adjustments as your office occupancy evolves.',
+  anchorCard: {
+    eyebrow: 'Live Account Governance',
+    liveAuditScore: '98%',
+    liveAuditLabel: 'Average Digital Audit Score',
+    auditBadges: ['GPS Verified', 'Regular Site Walks', 'SLA Tracked'],
+    image: {
+      src: '/assets/office-cleaning-london-operative.webp',
+      alt: 'Smiling uniformed Dazzle operative sanitising a bright London office desk',
+      width: 618,
+      height: 348,
+      caption: 'Consistent, site-trained teams backed by 98% digital audit scores',
+      focal: 'portrait',
     },
+    features: [
+      {
+        id: 'account-managers',
+        iconKey: 'manager',
+        title: 'Dedicated Account Managers',
+        description:
+          'A single named point of contact conducting regular site walks, SLA reviews, and proactive adjustments as your office occupancy evolves.',
+      },
+      {
+        id: 'digital-audits',
+        iconKey: 'audit',
+        title: 'Digital Quality Checks & Reporting',
+        description:
+          'GPS-verified shift check-ins, room-by-room digital audit scores, and timestamped inspection logs visible in real time.',
+      },
+    ],
+  },
+  pillars: [
     {
       id: 'consistent-teams',
       iconKey: 'team',
       title: 'Consistent, Site-Trained Teams',
       description:
-        'Familiar, Real Living Wage operatives trained specifically on your floorplan, security protocols, and delicate architectural finishes.',
-    },
-    {
-      id: 'digital-audits',
-      iconKey: 'audit',
-      title: 'Digital Quality Checks & Reporting',
-      description:
-        'GPS-verified shift check-ins, room-by-room digital audit scores, and timestamped inspection logs visible in real time.',
+        'Familiar, Real Living Wage operatives trained specifically on your floorplan, security rules, and architectural finishes.',
     },
     {
       id: 'flexible-schedules',
       iconKey: 'schedule',
       title: 'Flexible Cleaning Schedules',
       description:
-        'Early morning, evening, overnight, weekend, or discreet daytime porter coverage built cleanly around your hybrid working week.',
+        'Early morning, evening, overnight, weekend, or discreet daytime porter coverage built cleanly around your hybrid week.',
     },
     {
       id: 'rapid-resolution',
       iconKey: 'rapid',
       title: 'Rapid Issue Resolution',
       description:
-        'Responsive central operations support and local London area supervisors ready to step in fast for ad-hoc requests or last-minute events.',
+        'Responsive central operations support and London area supervisors ready to resolve ad-hoc requests fast.',
     },
     {
       id: 'compliance-insurance',
       iconKey: 'compliance',
       title: 'Full Compliance & Insurance',
       description:
-        'SafeContractor Gold accreditation, site-specific RAMS, complete COSHH documentation, and £10M public and employer liability cover.',
+        'SafeContractor Gold accreditation, site-specific RAMS, complete COSHH documentation, and £10M public & employer liability cover.',
     },
   ],
 };
 
 export const OFFICE_PROGRAMMES_DATA: OfficeProgrammesData = {
   eyebrow: 'Tailored programmes',
-  title: 'What’s included in your office cleaning programme',
+  title: 'Inside a Dazzle-cleaned London office',
   subtitle:
-    'Every workspace operates differently. Filter by focus area or explore our full eight-part standard and specialist office cleaning scope.',
+    'Filter by workspace zone and select any of our eight core programmes to inspect what’s included, cadence, and 3D scope highlights.',
   filters: [
-    { id: 'all', label: 'All Areas (8)' },
-    { id: 'workspace', label: 'Workspace & Daily' },
-    { id: 'hygiene', label: 'Hygiene & Washrooms' },
-    { id: 'specialist', label: 'Floors, Glass & Waste' },
+    { id: 'all', label: 'All (8)' },
+    { id: 'workspace', label: 'Workspace' },
+    { id: 'hygiene', label: 'Hygiene' },
+    { id: 'specialist', label: 'Floors & ESG' },
   ],
   programmes: [
     {
       id: 'daily-periodic',
       category: 'workspace',
-      categoryLabel: 'Workspace & Daily',
+      categoryLabel: 'Workspace',
       tag: 'Flexible Cadence',
       iconKey: 'daily',
       title: 'Daily & Periodic Office Cleaning',
       description:
         'Routine daily upkeep paired with scheduled periodic deep cleans tailored to your headcount, peak attendance days, and office footprint.',
+      highlights: [
+        'Bespoke task matrix calibrated to Monday–Friday occupancy peaks',
+        'Out-of-hours morning, evening, or discreet daytime porter options',
+        'Room-by-room digital sign-off logged after every shift',
+      ],
+      image: {
+        src: '/assets/london-corporate-office-cleaning.webp',
+        alt: 'Clean open-plan corporate office workstations maintained by Dazzle London',
+        width: 454,
+        height: 303,
+        caption: 'Daily & periodic upkeep matched to hybrid attendance',
+        focal: 'center',
+      },
     },
     {
       id: 'desk-workstation',
       category: 'workspace',
-      categoryLabel: 'Workspace & Daily',
+      categoryLabel: 'Workspace',
       tag: 'Touchpoint Care',
       iconKey: 'desk',
       title: 'Desk & Workstation Cleaning',
       description:
         'Sanitising desks, monitor stands, task chairs, and shared hot-desking zones using low-residue, screen- and surface-safe formulas.',
+      highlights: [
+        'Screen-safe, non-streak microfibre wiping of desks and stands',
+        'Phone booth, collaboration pod, and hot-desk touchpoint sanitising',
+        'Strict clean-desk confidentiality around documents and hardware',
+      ],
+      image: {
+        src: '/assets/office-desk-sanitisation-london.webp',
+        alt: 'Gloved hands spraying and wiping an office workstation desk in London',
+        width: 448,
+        height: 299,
+        caption: 'Screen-safe touchpoint sanitising around hardware',
+        focal: 'center',
+      },
     },
     {
       id: 'kitchen-breakout',
       category: 'hygiene',
-      categoryLabel: 'Hygiene & Washrooms',
+      categoryLabel: 'Hygiene',
       tag: 'Food-Safe',
       iconKey: 'kitchen',
       title: 'Kitchen & Breakout Area Hygiene',
       description:
         'Spotless tea points, coffee stations, microwaves, fridges, sinks, and dining tables kept hygienically ready for busy mornings.',
+      highlights: [
+        'Food-safe sanitisation of worktops, coffee bars, and boiling taps',
+        'Daily appliance wipe-down covering microwaves, fridges, and dishwashers',
+        'Colour-coded cloths separating food prep from general waste zones',
+      ],
+      image: {
+        src: '/assets/office-kitchen-breakout-cleaning-london.webp',
+        alt: 'Spotless modern London office kitchen and breakout dining area after cleaning',
+        width: 453,
+        height: 287,
+        caption: 'Food-safe tea point, coffee bar, and breakout sanitation',
+        focal: 'center',
+      },
     },
     {
       id: 'washroom-consumables',
       category: 'hygiene',
-      categoryLabel: 'Hygiene & Washrooms',
+      categoryLabel: 'Hygiene',
       tag: 'Auto-Restock',
       iconKey: 'washroom',
       title: 'Washroom Cleaning & Consumables',
       description:
         'Hospital-grade washroom sanitisation paired with automated restocking of soap, tissue, hand towels, sanitisers, and feminine hygiene bins.',
+      highlights: [
+        'Full sanitaryware descaling, mirror polishing, and drain neutralising',
+        'Automated stock replenishment of tissue, soap, towels, and sanitiser',
+        'Dedicated sanitary and clinical bin servicing on one invoice',
+      ],
+      image: {
+        src: '/assets/office-washroom-cleaning-london.webp',
+        alt: 'Gloved Dazzle cleaner sanitising a modern London office washroom basin and tap',
+        width: 427,
+        height: 285,
+        caption: 'Hospital-grade disinfection and automated stock replenishment',
+        focal: 'center',
+      },
     },
     {
       id: 'carpet-upholstery',
       category: 'specialist',
-      categoryLabel: 'Floors, Glass & Waste',
+      categoryLabel: 'Floors & ESG',
       tag: 'Deep Extraction',
       iconKey: 'carpet',
       title: 'Carpet & Upholstery Care',
       description:
         'Hot-water extraction and targeted stain treatment that lifts embedded London street grit and extends the life of office carpets and seating.',
+      highlights: [
+        'Low-moisture and hot-water extraction safe for acoustic carpet tiles',
+        'Spot-treatment for coffee, ink, and high-traffic walkway lanes',
+        'Scheduled out-of-hours drying so teams return to fresh floors',
+      ],
+      image: {
+        src: '/assets/office-floor-care-london.webp',
+        alt: 'Commercial vacuuming of high-traffic London office flooring and walkways',
+        width: 427,
+        height: 285,
+        caption: 'HEPA extraction lifting embedded London street grit',
+        focal: 'center',
+      },
     },
     {
       id: 'hard-floor',
       category: 'specialist',
-      categoryLabel: 'Floors, Glass & Waste',
+      categoryLabel: 'Floors & ESG',
       tag: 'Buff & Seal',
       iconKey: 'floor',
       title: 'Hard Floor Maintenance',
       description:
         'Precision vacuuming, neutral-pH mopping, and periodic machine polishing for engineered wood, limestone, vinyl, and terrazzo floors.',
+      highlights: [
+        'Surface-matched neutral-pH treatments for marble, wood, and Amtico',
+        'Scuff-removal buffing across reception lobbies and lift corridors',
+        'Entrance matting care to trap rain and winter street salt',
+      ],
+      image: {
+        src: '/assets/office-floor-care-london.webp',
+        alt: 'Commercial vacuuming and neutral-pH care on stone London office flooring',
+        width: 427,
+        height: 285,
+        caption: 'Neutral-pH care for reception stone, wood, and terrazzo',
+        focal: 'center',
+      },
     },
     {
       id: 'internal-windows',
       category: 'specialist',
-      categoryLabel: 'Floors, Glass & Waste',
+      categoryLabel: 'Floors & ESG',
       tag: 'Streak-Free',
       iconKey: 'window',
       title: 'Internal Window Cleaning',
       description:
         'Crystal-clear internal glass partitions, boardroom glazing, reception doors, and atrium balustrades cleaned without workflow disruption.',
+      highlights: [
+        'Smudge-free detailing on meeting room glazing and acoustic doors',
+        'Pure-water and microfibre finishes with zero chemical residue',
+        'Atrium balustrades, glass signage, and entrance doors included',
+      ],
+      image: {
+        src: '/assets/office-glass-partition-cleaning-london.webp',
+        alt: 'Uniformed Dazzle cleaner polishing an interior glass office partition in London',
+        width: 427,
+        height: 285,
+        caption: 'Streak-free boardroom glazing and reception stone care',
+        focal: 'portrait',
+      },
     },
     {
       id: 'waste-recycling',
       category: 'specialist',
-      categoryLabel: 'Floors, Glass & Waste',
+      categoryLabel: 'Floors & ESG',
       tag: 'ESG Tracked',
       iconKey: 'waste',
       title: 'Waste & Recycling Management',
       description:
         'Segregated dry-mixed recycling, food waste, and confidential bin servicing aligned with your landlord streams and ESG reporting.',
+      highlights: [
+        'Accurate separation of dry-mixed recycling, glass, and food streams',
+        'Compostable and recycled-content liners fitted across desk hubs',
+        'Confidential paper-shredding console coordination and landlord logs',
+      ],
+      image: {
+        src: '/assets/office-eco-supplies-london.webp',
+        alt: 'Rolling cleaning carts stocked with eco-certified spray bottles and refillable dispensers',
+        width: 448,
+        height: 299,
+        caption: 'Eco-certified sprays, refillable dispensers, and consumables',
+        focal: 'center',
+      },
     },
   ],
 };
@@ -189,12 +371,36 @@ export const OFFICE_PRODUCTIVITY_DATA: OfficeProductivityData = {
   lead: 'Your office environment reflects your business standards. Our structured cleaning programmes focus on the details staff notice every morning and visiting clients remember.',
   ctaLabel: 'Book a Free Site Survey',
   ctaHref: '#quote',
-  showcaseEyebrow: 'Every shift, verified',
-  showcaseTitle: 'From reception glass to quiet phone booths, nothing is left to guesswork.',
-  showcaseStats: [
-    { value: 'HEPA', label: 'Filtered micro-dust extraction' },
-    { value: '100%', label: 'Colour-coded hygiene zones' },
-    { value: '24/7', label: 'London ops escalation line' },
+  showcaseImage: {
+    src: '/assets/office-boardroom-cleaning-london.webp',
+    alt: 'Immaculate London office boardroom with pink chairs and gleaming floor',
+    width: 453,
+    height: 287,
+    caption: '08:30 AM · Client-ready boardroom presentation',
+    focal: 'center',
+  },
+  readinessCards: [
+    {
+      id: 'readiness-0630',
+      time: '06:30 AM',
+      title: 'Touchpoints & Desks Sanitised',
+      status: 'Completed',
+      detail: 'Workstations, lifts, and shared kitchens disinfected with eco-certified formulas.',
+    },
+    {
+      id: 'readiness-0745',
+      time: '07:45 AM',
+      title: 'Fresh Air & Washrooms Restocked',
+      status: 'Completed',
+      detail: 'HEPA dust extraction complete and washroom consumables automatically replenished.',
+    },
+    {
+      id: 'readiness-0830',
+      time: '08:30 AM',
+      title: 'Boardrooms & Reception Client-Ready',
+      status: 'Signed Off',
+      detail: 'Glass partitions, marble lobbies, and meeting suites digitally audited before arrivals.',
+    },
   ],
   items: [
     {
@@ -202,35 +408,35 @@ export const OFFICE_PRODUCTIVITY_DATA: OfficeProductivityData = {
       number: '01',
       title: 'High-Touchpoint Sanitisation',
       description:
-        'Door handles, lift call buttons, light switches, meeting room touchscreens, and shared kitchen appliances disinfected on every visit.',
+        'Door handles, lift buttons, light switches, meeting room controls, and shared kitchen surfaces disinfected every visit.',
     },
     {
       id: 'floor-presentation',
       number: '02',
       title: 'Consistent Floor Presentation',
       description:
-        'Reception stone, lift lobbies, and open-plan walkways maintained free of scuffs, tracked-in grit, and wet-weather marks.',
+        'Reception marble, lift lobbies, and open-plan walkways maintained free of scuffs, grit, and seasonal rain marks.',
     },
     {
       id: 'fresh-air-odour',
       number: '03',
       title: 'Fresh Air & Odour Control',
       description:
-        'Targeted washroom, drain, and waste-station neutralisation that leaves rooms genuinely fresh without overpowering synthetic scents.',
+        'Targeted washroom, drain, and bin-area neutralisation without overpowering synthetic fragrances.',
     },
     {
       id: 'dust-allergen',
       number: '04',
       title: 'Dust & Allergen Reduction',
       description:
-        'HEPA-filtered vacuuming and damp microfibre high-dusting that support cleaner indoor air and reduce seasonal office allergens.',
+        'HEPA-filtered vacuuming and microfibre high-dusting that improve indoor air quality and reduce seasonal allergens.',
     },
     {
       id: 'client-readiness',
       number: '05',
       title: 'Client & Visitor Readiness',
       description:
-        'Immaculate boardrooms, smudge-free glass partitions, and welcoming reception lounges ready for investors, clients, and candidates.',
+        'Immaculate boardrooms, glass partitions, and reception lounges that make an immediate impression.',
     },
   ],
 };
@@ -240,7 +446,7 @@ export const OFFICE_COMPLIANCE_SUSTAINABILITY_DATA: OfficeComplianceSustainabili
     eyebrow: 'Governance & safety',
     title: 'Compliance, Security & Risk Management',
     description:
-      'Your premises, staff, and sensitive client environments remain protected under strict operational governance frameworks:',
+      'Your premises, staff, and sensitive data remain protected under strict operational governance frameworks:',
     closingNote:
       'Every onboarding pack includes full insurance certificates, site RAMS, and COSHH safety data sheets ready for landlord or procurement sign-off.',
     points: [
@@ -274,7 +480,7 @@ export const OFFICE_COMPLIANCE_SUSTAINABILITY_DATA: OfficeComplianceSustainabili
     eyebrow: 'Eco-first operations',
     title: 'Sustainable & Responsible Cleaning',
     description:
-      'We help London businesses hit measurable environmental and social targets without compromising on daily hygiene standards:',
+      'We help London businesses hit measurable environmental and social goals without compromising hygiene:',
     closingNote:
       'Support your B Corp, ISO 14001, and ESG vendor audits with verifiable carbon-conscious cleaning operations.',
     points: [
@@ -308,6 +514,24 @@ export const OFFICE_MULTI_SITE_DATA: OfficeMultiSiteData = {
   eyebrow: 'Estate coverage',
   title: 'Multi-Site Office Cleaning Across London',
   lead: 'For organisations operating multiple floors or separate London postcodes, we deliver one dependable standard across your entire workspace estate:',
+  galleryImages: [
+    {
+      src: '/assets/multi-site-london-offices.webp',
+      alt: 'Modern multi-desk brick and glass London office workspace cleaned by Dazzle',
+      width: 454,
+      height: 340,
+      caption: 'Standardised SLAs across Shoreditch, City & West End sites',
+      focal: 'center',
+    },
+    {
+      src: '/assets/office-team-deep-clean-london.webp',
+      alt: 'Uniformed Dazzle cleaning crew mopping floors and detailing glazing in London',
+      width: 427,
+      height: 285,
+      caption: 'Scalable multi-floor teams for corporate relocations & HQs',
+      focal: 'portrait',
+    },
+  ],
   capabilities: [
     {
       id: 'centralised-account',
@@ -336,7 +560,7 @@ export const OFFICE_MULTI_SITE_DATA: OfficeMultiSiteData = {
   ],
   differentiatorsTitle: 'Why Dazzle Over Other Office Cleaning Companies in London?',
   differentiatorsSubtitle:
-    'We focus on lasting workplace value — not short-term, low-margin contracts that cut corners after month one.',
+    'We focus on lasting workplace value — not short-term, low-margin contracts.',
   differentiators: [
     {
       id: 'proactive-mgmt',
@@ -388,7 +612,7 @@ export const OFFICE_ESTIMATE_DATA: OfficeEstimateData = {
   eyebrow: 'Instant monthly guide',
   title: 'Estimate your London office cleaning cost',
   subtitle:
-    'Adjust your office size, weekly cleaning visits, and optional extras for a transparent monthly guide — no contact details required.',
+    'Adjust your office size, weekly cleaning visits, and optional extras for a transparent monthly estimate.',
   sizeLabel: 'Office floor area',
   minLabel: '500 sq ft',
   maxLabel: '50,000 sq ft',
@@ -398,9 +622,9 @@ export const OFFICE_ESTIMATE_DATA: OfficeEstimateData = {
   perMonthSuffix: '/ month',
   note: 'Guide price excluding VAT. Your fixed, itemised proposal follows a free London site survey.',
   bullets: [
-    'Transparent, itemised pricing — zero hidden fees',
+    'Transparent, itemised pricing',
     'Mobilisation in 7 working days or less',
-    'Free on-site London survey & RAMS included',
+    'Free on-site survey included',
   ],
   ctaLabel: 'Get my fixed quote',
   ctaHref: '#quote',
@@ -411,7 +635,7 @@ export const OFFICE_FAQ_DATA: OfficeFaqData = {
   eyebrow: 'FAQs',
   title: 'Questions about office cleaning in London',
   description:
-    'Clear, practical answers for London office managers, operations directors, and workplace teams.',
+    'Clear answers for office managers, operations directors, and facilities teams.',
   items: [
     {
       question: 'How much does office cleaning cost in London?',
@@ -471,6 +695,7 @@ export const OFFICE_QUOTE_DATA: OfficeQuoteData = {
   successMessage:
     'Thank you! Our London office cleaning team will respond with your tailored quote within 30 minutes.',
   validationErrorMessage: 'Please complete all required fields before requesting your quote.',
+  emailErrorMessage: 'Please enter a valid work email address so we can send your quote.',
   proofs: [
     { stars: '★★★★★', starsColor: 'gold', value: '4.8', valueSuffix: '/5', label: '108 Google reviews' },
     { stars: '★★★★★', starsColor: 'emerald', value: '4.9', valueSuffix: '/5', label: 'Trustpilot rating' },

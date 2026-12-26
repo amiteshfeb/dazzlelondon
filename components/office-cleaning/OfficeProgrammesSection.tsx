@@ -1,23 +1,17 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@/components/common';
 import { Reveal } from '@/components/motion';
 import { OFFICE_PROGRAMMES_DATA } from '@/data/office-cleaning';
 import type { ProgrammeCategory } from '@/types/office-cleaning';
-
-const PROGRAMME_IMAGES: Record<string, string> = {
-  'daily-periodic': 'https://dazzle.london/wp-content/uploads/2026/01/person-taking-care-office-cleaning-1200x675.jpg',
-  'desk-workstation': 'https://dazzle.london/wp-content/uploads/2026/01/person-taking-care-office-cleaning-1200x675.jpg',
-  'kitchen-breakout': 'https://dazzle.london/wp-content/uploads/2026/01/people-taking-care-office-cleaning-1024x681.jpg',
-  'washroom-consumables': 'https://dazzle.london/wp-content/uploads/2026/01/Commercial-Office-Retail-School-Cleaning-Professionals-in-London-1024x576.jpg',
-  'carpet-upholstery': 'https://dazzle.london/wp-content/uploads/2026/01/Commercial-Office-Retail-School-Cleaning-Professionals-in-London-1024x576.jpg',
-  'hard-floor': 'https://dazzle.london/wp-content/uploads/2026/01/people-taking-care-office-cleaning-1024x681.jpg',
-  'internal-windows': 'https://dazzle.london/wp-content/uploads/2026/01/Window-Cleaning-Images-768x1151.jpg',
-  'waste-recycling': 'https://dazzle.london/wp-content/uploads/2026/01/people-taking-care-office-cleaning-1024x681.jpg',
-};
+import { Programme3DIcon } from './OfficeCleaning3DArt';
 
 export function OfficeProgrammesSection() {
   const [activeCategory, setActiveCategory] = useState<ProgrammeCategory>('all');
+  const [activeProgrammeId, setActiveProgrammeId] = useState<string>(
+    OFFICE_PROGRAMMES_DATA.programmes[0].id
+  );
 
   const visibleProgrammes =
     activeCategory === 'all'
@@ -25,6 +19,27 @@ export function OfficeProgrammesSection() {
       : OFFICE_PROGRAMMES_DATA.programmes.filter(
           (item) => item.category === activeCategory
         );
+
+  const activeProgramme =
+    visibleProgrammes.find((item) => item.id === activeProgrammeId) ??
+    visibleProgrammes[0];
+
+  const handleCategoryChange = (category: ProgrammeCategory) => {
+    setActiveCategory(category);
+    const nextList =
+      category === 'all'
+        ? OFFICE_PROGRAMMES_DATA.programmes
+        : OFFICE_PROGRAMMES_DATA.programmes.filter(
+            (item) => item.category === category
+          );
+
+    if (
+      nextList.length > 0 &&
+      !nextList.some((item) => item.id === activeProgrammeId)
+    ) {
+      setActiveProgrammeId(nextList[0].id);
+    }
+  };
 
   return (
     <section className="section oc-section">
@@ -52,7 +67,7 @@ export function OfficeProgrammesSection() {
                   isActive ? 'oc-filter-pill is-active' : 'oc-filter-pill'
                 }
                 aria-pressed={isActive}
-                onClick={() => setActiveCategory(filter.id)}
+                onClick={() => handleCategoryChange(filter.id)}
               >
                 {filter.label}
               </button>
@@ -60,21 +75,102 @@ export function OfficeProgrammesSection() {
           })}
         </div>
 
-        <div className="oc-prog-grid">
-          {visibleProgrammes.map((programme) => (
-            <article key={programme.id} className="oc-clay-card oc-prog-card">
-              <div className="oc-prog-image-wrap">
-                <img src={PROGRAMME_IMAGES[programme.id]} alt={`${programme.title} for London offices`} loading="lazy" />
-                <span className="oc-prog-image-sparkle" aria-hidden="true">✦</span>
+        <div className="oc-studio-grid">
+          <div
+            className="oc-studio-list"
+            role="group"
+            aria-label="Select an office cleaning programme"
+          >
+            {visibleProgrammes.map((programme) => {
+              const isSelected = programme.id === activeProgramme.id;
+              return (
+                <button
+                  key={programme.id}
+                  type="button"
+                  className={
+                    isSelected ? 'oc-studio-chip is-active' : 'oc-studio-chip'
+                  }
+                  aria-pressed={isSelected}
+                  onClick={() => setActiveProgrammeId(programme.id)}
+                >
+                  <span className="oc-studio-chip-icon" aria-hidden="true">
+                    <Programme3DIcon iconKey={programme.iconKey} size="sm" />
+                  </span>
+                  <span className="oc-studio-chip-copy">
+                    <span className="oc-studio-chip-title">
+                      {programme.title}
+                    </span>
+                    <span className="oc-studio-chip-meta">
+                      {programme.categoryLabel}
+                    </span>
+                  </span>
+                  <span className="oc-studio-chip-tag">{programme.tag}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <article className="oc-studio-preview" aria-live="polite">
+            <div className="oc-studio-preview-top">
+              <div className="oc-studio-badges">
+                <span className="oc-prog-tag">{activeProgramme.tag}</span>
+                <span className="oc-prog-tag oc-prog-tag--plum">
+                  {activeProgramme.categoryLabel}
+                </span>
               </div>
-              <div className="oc-prog-card-top">
-                <span className="oc-prog-tag">{programme.tag}</span>
+            </div>
+
+            <figure className="oc-photo-frame oc-photo-frame--clay oc-studio-photo">
+              <div className="oc-photo-media">
+                <img
+                  src={activeProgramme.image.src}
+                  alt={activeProgramme.image.alt}
+                  width={activeProgramme.image.width}
+                  height={activeProgramme.image.height}
+                  loading="lazy"
+                  decoding="async"
+                  className={
+                    activeProgramme.image.focal === 'portrait'
+                      ? 'oc-photo-img oc-photo-img--portrait'
+                      : 'oc-photo-img'
+                  }
+                />
               </div>
-              <h3>{programme.title}</h3>
-              <p>{programme.description}</p>
-              <span className="oc-prog-cat-label">{programme.categoryLabel}</span>
-            </article>
-          ))}
+              {activeProgramme.image.caption && (
+                <figcaption className="oc-photo-caption">
+                  {activeProgramme.image.caption}
+                </figcaption>
+              )}
+            </figure>
+
+            <h3>{activeProgramme.title}</h3>
+            <p className="oc-studio-desc">{activeProgramme.description}</p>
+
+            <ul className="oc-studio-highlights">
+              {activeProgramme.highlights.map((highlight) => (
+                <li key={highlight}>
+                  <span className="oc-studio-check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                      <path
+                        d="M2.5 6.8L5.3 9.5L10.5 3.8"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="oc-studio-footer">
+              <Button variant="primary" href="#quote" showArrow>
+                Include in my quote
+              </Button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
