@@ -15,7 +15,58 @@ export interface PriceCalculatorProps {
   mode: 'hero' | 'full';
 }
 
+type HeroUnit = 'desks' | 'sqft' | 'sqm';
+
+const HERO_UNITS: Record<
+  HeroUnit,
+  { tab: string; min: number; max: number; step: number; defaultVal: number; suffix: string }
+> = {
+  desks: { tab: 'Desks', min: 5, max: 400, step: 5, defaultVal: 20, suffix: ' desks' },
+  sqft: { tab: 'Sq ft', min: 500, max: 50000, step: 250, defaultVal: 2500, suffix: ' sq ft' },
+  sqm: { tab: 'Sq m', min: 50, max: 5000, step: 25, defaultVal: 250, suffix: ' m²' },
+};
+
+const HERO_RATE = 22.75; // Never shown on screen.
+const HERO_SQFT_PER_DESK = 120;
+const HERO_SQFT_PER_SQM = 10.764;
+const HERO_SQFT_PER_HOUR = 1500;
+const HERO_MIN_HOURS_PER_WEEK = 10;
+
+function calcHeroMonthly(unit: HeroUnit, amount: number, daysPerWeek: number): number {
+  const sqft =
+    unit === 'desks'
+      ? amount * HERO_SQFT_PER_DESK
+      : unit === 'sqm'
+        ? amount * HERO_SQFT_PER_SQM
+        : amount;
+  const perVisitNeeded = Math.max(0.5, Math.round((sqft / HERO_SQFT_PER_HOUR) * 2) / 2);
+  const weekly = Math.max(perVisitNeeded * daysPerWeek, HERO_MIN_HOURS_PER_WEEK);
+  const monthlyHours = weekly * (52 / 12);
+  return Math.round((monthlyHours * HERO_RATE) / 10) * 10;
+}
+
+const HERO_EXTRA_OPTIONS = [
+  { value: 'washroom-supplies', label: 'Washroom supplies' },
+  { value: 'sanitary-bins', label: 'Sanitary bins' },
+  { value: 'windows', label: 'Window cleaning' },
+  { value: 'carpets', label: 'Carpet cleaning' },
+  { value: 'reception', label: 'Reception Management' },
+  { value: 'waste', label: 'Waste Management' },
+  { value: 'handyman', label: 'Handy Man' },
+  { value: 'fruit-snacks', label: 'Fruit & Healthy Snacks' },
+];
+
 export function PriceCalculator({ mode }: PriceCalculatorProps) {
+  const [heroStep, setHeroStep] = useState<number>(0); // 0=size/days, 1=extras, 2=details, 3=result
+  const [heroUnit, setHeroUnit] = useState<HeroUnit>('sqft');
+  const [heroAmount, setHeroAmount] = useState<number>(HERO_UNITS.sqft.defaultVal);
+  const [heroExtras, setHeroExtras] = useState<string[]>([]);
+  const [heroName, setHeroName] = useState('');
+  const [heroCompany, setHeroCompany] = useState('');
+  const [heroEmail, setHeroEmail] = useState('');
+  const [heroPhone, setHeroPhone] = useState('');
+  const [heroMessage, setHeroMessage] = useState('');
+  const [heroError, setHeroError] = useState('');
   const [size, setSize] = useState<number>(CALCULATOR_CONFIG.defaultSize);
   const [days, setDays] = useState<number>(CALCULATOR_CONFIG.defaultDays);
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
@@ -30,6 +81,12 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
     days,
     mode === 'full' ? extrasTotal : 0
   );
+
+  const activeUnit = HERO_UNITS[heroUnit];
+  const heroProgress =
+    ((heroAmount - activeUnit.min) / (activeUnit.max - activeUnit.min)) * 100;
+  const heroSliderBg = `linear-gradient(90deg, #8e1f5e 0%, #ee2679 ${heroProgress}%, #f1e2ea ${heroProgress}%, #f1e2ea 100%)`;
+  const heroMonthly = calcHeroMonthly(heroUnit, heroAmount, days);
 
   const progress =
     ((size - CALCULATOR_CONFIG.minSize) /
@@ -47,49 +104,314 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
   if (mode === 'hero') {
     const { calculator } = HERO_DATA;
 
+    const toggleHeroExtra = (val: string) => {
+      setHeroExtras((prev) =>
+        prev.includes(val) ? prev.filter((i) => i !== val) : [...prev, val]
+      );
+    };
+
+    const handleHeroSubmit = () => {
+      if (heroName.trim().length <= 1) {
+        setHeroError('Please add your name.');
+        return;
+      }
+      if (heroCompany.trim().length <= 1) {
+        setHeroError('Please add your company name.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(heroEmail.trim())) {
+        setHeroError('Please enter a valid email address.');
+        return;
+      }
+      if (heroPhone.replace(/\D/g, '').length < 10) {
+        setHeroError('Please enter a phone number we can call.');
+        return;
+      }
+      setHeroError('');
+      console.info('[demo] hero lead:', {
+        name: heroName.trim(),
+        company: heroCompany.trim(),
+        email: heroEmail.trim(),
+        phone: heroPhone.trim(),
+        message: heroMessage.trim(),
+        unit: heroUnit,
+        amount: heroAmount,
+        days,
+        extras: heroExtras,
+        monthlyEstimate: heroMonthly,
+      });
+      setHeroStep(3);
+    };
+
+    const handleHeroCta = () => {
+      if (heroStep === 0) setHeroStep(1);
+      else if (heroStep === 1) setHeroStep(2);
+      else if (heroStep === 2) handleHeroSubmit();
+    };
+
+    const heroCtaLabel =
+      heroStep === 0
+        ? calculator.ctaLabel
+        : heroStep === 1
+          ? 'Next: Your details'
+          : heroStep === 2
+            ? 'Show my estimate'
+            : 'Call 020 3551 9997';
+
     return (
       <aside className="calc-card" aria-label="Quick price estimate">
         <div className="calc-left">
-          <div className="calc-row">
-            <div className="calc-label">
-              <span>{calculator.sizeLabel}</span>
-              <span id="hero-size-val">{size.toLocaleString('en-GB')} sq ft</span>
-            </div>
-            <input
-              type="range"
-              className="range"
-              id="hero-size"
-              aria-label={calculator.sizeLabel}
-              min={CALCULATOR_CONFIG.minSize}
-              max={CALCULATOR_CONFIG.maxSize}
-              step={CALCULATOR_CONFIG.stepSize}
-              value={size}
-              style={{ background: sliderBackground }}
-              onChange={(e) => setSize(Number(e.target.value))}
-            />
-          </div>
-
-          <div className="calc-row">
-            <div className="calc-label">
-              <span>{calculator.daysLabel}</span>
-            </div>
-            <div className="days-grid" id="hero-days">
-              {CALCULATOR_CONFIG.dayOptions.map((day) => (
-                <motion.button
-                  key={day}
-                  type="button"
-                  className={days === day ? 'day-btn active' : 'day-btn'}
-                  data-days={day}
-                  aria-pressed={days === day}
-                  onClick={() => setDays(day)}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.12, ease: EASE_OUT }}
+          {heroStep === 0 && (
+            <>
+              <div className="calc-row">
+                <div className="calc-label">
+                  <span>{calculator.sizeLabel}</span>
+                  <span id="hero-size-val">
+                    {heroAmount.toLocaleString('en-GB')}
+                    {activeUnit.suffix}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  className="range"
+                  id="hero-size"
+                  aria-label={calculator.sizeLabel}
+                  min={activeUnit.min}
+                  max={activeUnit.max}
+                  step={activeUnit.step}
+                  value={heroAmount}
+                  style={{ background: heroSliderBg }}
+                  onChange={(e) => setHeroAmount(Number(e.target.value))}
+                />
+                <div
+                  style={{ display: 'flex', gap: 6, marginTop: 10 }}
+                  role="radiogroup"
+                  aria-label="Measure by"
                 >
-                  {day}
-                </motion.button>
-              ))}
+                  {(['desks', 'sqft', 'sqm'] as HeroUnit[]).map((u) => (
+                    <button
+                      key={u}
+                      type="button"
+                      aria-pressed={heroUnit === u}
+                      onClick={() => {
+                        setHeroUnit(u);
+                        setHeroAmount(HERO_UNITS[u].defaultVal);
+                      }}
+                      style={{
+                        border: heroUnit === u ? '1px solid #ee2679' : '1px solid #e9e2ee',
+                        background: heroUnit === u ? '#fbe8f1' : '#f8f5fa',
+                        color: heroUnit === u ? '#8e1f5e' : '#5a5f7a',
+                        borderRadius: 999,
+                        padding: '4px 10px',
+                        fontSize: 12,
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {HERO_UNITS[u].tab}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="calc-row">
+                <div className="calc-label">
+                  <span>{calculator.daysLabel}</span>
+                </div>
+                <div className="days-grid" id="hero-days">
+                  {CALCULATOR_CONFIG.dayOptions.map((day) => (
+                    <motion.button
+                      key={day}
+                      type="button"
+                      className={days === day ? 'day-btn active' : 'day-btn'}
+                      data-days={day}
+                      aria-pressed={days === day}
+                      onClick={() => setDays(day)}
+                      whileTap={{ scale: 0.95 }}
+                      transition={{ duration: 0.12, ease: EASE_OUT }}
+                    >
+                      {day}
+                    </motion.button>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
+          {heroStep === 1 && (
+            <div className="calc-row">
+              <div className="calc-label">
+                <span>Anything extra? (optional)</span>
+                <button
+                  type="button"
+                  onClick={() => setHeroStep(0)}
+                  style={{
+                    border: 0,
+                    background: 'none',
+                    color: '#8e1f5e',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    padding: 0,
+                  }}
+                >
+                  ← Back
+                </button>
+              </div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  gap: 6,
+                }}
+              >
+                {HERO_EXTRA_OPTIONS.map((opt) => {
+                  const active = heroExtras.includes(opt.value);
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => toggleHeroExtra(opt.value)}
+                      style={{
+                        border: active ? '1px solid #ee2679' : '1px solid #e9e2ee',
+                        background: active ? '#fbe8f1' : '#f8f5fa',
+                        color: '#2a0f38',
+                        borderRadius: 10,
+                        padding: '8px 10px',
+                        fontSize: 12,
+                        fontWeight: 600,
+                        textAlign: 'left',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <span>{opt.label}</span>
+                      <span style={{ color: '#ee2679', fontWeight: 700 }}>
+                        {active ? '✓' : '+'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
+
+          {heroStep === 2 && (
+            <div className="calc-row">
+              <div className="calc-label">
+                <span>Your details</span>
+                <button
+                  type="button"
+                  onClick={() => setHeroStep(1)}
+                  style={{
+                    border: 0,
+                    background: 'none',
+                    color: '#8e1f5e',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    padding: 0,
+                  }}
+                >
+                  ← Back
+                </button>
+              </div>
+              <div
+                className="form-grid"
+                style={{ margin: 0, gap: 8, gridTemplateColumns: '1fr' }}
+              >
+                <input
+                  className="field"
+                  style={{ padding: '10px 14px' }}
+                  type="text"
+                  placeholder="Your Name *"
+                  value={heroName}
+                  onChange={(e) => setHeroName(e.target.value)}
+                />
+                <input
+                  className="field"
+                  style={{ padding: '10px 14px' }}
+                  type="text"
+                  placeholder="Company *"
+                  value={heroCompany}
+                  onChange={(e) => setHeroCompany(e.target.value)}
+                />
+                <input
+                  className="field"
+                  style={{ padding: '10px 14px' }}
+                  type="email"
+                  placeholder="Email *"
+                  value={heroEmail}
+                  onChange={(e) => setHeroEmail(e.target.value)}
+                />
+                <input
+                  className="field"
+                  style={{ padding: '10px 14px' }}
+                  type="tel"
+                  placeholder="Phone *"
+                  value={heroPhone}
+                  onChange={(e) => setHeroPhone(e.target.value)}
+                />
+                <input
+                  className="field"
+                  style={{ padding: '10px 14px' }}
+                  type="text"
+                  placeholder="Message (optional)"
+                  value={heroMessage}
+                  onChange={(e) => setHeroMessage(e.target.value)}
+                />
+              </div>
+              {heroError && (
+                <p style={{ color: '#b3261e', fontSize: 12, fontWeight: 600, margin: '8px 0 0' }}>
+                  {heroError}
+                </p>
+              )}
+            </div>
+          )}
+
+          {heroStep === 3 && (
+            <div className="calc-row">
+              <div className="calc-label">
+                <span>Thanks, {heroName.trim().split(' ')[0] || 'there'}!</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHeroStep(0);
+                    setHeroExtras([]);
+                    setHeroName('');
+                    setHeroCompany('');
+                    setHeroEmail('');
+                    setHeroPhone('');
+                    setHeroMessage('');
+                    setHeroError('');
+                  }}
+                  style={{
+                    border: 0,
+                    background: 'none',
+                    color: '#8e1f5e',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    padding: 0,
+                  }}
+                >
+                  Start again
+                </button>
+              </div>
+              <p style={{ fontSize: 13, color: '#2a0f38', margin: '0 0 8px' }}>
+                {heroAmount.toLocaleString('en-GB')}
+                {activeUnit.suffix} · {days} days/week
+                {heroExtras.length > 0 ? ` + ${heroExtras.length} extra(s)` : ''}
+              </p>
+              <p style={{ fontSize: 12, color: '#5a5f7a', margin: 0 }}>
+                One of our FM specialists will contact you very shortly to follow up.
+                {heroExtras.length > 0 ? " We'll email you prices for your selected extras." : ''}
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="calc-right">
@@ -107,24 +429,25 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
             <motion.div
               className="calc-price"
               id="hero-price"
-              key={estimate.formattedRange}
+              key={heroMonthly}
               initial={{ opacity: 0.4, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.2, ease: EASE_OUT }}
             >
-              {estimate.formattedRange}{' '}
+              £{heroMonthly.toLocaleString('en-GB')}{' '}
               <span className="calc-price-suffix">{calculator.perMonthSuffix}</span>
             </motion.div>
             <p className="calc-note">{calculator.note}</p>
           </div>
           <Button
             variant="primary"
-            href={calculator.ctaHref}
+            href={heroStep === 3 ? 'tel:02035519997' : undefined}
             fullWidth
-            showArrow
+            showArrow={heroStep < 3}
+            onClick={heroStep < 3 ? handleHeroCta : undefined}
             className="calc-cta-btn"
           >
-            {calculator.ctaLabel}
+            {heroCtaLabel}
           </Button>
         </div>
       </aside>
