@@ -2,15 +2,23 @@
 
 import Link from 'next/link';
 import type React from 'react';
-import { useState } from 'react';
+import { ArrowRightIcon, NavIcon, PhoneIcon } from '@/components/common/NavIcons';
 import {
-  ABOUT_MEGA_MENU,
+  ABOUT_MEGA_GROUPS,
   CONTACT_INFO,
   INDUSTRIES_MEGA_MENU,
   LOCATIONS_MEGA_MENU,
+  LONDON_DISTRICTS_MEGA_MENU,
+  MEGA_MENU_FOOTER,
+  MEGA_MENU_OVERVIEW_LINKS,
+  MEGA_MENU_SPOTLIGHTS,
   SERVICES_MEGA_MENU,
 } from '@/data/navigation';
-import type { MegaMenuCategory, MegaMenuKey, MegaMenuLink } from '@/types/dazzle';
+import type {
+  MegaMenuCategory,
+  MegaMenuKey,
+  MegaMenuSpotlight,
+} from '@/types/dazzle';
 
 const EXTERNAL_OR_PROTOCOL_RE = /^(https?:\/\/|tel:|mailto:)/i;
 const EXTERNAL_HTTP_RE = /^https?:\/\//i;
@@ -18,20 +26,14 @@ const EXTERNAL_HTTP_RE = /^https?:\/\//i;
 interface MegaMenuNavLinkProps {
   href: string;
   className?: string;
-  style?: React.CSSProperties;
   onClick?: () => void;
-  onMouseEnter?: () => void;
-  onFocus?: () => void;
   children: React.ReactNode;
 }
 
 function MegaMenuNavLink({
   href,
   className,
-  style,
   onClick,
-  onMouseEnter,
-  onFocus,
   children,
 }: MegaMenuNavLinkProps) {
   if (EXTERNAL_OR_PROTOCOL_RE.test(href)) {
@@ -40,12 +42,9 @@ function MegaMenuNavLink({
       <a
         href={href}
         className={className}
-        style={style}
         target={isHttp ? '_blank' : undefined}
         rel={isHttp ? 'noopener noreferrer' : undefined}
         onClick={onClick}
-        onMouseEnter={onMouseEnter}
-        onFocus={onFocus}
       >
         {children}
       </a>
@@ -53,14 +52,7 @@ function MegaMenuNavLink({
   }
 
   return (
-    <Link
-      href={href}
-      className={className}
-      style={style}
-      onClick={onClick}
-      onMouseEnter={onMouseEnter}
-      onFocus={onFocus}
-    >
+    <Link href={href} className={className} onClick={onClick}>
       {children}
     </Link>
   );
@@ -68,298 +60,380 @@ function MegaMenuNavLink({
 
 export interface MegaMenuProps {
   activeKey: MegaMenuKey | null;
-  onClose: () => void;
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
+  panelId?: string;
+  triggerId?: string;
+  onNavigate?: () => void;
+  onClose?: () => void;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
 }
 
-function ArrowIcon() {
+function SpotlightRail({
+  spotlight,
+  variant = 'default',
+  onNavigate,
+}: {
+  spotlight: MegaMenuSpotlight;
+  variant?: 'default' | 'proof';
+  onNavigate: () => void;
+}) {
   return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 18 18"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
+    <aside
+      className={
+        variant === 'proof' ? 'mm-spotlight mm-spotlight--proof' : 'mm-spotlight'
+      }
+      aria-label={spotlight.eyebrow}
     >
-      <path
-        d="M3.75 9H14.25M9.75 4.5L14.25 9L9.75 13.5"
-        stroke="currentColor"
-        strokeWidth="1.275"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+      <span className="mm-spotlight-eyebrow">{spotlight.eyebrow}</span>
+      <h4 className="mm-spotlight-heading">{spotlight.heading}</h4>
+      <p className="mm-spotlight-body">{spotlight.body}</p>
+
+      {spotlight.metrics && spotlight.metrics.length > 0 && (
+        <div className="mm-metrics-row">
+          {spotlight.metrics.map((metric) => (
+            <div key={metric.label} className="mm-metric">
+              <strong className="mm-metric-value">{metric.value}</strong>
+              <span className="mm-metric-label">{metric.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="mm-spotlight-actions">
+        <MegaMenuNavLink
+          href={spotlight.primaryCta.href}
+          className="mm-spotlight-cta"
+          onClick={onNavigate}
+        >
+          <span>{spotlight.primaryCta.label}</span>
+          <ArrowRightIcon size={15} />
+        </MegaMenuNavLink>
+
+        {spotlight.secondaryLink && (
+          <MegaMenuNavLink
+            href={spotlight.secondaryLink.href}
+            className="mm-spotlight-secondary"
+            onClick={onNavigate}
+          >
+            <span>{spotlight.secondaryLink.label}</span>
+            <ArrowRightIcon size={14} />
+          </MegaMenuNavLink>
+        )}
+      </div>
+    </aside>
   );
 }
 
-interface CategoryExplorerProps {
-  categories: MegaMenuCategory[];
-  menuLabel: string;
-  ctaHref: string;
-  ctaLabel: string;
-  viewAllHref?: string;
-  viewAllLabel?: string;
-  onClose: () => void;
-}
-
-function CategoryExplorer({
+function CategoryColumns({
   categories,
-  menuLabel,
-  ctaHref,
-  ctaLabel,
-  viewAllHref,
-  viewAllLabel,
-  onClose,
-}: CategoryExplorerProps) {
-  const [activeCatId, setActiveCatId] = useState<string>(categories[0]?.id ?? '');
-  const [hoveredLink, setHoveredLink] = useState<MegaMenuLink | null>(null);
-
-  const activeCategory =
-    categories.find((cat) => cat.id === activeCatId) ?? categories[0];
-
-  if (!activeCategory) return null;
-
-  const previewImage = hoveredLink?.imageSrc ?? activeCategory.imageSrc;
-  const previewTitle = hoveredLink?.label ?? activeCategory.label;
-  const previewDesc = hoveredLink?.description ?? activeCategory.tagline;
-  const previewHref = hoveredLink?.href ?? ctaHref;
-
+  columns,
+  overviewHref,
+  overviewLabel,
+  spotlight,
+  spotlightVariant = 'default',
+  onNavigate,
+}: {
+  categories: MegaMenuCategory[];
+  columns: 2 | 3;
+  overviewHref: string;
+  overviewLabel: string;
+  spotlight: MegaMenuSpotlight;
+  spotlightVariant?: 'default' | 'proof';
+  onNavigate: () => void;
+}) {
   return (
-    <div className="mm-grid">
-      <div className="mm-rail" role="tablist" aria-label={`${menuLabel} categories`}>
-        {categories.map((cat, idx) => {
-          const isActive = cat.id === activeCategory.id;
-          const indexNum = String(idx + 1).padStart(2, '0');
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={isActive ? 'mm-tab active' : 'mm-tab'}
-              onMouseEnter={() => {
-                setActiveCatId(cat.id);
-                setHoveredLink(null);
-              }}
-              onFocus={() => {
-                setActiveCatId(cat.id);
-                setHoveredLink(null);
-              }}
-              onClick={() => {
-                setActiveCatId(cat.id);
-                setHoveredLink(null);
-              }}
-            >
-              <span className="mm-tab-left">
-                <span className="mm-tab-num">{indexNum}</span>
-                <span className="mm-tab-label">{cat.label}</span>
-              </span>
-              <span className="mm-tab-count">{cat.links.length}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="mm-links-area" key={activeCategory.id}>
-        <div className="mm-links-head">
-          <span className="mm-eyebrow">{activeCategory.label}</span>
-          <p className="mm-tagline">{activeCategory.tagline}</p>
-          {viewAllHref && viewAllLabel && (
-            <MegaMenuNavLink
-              href={viewAllHref}
-              className="card-link"
-              style={{ color: 'var(--pink-soft)', marginLeft: 'auto' }}
-              onClick={onClose}
-            >
-              {viewAllLabel} <ArrowIcon />
-            </MegaMenuNavLink>
-          )}
-        </div>
-
-        <ul className="mm-links-grid">
-          {activeCategory.links.map((link) => (
-            <li key={`${activeCategory.id}-${link.label}`}>
-              <MegaMenuNavLink
-                href={link.href}
-                className="mm-link-item"
-                onMouseEnter={() => setHoveredLink(link)}
-                onFocus={() => setHoveredLink(link)}
-                onClick={onClose}
+    <div
+      className={
+        columns === 3
+          ? 'mm-layout mm-layout--3col'
+          : 'mm-layout mm-layout--about'
+      }
+    >
+      <div className="mm-main">
+        <div
+          className={columns === 3 ? 'mm-groups mm-groups--3' : 'mm-groups mm-groups--2'}
+        >
+          {categories.map((cat) => {
+            const headingId = `mm-group-${cat.id}`;
+            return (
+              <section
+                key={cat.id}
+                className="mm-group"
+                aria-labelledby={headingId}
               >
-                <div className="mm-link-top">
-                  <span className="mm-link-title">{link.label}</span>
-                  <span className="mm-link-arrow">
-                    <ArrowIcon />
-                  </span>
+                <div className="mm-group-head">
+                  <h3 id={headingId} className="mm-group-title">
+                    {cat.label}
+                  </h3>
                 </div>
-                {link.description && (
-                  <p className="mm-link-desc">{link.description}</p>
-                )}
-              </MegaMenuNavLink>
-            </li>
-          ))}
-        </ul>
+
+                <ul className="mm-list">
+                  {cat.links.map((link) => (
+                    <li key={`${cat.id}-${link.label}`} className="mm-list-item">
+                      <MegaMenuNavLink
+                        href={link.href}
+                        className="mm-row"
+                        onClick={onNavigate}
+                      >
+                        <span className="mm-icon-tile" aria-hidden="true">
+                          <NavIcon iconKey={link.iconKey} size={18} />
+                        </span>
+                        <span className="mm-row-body">
+                          <span className="mm-row-head">
+                            <span className="mm-row-title">{link.label}</span>
+                            {link.badge && (
+                              <span className="mm-badge">{link.badge}</span>
+                            )}
+                          </span>
+                          {link.description && (
+                            <span className="mm-row-desc">{link.description}</span>
+                          )}
+                        </span>
+                        <span className="mm-row-arrow" aria-hidden="true">
+                          <ArrowRightIcon size={15} />
+                        </span>
+                      </MegaMenuNavLink>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
+
+        <div className="mm-overview-bar">
+          <MegaMenuNavLink
+            href={overviewHref}
+            className="mm-overview-link"
+            onClick={onNavigate}
+          >
+            <span>{overviewLabel}</span>
+            <ArrowRightIcon size={15} />
+          </MegaMenuNavLink>
+        </div>
       </div>
 
-      <MegaMenuNavLink
-        href={previewHref}
-        className="mm-preview"
-        onClick={onClose}
-      >
-        <div className="mm-preview-media">
-          <img
-            key={previewImage}
-            src={previewImage}
-            alt={previewTitle}
-            className="mm-preview-img"
-          />
-        </div>
-        <div className="mm-preview-body">
-          <h4 className="mm-preview-title">{previewTitle}</h4>
-          <p className="mm-preview-desc">{previewDesc}</p>
-          <span className="mm-preview-cta">
-            {hoveredLink ? 'View service' : ctaLabel} <ArrowIcon />
-          </span>
-        </div>
-      </MegaMenuNavLink>
+      <SpotlightRail
+        spotlight={spotlight}
+        variant={spotlightVariant}
+        onNavigate={onNavigate}
+      />
     </div>
   );
 }
 
 export function MegaMenu({
   activeKey,
+  panelId,
+  triggerId,
+  onNavigate,
   onClose,
   onMouseEnter,
   onMouseLeave,
 }: MegaMenuProps) {
   if (!activeKey) return null;
 
+  const handleNavigate = () => {
+    onNavigate?.();
+    onClose?.();
+  };
+
+  const overview = MEGA_MENU_OVERVIEW_LINKS[activeKey];
+  const spotlight = MEGA_MENU_SPOTLIGHTS[activeKey];
+  const resolvedPanelId = panelId ?? `mega-panel-${activeKey}`;
+
   return (
     <div
+      id={resolvedPanelId}
       className="mm-stage"
+      role="region"
+      aria-labelledby={triggerId}
+      aria-label={triggerId ? undefined : `${activeKey} menu`}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      role="region"
-      aria-label="Mega menu"
     >
       <div className="container">
-        <div className="mm-panel" key={activeKey}>
+        <div className={`mm-panel mm-panel--${activeKey}`}>
           {activeKey === 'services' && (
-            <CategoryExplorer
+            <CategoryColumns
               categories={SERVICES_MEGA_MENU}
-              menuLabel="Services"
-              ctaHref="/contact"
-              ctaLabel="Get a free quote"
-              viewAllHref="/services"
-              viewAllLabel="View all services"
-              onClose={onClose}
+              columns={3}
+              overviewHref={overview.href}
+              overviewLabel={overview.label}
+              spotlight={spotlight}
+              onNavigate={handleNavigate}
             />
           )}
 
           {activeKey === 'industries' && (
-            <CategoryExplorer
+            <CategoryColumns
               categories={INDUSTRIES_MEGA_MENU}
-              menuLabel="Industries"
-              ctaHref="/contact"
-              ctaLabel="Tailored sector quote"
-              onClose={onClose}
+              columns={3}
+              overviewHref={overview.href}
+              overviewLabel={overview.label}
+              spotlight={spotlight}
+              onNavigate={handleNavigate}
             />
           )}
 
           {activeKey === 'locations' && (
-            <div className="mm-locations">
-              <div className="mm-section-head">
-                <span className="mm-eyebrow">UK Coverage</span>
-                <p className="mm-tagline">
-                  Local operational hubs delivering consistent, Real Living Wage cleaning across major cities.
-                </p>
-                <MegaMenuNavLink
-                  href="/locations"
-                  className="card-link"
-                  style={{ color: 'var(--pink-soft)', marginLeft: 'auto' }}
-                  onClick={onClose}
+            <div className="mm-layout mm-layout--locations">
+              <div className="mm-main">
+                <section
+                  className="mm-group"
+                  aria-labelledby="mm-group-london-districts"
                 >
-                  View all locations <ArrowIcon />
-                </MegaMenuNavLink>
-              </div>
-              <div className="mm-locations-grid">
-                {LOCATIONS_MEGA_MENU.map((loc, index) => (
+                  <div className="mm-group-head">
+                    <h3 id="mm-group-london-districts" className="mm-group-title">
+                      London Commercial Districts
+                    </h3>
+                    <span className="mm-group-meta">8 core zones</span>
+                  </div>
+
+                  <ul className="mm-districts-grid">
+                    {LONDON_DISTRICTS_MEGA_MENU.map((district) => (
+                      <li key={district.href} className="mm-list-item">
+                        <MegaMenuNavLink
+                          href={district.href}
+                          className="mm-row mm-row--district"
+                          onClick={handleNavigate}
+                        >
+                          <span className="mm-icon-tile" aria-hidden="true">
+                            <NavIcon
+                              iconKey={district.iconKey ?? 'district'}
+                              size={18}
+                            />
+                          </span>
+                          <span className="mm-row-body">
+                            <span className="mm-row-head">
+                              <span className="mm-row-title">{district.label}</span>
+                              <span className="mm-postcode-tag">
+                                {district.postcodeTag}
+                              </span>
+                            </span>
+                            {district.description && (
+                              <span className="mm-row-desc">
+                                {district.description}
+                              </span>
+                            )}
+                          </span>
+                          <span className="mm-row-arrow" aria-hidden="true">
+                            <ArrowRightIcon size={15} />
+                          </span>
+                        </MegaMenuNavLink>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                <div className="mm-overview-bar">
                   <MegaMenuNavLink
-                    key={loc.city}
-                    href={loc.href}
-                    className="mm-float-card"
-                    style={{ '--mm-i': index } as React.CSSProperties}
-                    onClick={onClose}
+                    href={overview.href}
+                    className="mm-overview-link"
+                    onClick={handleNavigate}
                   >
-                    <div className="mm-float-media">
-                      <img src={loc.imageSrc} alt={loc.imageAlt} />
-                      {loc.hq && <span className="mm-hq-pill">HQ</span>}
-                    </div>
-                    <div className="mm-float-body">
-                      <span className="mm-float-eyebrow">{loc.region}</span>
-                      <div className="mm-float-title-row">
-                        <h4>{loc.city}</h4>
-                        <span className="mm-link-arrow">
-                          <ArrowIcon />
-                        </span>
-                      </div>
-                      <p>{loc.description}</p>
-                    </div>
+                    <span>{overview.label}</span>
+                    <ArrowRightIcon size={15} />
                   </MegaMenuNavLink>
-                ))}
+                </div>
               </div>
+
+              <aside
+                className="mm-spotlight mm-spotlight--hubs"
+                aria-labelledby="mm-group-uk-hubs"
+              >
+                <div className="mm-group-head">
+                  <h3 id="mm-group-uk-hubs" className="mm-group-title">
+                    UK Regional Hubs
+                  </h3>
+                </div>
+
+                <ul className="mm-hubs-list">
+                  {LOCATIONS_MEGA_MENU.map((loc) => (
+                    <li key={loc.city} className="mm-list-item">
+                      <MegaMenuNavLink
+                        href={loc.href}
+                        className="mm-row mm-row--hub"
+                        onClick={handleNavigate}
+                      >
+                        <span className="mm-icon-tile" aria-hidden="true">
+                          <NavIcon
+                            iconKey={loc.iconKey ?? (loc.hq ? 'hq' : 'hub')}
+                            size={18}
+                          />
+                        </span>
+                        <span className="mm-row-body">
+                          <span className="mm-row-head">
+                            <span className="mm-row-title">{loc.city}</span>
+                            {(loc.badge || loc.hq) && (
+                              <span className="mm-badge">{loc.badge ?? 'HQ'}</span>
+                            )}
+                          </span>
+                          <span className="mm-row-desc">{loc.region}</span>
+                        </span>
+                        <span className="mm-row-arrow" aria-hidden="true">
+                          <ArrowRightIcon size={15} />
+                        </span>
+                      </MegaMenuNavLink>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mm-spotlight-actions mm-hubs-actions">
+                  <MegaMenuNavLink
+                    href={spotlight.primaryCta.href}
+                    className="mm-spotlight-cta"
+                    onClick={handleNavigate}
+                  >
+                    <span>{spotlight.primaryCta.label}</span>
+                    <ArrowRightIcon size={15} />
+                  </MegaMenuNavLink>
+                  {spotlight.secondaryLink && (
+                    <MegaMenuNavLink
+                      href={spotlight.secondaryLink.href}
+                      className="mm-spotlight-secondary"
+                      onClick={handleNavigate}
+                    >
+                      <span>{spotlight.secondaryLink.label}</span>
+                      <ArrowRightIcon size={14} />
+                    </MegaMenuNavLink>
+                  )}
+                </div>
+              </aside>
             </div>
           )}
 
           {activeKey === 'about' && (
-            <div className="mm-about">
-              <div className="mm-section-head">
-                <span className="mm-eyebrow">Dazzle London</span>
-                <p className="mm-tagline">
-                  Award-winning workplace wellbeing partner driven by people, compliance and sustainability.
-                </p>
-              </div>
-              <div className="mm-about-grid">
-                {ABOUT_MEGA_MENU.map((card, index) => (
-                  <MegaMenuNavLink
-                    key={card.label}
-                    href={card.href}
-                    className="mm-float-card"
-                    style={{ '--mm-i': index } as React.CSSProperties}
-                    onClick={onClose}
-                  >
-                    <div className="mm-float-media">
-                      <img src={card.imageSrc} alt={card.imageAlt} />
-                    </div>
-                    <div className="mm-float-body">
-                      <span className="mm-float-eyebrow">{card.eyebrow}</span>
-                      <div className="mm-float-title-row">
-                        <h4>{card.label}</h4>
-                        <span className="mm-link-arrow">
-                          <ArrowIcon />
-                        </span>
-                      </div>
-                      <p>{card.description}</p>
-                    </div>
-                  </MegaMenuNavLink>
-                ))}
-              </div>
-            </div>
+            <CategoryColumns
+              categories={ABOUT_MEGA_GROUPS}
+              columns={2}
+              overviewHref={overview.href}
+              overviewLabel={overview.label}
+              spotlight={spotlight}
+              spotlightVariant="proof"
+              onNavigate={handleNavigate}
+            />
           )}
 
           <div className="mm-footer">
-            <span className="mm-footer-note">
-              Mobilisation in 7 working days or less · £10M insured
-            </span>
+            <span className="mm-footer-note">{MEGA_MENU_FOOTER.note}</span>
             <div className="mm-footer-right">
-              <a href={CONTACT_INFO.phoneHref} className="mm-footer-phone">
-                {CONTACT_INFO.phoneDisplay}
+              <a
+                href={CONTACT_INFO.phoneHref}
+                className="mm-footer-phone"
+                onClick={handleNavigate}
+              >
+                <PhoneIcon size={15} />
+                <span>{CONTACT_INFO.phoneDisplay}</span>
               </a>
-              <Link href="/contact" className="mm-footer-cta" onClick={onClose}>
-                Request a site survey <ArrowIcon />
-              </Link>
+              <MegaMenuNavLink
+                href={MEGA_MENU_FOOTER.ctaHref}
+                className="mm-footer-cta"
+                onClick={handleNavigate}
+              >
+                <span>{MEGA_MENU_FOOTER.ctaLabel}</span>
+                <ArrowRightIcon size={14} />
+              </MegaMenuNavLink>
             </div>
           </div>
         </div>

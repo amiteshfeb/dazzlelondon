@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Button } from '@/components/common';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { INSIGHTS_DATA } from '@/data/home';
@@ -29,7 +30,9 @@ export function InsightsSection() {
                 <img src={post.imageSrc} alt={post.imageAlt} />
                 <div className="blog-body">
                   <span className="blog-date">{post.date}</span>
-                  <h3>{post.title}</h3>
+                  <h3>
+                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                  </h3>
                   <p>{post.excerpt}</p>
                 </div>
               </article>

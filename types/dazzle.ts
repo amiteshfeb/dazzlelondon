@@ -1,5 +1,42 @@
 export type MegaMenuKey = 'services' | 'industries' | 'locations' | 'about';
 
+export type NavIconKey =
+  | 'office'
+  | 'daily'
+  | 'commercial'
+  | 'daytime'
+  | 'communal'
+  | 'window'
+  | 'carpet'
+  | 'handyperson'
+  | 'washroom'
+  | 'reception'
+  | 'wellbeing'
+  | 'waste'
+  | 'corporate'
+  | 'finance'
+  | 'legal'
+  | 'tech'
+  | 'retail'
+  | 'hospitality'
+  | 'gym'
+  | 'coworking'
+  | 'property'
+  | 'education'
+  | 'medical'
+  | 'industrial'
+  | 'district'
+  | 'hub'
+  | 'hq'
+  | 'people'
+  | 'techPortal'
+  | 'insights'
+  | 'faq'
+  | 'shield'
+  | 'ev'
+  | 'award'
+  | 'survey';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -7,12 +44,15 @@ export interface NavItem {
   megaMenuKey?: MegaMenuKey;
 }
 
+export type HeaderNavItem = NavItem;
+
 export interface MegaMenuLink {
   label: string;
   href: string;
   description?: string;
   imageSrc?: string;
   badge?: string;
+  iconKey?: NavIconKey;
 }
 
 export interface MegaMenuCategory {
@@ -32,6 +72,16 @@ export interface MegaMenuLocationCard {
   imageSrc: string;
   imageAlt: string;
   hq?: boolean;
+  badge?: string;
+  iconKey?: NavIconKey;
+}
+
+export interface LondonDistrictNavItem {
+  label: string;
+  postcodeTag: string;
+  href: string;
+  description?: string;
+  iconKey?: NavIconKey;
 }
 
 export interface MegaMenuAboutCard {
@@ -41,6 +91,31 @@ export interface MegaMenuAboutCard {
   href: string;
   imageSrc: string;
   imageAlt: string;
+}
+
+export interface MegaMenuSpotlightMetric {
+  value: string;
+  label: string;
+}
+
+export interface MegaMenuSpotlight {
+  eyebrow: string;
+  heading: string;
+  body: string;
+  primaryCta: { label: string; href: string };
+  secondaryLink?: { label: string; href: string };
+  metrics?: MegaMenuSpotlightMetric[];
+}
+
+export interface MegaMenuOverviewLink {
+  label: string;
+  href: string;
+}
+
+export interface MegaMenuFooterConfig {
+  note: string;
+  ctaLabel: string;
+  ctaHref: string;
 }
 
 export interface RatingItem {
@@ -394,6 +469,7 @@ export interface FaqSectionData {
 }
 
 export interface BlogPostItem {
+  slug: string;
   imageSrc: string;
   imageAlt: string;
   date: string;

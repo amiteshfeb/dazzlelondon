@@ -9,7 +9,7 @@ export const CONTACT_PAGE_DATA: ContactPageData = {
     'Contact Dazzle London for commercial cleaning, office cleaning, and workplace wellbeing quotes. London HQ & Birmingham regional hub — responded to within 30 minutes.',
   hero: {
     eyebrow: 'Quotes responded to within 30 minutes',
-    title: 'Contact Dazzle London',
+    title: 'Let’s talk about your workplace',
     lead: "Tell us about your premises and schedule and our London operations team will reply within 30 minutes with a clear, tailored quote — zero hard sell and no hidden charges.",
   },
   channels: {
@@ -41,7 +41,7 @@ export const CONTACT_PAGE_DATA: ContactPageData = {
     },
   ],
   form: {
-    title: 'Request your free quote',
+    title: 'A few details, then we’ll take it from here',
     subtitle: 'No spam. No pushy sales calls. Just an honest, itemised quote from our team.',
     submitLabel: 'Get a Free Quote',
     successMessage: 'Thank you! Our London team will respond within 30 minutes.',

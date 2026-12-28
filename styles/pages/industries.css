@@ -1,0 +1,386 @@
+/* ==========================================================================
+   Dazzle London — /industries (Main Services Directory Page)
+   --------------------------------------------------------------------------
+   Strictly .in-* scoped classes using tokens from styles/common.css.
+   ========================================================================== */
+
+.in-section {
+  position: relative;
+  overflow-x: clip;
+}
+
+.in-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.in-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.in-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(249, 198, 220, 0.24);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.in-trust-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--pink);
+  box-shadow: 0 0 8px rgba(238, 38, 121, 0.7);
+  flex-shrink: 0;
+}
+
+/* Directory Filter Bar */
+.in-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.in-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--violet-950);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.in-filter-btn:hover {
+  border-color: var(--pink);
+  color: var(--pink-dark);
+}
+
+.in-filter-btn.is-active {
+  background: var(--grad-pink);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(238, 38, 121, 0.28);
+}
+
+.in-filter-btn:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.in-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(28, 10, 38, 0.08);
+  color: inherit;
+}
+
+.in-filter-btn.is-active .in-filter-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Services Grid */
+.in-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.in-grid > * {
+  min-width: 0;
+}
+
+.in-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.in-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(238, 38, 121, 0.35);
+  box-shadow: 0 18px 38px rgba(28, 10, 38, 0.12);
+}
+
+.in-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--violet-950);
+}
+
+.in-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.in-card:hover .in-card-media img {
+  transform: scale(1.04);
+}
+
+.in-card-badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.in-cat-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(28, 10, 38, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.in-promo-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--grad-pink);
+  box-shadow: 0 6px 16px rgba(238, 38, 121, 0.35);
+}
+
+.in-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+}
+
+.in-card-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.in-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--violet-800), var(--violet-950));
+  border: 1px solid rgba(67, 30, 86, 0.35);
+  flex-shrink: 0;
+  padding: 10px;
+  box-shadow: 0 5px 12px rgba(67, 30, 86, 0.16);
+}
+
+.in-card-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.in-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--violet-950);
+  line-height: 1.25;
+}
+
+.in-card-summary {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.in-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 12px 0;
+  margin-bottom: 14px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--violet-950);
+  font-weight: 600;
+}
+
+.in-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.in-meta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--pink);
+}
+
+/* Delivery Standards Band */
+.in-standards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.in-standards-grid > * {
+  min-width: 0;
+}
+
+.in-standard-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  height: 100%;
+}
+
+.in-standard-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(238, 38, 121, 0.1);
+  border: 1px solid rgba(238, 38, 121, 0.18);
+  padding: 10px;
+}
+
+.in-standard-icon img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.in-standard-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--violet-950);
+}
+
+.in-standard-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Plum CTA Banner */
+.in-cta-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.in-cta-box h2 {
+  font-size: clamp(28px, 3.6vw, 42px);
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.in-cta-box p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+.in-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 1120px) {
+  .in-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .in-standards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .in-cta-box {
+    grid-template-columns: 1fr;
+  }
+
+  .in-cta-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 680px) {
+  .in-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .in-hero-actions .btn {
+    width: 100%;
+  }
+
+  .in-grid,
+  .in-standards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .in-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .in-cta-actions .btn {
+    width: 100%;
+  }
+}

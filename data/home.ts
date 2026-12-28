@@ -637,9 +637,10 @@ export const INSIGHTS_DATA: InsightsSectionData = {
   id: 'insights',
   title: 'Insights & ideas',
   ctaLabel: 'View all blogs',
-  ctaHref: '#insights',
+  ctaHref: '/blog',
   posts: [
     {
+      slug: 'retail-cleaning-welcoming-professional-store',
       imageSrc: '/assets/img_e88a280c.webp',
       imageAlt: 'Retail Cleaning',
       date: 'December 2, 2026',
@@ -648,6 +649,7 @@ export const INSIGHTS_DATA: InsightsSectionData = {
         'A clean retail environment is essential for creating a positive customer experience. Retail cleaning helps businesses maintain attractive premises, protect their products, and support staff wellbeing.',
     },
     {
+      slug: 'how-often-should-office-be-cleaned-london-guide',
       imageSrc: '/assets/img_b5305c4d.webp',
       imageAlt: 'How Often Should an Office Be Cleaned',
       date: 'November 3, 2026',
@@ -656,6 +658,7 @@ export const INSIGHTS_DATA: InsightsSectionData = {
         'Ask ten facilities managers how often their office should be cleaned and you’ll get ten different replies. The honest answer is it is contingent upon your footfall and occupancy.',
     },
     {
+      slug: 'office-cleaning-cost-london-2026-pricing-guide',
       imageSrc: '/assets/img_416626e6.webp',
       imageAlt: 'Office Cleaning Cost London',
       date: 'October 7, 2026',
