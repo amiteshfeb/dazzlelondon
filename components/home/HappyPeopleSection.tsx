@@ -126,6 +126,55 @@ export function HappyPeopleSection() {
             </h2>
             <p className="hp-lead">{HAPPY_PEOPLE_DATA.lead}</p>
 
+            <div
+              style={{
+                marginTop: '20px',
+                marginBottom: '24px',
+                padding: '18px 20px',
+                borderRadius: '14px',
+                border: '1px solid rgba(255, 255, 255, 0.14)',
+                background: 'rgba(255, 255, 255, 0.05)',
+              }}
+            >
+              <h3
+                style={{
+                  margin: '0 0 8px',
+                  fontSize: '18px',
+                  fontWeight: 700,
+                  color: '#ffffff',
+                  lineHeight: 1.3,
+                }}
+              >
+                Great office cleaners are in demand
+              </h3>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: '14.5px',
+                  lineHeight: 1.6,
+                  color: 'rgba(255, 255, 255, 0.85)',
+                }}
+              >
+                The{' '}
+                <a
+                  href="https://www.weforum.org/publications/the-future-of-jobs-report-2027/infographics"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    color: '#ffffff',
+                    textDecoration: 'underline',
+                    textUnderlineOffset: '3px',
+                  }}
+                >
+                  World Economic Forum
+                </a>{' '}
+                lists building cleaners among the 15 jobs set to grow most
+                worldwide by 2032. We pay the Real Living Wage and invest in
+                training, so your London office gets a cleaning team it can rely
+                on.
+              </p>
+            </div>
+
             <Stagger className="hp-benefits" staggerDelay={0.06}>
               {HAPPY_PEOPLE_DATA.benefits.map((benefit) => (
                 <StaggerItem
