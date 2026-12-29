@@ -1,5 +1,5 @@
 import type React from 'react';
-import type { NavIconKey } from '@/types/dazzle';
+import type { NavIconKey, SocialIconKey } from '@/types/dazzle';
 
 export interface IconProps {
   size?: number;
@@ -8,6 +8,10 @@ export interface IconProps {
 
 export interface NavIconProps extends IconProps {
   iconKey?: NavIconKey;
+}
+
+export interface SocialIconProps extends IconProps {
+  iconKey?: SocialIconKey;
 }
 
 const ICON_PROPS = {
@@ -311,6 +315,107 @@ export function PhoneIcon({ size = 15, className }: IconProps) {
       {...ICON_PROPS}
     >
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
+    </svg>
+  );
+}
+
+export function MapPinIcon({ size = 15, className }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      className={className}
+      {...ICON_PROPS}
+    >
+      <path d="M12 21s-6-5.2-6-10.5a6 6 0 1 1 12 0C18 15.8 12 21 12 21Z" />
+      <circle cx="12" cy="10.5" r="2.2" />
+    </svg>
+  );
+}
+
+const SOCIAL_ICON_PATHS: Record<SocialIconKey, React.ReactNode> = {
+  facebook: (
+    <path
+      fill="currentColor"
+      d="M14.5 13.5h2.5l1-4h-3.5V7.6c0-1.08.35-1.85 1.9-1.85H18V2.2A22.7 22.7 0 0 0 15.2 2C12.3 2 10.5 3.74 10.5 7v2.5H7.5v4h3V22h4v-8.5Z"
+    />
+  ),
+  instagram: (
+    <>
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <circle cx="17.25" cy="6.75" r="1.25" fill="currentColor" />
+    </>
+  ),
+  linkedin: (
+    <path
+      fill="currentColor"
+      d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 13.02c0-3.17-1.69-4.65-3.95-4.65-1.82 0-2.64 1-3.1 1.7V8.5h-3.36c.04.96 0 11 0 11h3.36v-6.14c0-.33.02-.66.12-.9.26-.66.86-1.34 1.87-1.34 1.32 0 1.85 1.01 1.85 2.49V19.5h3.21v-6.48Z"
+    />
+  ),
+  tiktok: (
+    <path
+      fill="currentColor"
+      d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1-2.6-2.59 2.59 2.59 0 0 1 3.36-2.48V9.66a5.73 5.73 0 0 0-6.51 5.65A5.73 5.73 0 0 0 9.86 21a5.73 5.73 0 0 0 5.68-5.69V9.01a7.35 7.35 0 0 0 4.35 1.41V7.34a4.28 4.28 0 0 1-3.29-1.52Z"
+    />
+  ),
+  messenger: (
+    <path
+      fill="currentColor"
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M12 2.5C6.48 2.5 2 6.64 2 11.75c0 2.9 1.45 5.49 3.72 7.18V22l3.4-1.87c.91.25 1.88.39 2.88.39 5.52 0 10-4.14 10-9.25S17.52 2.5 12 2.5Zm1.02 12.44-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.47 5.8Z"
+    />
+  ),
+  whatsapp: (
+    <path
+      fill="currentColor"
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M12 2.5a9.46 9.46 0 0 0-8.1 14.37L2.6 21.4l4.66-1.22A9.47 9.47 0 1 0 12 2.5Zm0 1.85a7.61 7.61 0 0 1 0 15.22 7.55 7.55 0 0 1-3.87-1.06l-.28-.16-2.77.72.74-2.7-.18-.28A7.61 7.61 0 0 1 12 4.35Zm-3.17 3.7c-.2-.45-.41-.46-.6-.47h-.51c-.18 0-.47.07-.71.33-.25.27-.94.92-.94 2.24s.96 2.6 1.1 2.78c.13.18 1.86 2.97 4.59 4.05 2.27.9 2.73.72 3.22.67.5-.04 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.07-.12-.25-.18-.52-.31-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.13-.18.27-.7.88-.85 1.06-.16.18-.31.2-.58.07-.27-.14-1.13-.42-2.16-1.33-.8-.71-1.34-1.59-1.5-1.86-.15-.27-.02-.41.12-.55.12-.12.27-.31.4-.47.14-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.14-.61-1.48-.85-2.02Z"
+    />
+  ),
+  'google-maps': (
+    <path
+      fill="currentColor"
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M12 2.25a6.75 6.75 0 0 0-6.75 6.75c0 4.68 5.25 10.74 6.26 11.86a.66.66 0 0 0 .98 0c1.01-1.12 6.26-7.18 6.26-11.86A6.75 6.75 0 0 0 12 2.25Zm0 9.5a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5Z"
+    />
+  ),
+};
+
+export function SocialIcon({
+  iconKey = 'facebook',
+  size = 16,
+  className,
+}: SocialIconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      {SOCIAL_ICON_PATHS[iconKey]}
     </svg>
   );
 }

@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { Button } from '@/components/common';
 import { Reveal, Scroll3D, Stagger, StaggerItem } from '@/components/motion';
 import { CASE_STUDIES_DATA } from '@/data/home';
 
@@ -12,21 +14,14 @@ export function CaseStudiesSection() {
 
         <Scroll3D rotateX={6} y={26}>
           <Stagger className="case-grid" staggerDelay={0.1}>
-            {CASE_STUDIES_DATA.cases.map((item) => (
-              <StaggerItem
-                key={item.imageSrc}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.22 }}
-              >
+            {CASE_STUDIES_DATA.cases.map((item) => {
+              const card = (
                 <article className="case-card">
                   <div className="case-media">
                     <img src={item.imageSrc} alt={item.imageAlt} />
                   </div>
                   <div className="case-body">
                     <div className="case-head">
-                      <div className="case-icon" aria-hidden="true">
-                        {item.icon}
-                      </div>
                       <div>
                         <h3>{item.clientType}</h3>
                         <div className="case-loc">📍 {item.area}</div>
@@ -52,10 +47,35 @@ export function CaseStudiesSection() {
                     <p className="case-quote">{item.quote}</p>
                   </div>
                 </article>
-              </StaggerItem>
-            ))}
+              );
+
+              return (
+                <StaggerItem
+                  key={item.imageSrc}
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.22 }}
+                >
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      style={{ display: 'block', color: 'inherit', textDecoration: 'none', height: '100%' }}
+                    >
+                      {card}
+                    </Link>
+                  ) : (
+                    card
+                  )}
+                </StaggerItem>
+              );
+            })}
           </Stagger>
         </Scroll3D>
+
+        <div style={{ marginTop: '36px', textAlign: 'center' }}>
+          <Button variant="outline" href="/case-studies" showArrow>
+            View All Case Studies
+          </Button>
+        </div>
       </div>
     </section>
   );

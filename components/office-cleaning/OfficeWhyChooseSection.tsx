@@ -101,14 +101,67 @@ export function OfficeWhyChooseSection() {
                   <article
                     className={`oc-clay-card ${toneClass} oc-bento-tile`.trim()}
                   >
-                    <div
-                      className="oc-clay-badge oc-clay-badge--soft"
-                      aria-hidden="true"
-                    >
-                      <WhyPillar3DIcon iconKey={pillar.iconKey} />
+                    <div className="oc-bento-tile-head">
+                      <div
+                        className="oc-clay-badge oc-clay-badge--soft"
+                        aria-hidden="true"
+                      >
+                        <WhyPillar3DIcon iconKey={pillar.iconKey} />
+                      </div>
+                      {(pillar.badge || pillar.metric) && (
+                        <div className="oc-bento-tile-badges">
+                          {pillar.badge && (
+                            <span className="oc-bento-tile-pill">
+                              {pillar.badge}
+                            </span>
+                          )}
+                          {pillar.metric && (
+                            <span className="oc-bento-tile-pill oc-bento-tile-pill--metric">
+                              {pillar.metric}
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
-                    <h3>{pillar.title}</h3>
-                    <p>{pillar.description}</p>
+
+                    <div className="oc-bento-tile-copy">
+                      <h3>{pillar.title}</h3>
+                      <p>{pillar.description}</p>
+                    </div>
+
+                    {pillar.highlights && pillar.highlights.length > 0 && (
+                      <ul className="oc-bento-highlights">
+                        {pillar.highlights.map((item) => (
+                          <li key={item}>
+                            <span className="oc-bento-check" aria-hidden="true">
+                              <svg
+                                width="12"
+                                height="12"
+                                viewBox="0 0 12 12"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path
+                                  d="M2.5 6.2L4.9 8.6L9.5 3.6"
+                                  stroke="currentColor"
+                                  strokeWidth="1.8"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {pillar.footerNote && (
+                      <div className="oc-bento-tile-foot">
+                        <span className="oc-bento-foot-dot" aria-hidden="true" />
+                        <span>{pillar.footerNote}</span>
+                      </div>
+                    )}
                   </article>
                 </StaggerItem>
               );

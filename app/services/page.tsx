@@ -1,9 +1,10 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import Link from 'next/link';
 import '@/styles/pages/services.css';
-import { Button, Footer, Header } from '@/components/common';
+import { Button, Footer, Header, SocialIcon } from '@/components/common';
 import { ScrollReveal } from '@/components/common/ScrollReveal';
 import { ServicesDirectory } from '@/components/services';
+import { SOCIAL_LINKS } from '@/data/navigation';
 import { SERVICES_CATALOG, SERVICES_OVERVIEW_DATA } from '@/data/services';
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     url: '/services',
     images: [
       {
-        url: '/assets/img_ac330fe7.webp',
+        url: '/assets/office-cleaning-london-stock.jpg',
         alt: 'Spotless modern London office cleaned by Dazzle',
       },
     ],
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     title: 'Commercial & Office Cleaning Services in London | Dazzle',
     description:
       'A fully managed suite of core cleaning and workplace wellbeing solutions tailored to London offices and commercial spaces.',
-    images: ['/assets/img_ac330fe7.webp'],
+    images: ['/assets/office-cleaning-london-stock.jpg'],
   },
 };
 
@@ -70,6 +71,25 @@ export default function ServicesPage() {
                     <span>{pill}</span>
                   </span>
                 ))}
+              </div>
+
+              <div className="sv-hero-socials">
+                <span className="sv-hero-socials-label">Follow &amp; connect:</span>
+                <nav className="sv-hero-social-list" aria-label="Dazzle London social profiles">
+                  {SOCIAL_LINKS.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="sv-hero-social-link"
+                      aria-label={`Dazzle London on ${social.label}`}
+                    >
+                      <SocialIcon iconKey={social.iconKey} size={16} />
+                      <span className="sv-hero-social-text">{social.label}</span>
+                    </a>
+                  ))}
+                </nav>
               </div>
             </div>
           </div>

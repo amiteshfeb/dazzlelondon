@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import React from 'react';
+import { MapPinIcon, SocialIcon } from '@/components/common/NavIcons';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import {
   CONTACT_INFO,
@@ -48,6 +49,11 @@ export function Footer({
   columns = FOOTER_COLUMNS,
   socialLinks = SOCIAL_LINKS,
 }: FooterProps) {
+  const officeEntries =
+    CONTACT_INFO.officeAddressLines && CONTACT_INFO.officeAddressLines.length > 0
+      ? CONTACT_INFO.officeAddressLines
+      : CONTACT_INFO.offices.map((office) => [office]);
+
   return (
     <>
       {showSocialsBar && (
@@ -57,7 +63,8 @@ export function Footer({
             <div className="social-links">
               {socialLinks.map((social) => (
                 <FooterNavLink key={social.label} href={social.href}>
-                  {social.label}
+                  <SocialIcon iconKey={social.iconKey} size={15} />
+                  <span>{social.label}</span>
                 </FooterNavLink>
               ))}
             </div>
@@ -73,14 +80,21 @@ export function Footer({
                 <img src={FOOTER_META.logoSrc} alt={FOOTER_META.logoAlt} />
               </Link>
               <p className="footer-brand-desc">{FOOTER_META.description}</p>
-              <p className="footer-offices">
-                {CONTACT_INFO.offices.map((office, index) => (
-                  <React.Fragment key={office}>
-                    {index > 0 && <br />}
-                    {office}
-                  </React.Fragment>
+              <address className="footer-offices">
+                {officeEntries.map((lines) => (
+                  <div key={lines.join(' ')} className="footer-office-entry">
+                    <MapPinIcon size={15} className="footer-office-icon" />
+                    <span className="footer-office-lines">
+                      {lines.map((line, lineIndex) => (
+                        <React.Fragment key={line}>
+                          {lineIndex > 0 && <br />}
+                          {line}
+                        </React.Fragment>
+                      ))}
+                    </span>
+                  </div>
                 ))}
-              </p>
+              </address>
               <p className="footer-contact">
                 <a href={CONTACT_INFO.phoneHref}>{CONTACT_INFO.phoneDisplay}</a>
                 {' · '}

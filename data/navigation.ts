@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   ContactInfo,
   FooterColumn,
   FooterMeta,
@@ -36,14 +36,14 @@ export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
     id: 'core-cleaning',
     label: 'Core & Daily Cleaning',
     tagline: 'Tailored daily, daytime and commercial programmes for London workplaces.',
-    imageSrc: '/assets/img_ac330fe7.webp',
+    imageSrc: '/assets/office-cleaning-london-stock.jpg',
     imageAlt: 'Core and daily office cleaning in London',
     links: [
       {
         label: 'Office Cleaning London',
         href: '/services/office-cleaning-london',
         description: 'Tailored daily & weekly programmes for offices',
-        imageSrc: '/assets/img_ac330fe7.webp',
+        imageSrc: '/assets/office-cleaning-london-stock.jpg',
         badge: 'Popular',
         iconKey: 'office',
       },
@@ -140,7 +140,7 @@ export const SERVICES_MEGA_MENU: MegaMenuCategory[] = [
         label: 'Waste Management',
         href: '/services/waste-management-solutions-london',
         description: 'Simpler Recycling & ESG diversion data',
-        imageSrc: '/assets/img_68d02747.webp',
+        imageSrc: '/assets/waste-truck-london.jpg',
         iconKey: 'waste',
       },
     ],
@@ -334,7 +334,7 @@ export const LOCATIONS_MEGA_MENU: MegaMenuLocationCard[] = [
     region: 'Yorkshire · Wellington Place & LS1',
     description: 'Tailored office & commercial cleaning throughout Leeds city centre.',
     href: '/locations/leeds-commercial-cleaning',
-    imageSrc: '/assets/img_ac330fe7.webp',
+    imageSrc: '/assets/office-cleaning-london-stock.jpg',
     imageAlt: 'Leeds commercial cleaning',
     iconKey: 'hub',
   },
@@ -368,6 +368,12 @@ export const ABOUT_MEGA_GROUPS: MegaMenuCategory[] = [
         href: '/#why-us',
         description: 'GPS check-ins, client portal & 98% audit score',
         iconKey: 'techPortal',
+      },
+      {
+        label: 'Case Studies',
+        href: '/case-studies',
+        description: 'Client stories from Sony, Vitabiotics & Lovable',
+        iconKey: 'award',
       },
       {
         label: 'Insights & London Guides',
@@ -483,7 +489,7 @@ export const MEGA_MENU_SPOTLIGHTS: Record<MegaMenuKey, MegaMenuSpotlight> = {
   industries: {
     eyebrow: 'Sector-Trained Teams',
     heading: 'Bespoke RAMS & compliance for your sector',
-    body: 'SafeContractor Gold, Real Living Wage teams and £10M public liability.',
+    body: 'SafeContractor Gold, Real Living Wage teams and £10M Public & Staff Liability.',
     primaryCta: { label: 'Request sector quote', href: '/contact' },
     secondaryLink: { label: 'View delivery standards', href: '/services#delivery-standards' },
   },
@@ -538,6 +544,10 @@ export const CONTACT_INFO: ContactInfo = {
     '32-38 Scrutton Street, London EC2A 4RQ',
     '1, Izabella House, 24-26 Regent Place, Birmingham, B1 3NJ',
   ],
+  officeAddressLines: [
+    ['32-38 Scrutton Street,', 'London EC2A 4RQ'],
+    ['1, Izabella House,', '24-26 Regent Place,', 'Birmingham, B1 3NJ'],
+  ],
 };
 
 export const HEADER_CTA = {
@@ -546,13 +556,41 @@ export const HEADER_CTA = {
 };
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: 'Facebook', href: '/' },
-  { label: 'Instagram', href: '/' },
-  { label: 'LinkedIn', href: '/' },
-  { label: 'TikTok', href: '/' },
-  { label: 'Messenger', href: '/' },
-  { label: 'WhatsApp', href: '/' },
-  { label: 'Google Maps', href: '/' },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/dazzleofficecleaningcompanylondon',
+    iconKey: 'facebook',
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/dazzle.london/',
+    iconKey: 'instagram',
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/dazzle-london/',
+    iconKey: 'linkedin',
+  },
+  {
+    label: 'TikTok',
+    href: 'https://www.tiktok.com/@dazzle.london',
+    iconKey: 'tiktok',
+  },
+  {
+    label: 'Messenger',
+    href: 'https://m.me/dazzleofficecleaningcompanylondon',
+    iconKey: 'messenger',
+  },
+  {
+    label: 'WhatsApp',
+    href: 'https://wa.me/447977468312',
+    iconKey: 'whatsapp',
+  },
+  {
+    label: 'Google Maps',
+    href: 'https://maps.app.goo.gl/K3V56sfPhEC7i7rE6',
+    iconKey: 'google-maps',
+  },
 ];
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
@@ -601,6 +639,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: 'Company',
     links: [
       { label: 'About Us', href: '/#people' },
+      { label: 'Case Studies', href: '/case-studies' },
       { label: 'Why Us', href: '/#why-us' },
       { label: 'Blog', href: '/blog' },
       { label: 'Contact', href: '/contact' },

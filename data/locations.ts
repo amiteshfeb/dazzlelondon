@@ -1,5 +1,10 @@
-import { CONTACT_INFO } from '@/data/navigation';
-import type { LocationEntry, LocationsOverviewData } from '@/types/locations';
+﻿import { CONTACT_INFO } from '@/data/navigation';
+import type {
+  LocationEntry,
+  LocationsOverviewData,
+  LondonAreaItem,
+  LondonAreaRegion,
+} from '@/types/locations';
 
 export const LOCATIONS_CATALOG: LocationEntry[] = [
   // 4 UK Regional Hubs
@@ -184,7 +189,7 @@ export const LOCATIONS_CATALOG: LocationEntry[] = [
       'Tailored office, legal, financial, and commercial cleaning throughout Leeds city centre, Wellington Place, Holbeck Urban Village, and Leeds Dock.',
     lead: 'Consistent, audit-verified workplace care supporting Yorkshire’s commercial heartland—combining local supervision with national Dazzle compliance.',
     heroImage: {
-      src: '/assets/img_ac330fe7.webp',
+      src: '/assets/office-cleaning-london-stock.jpg',
       alt: 'Modern Leeds commercial office maintained by Dazzle',
     },
     localTeamCount: 'Dedicated Yorkshire teams',
@@ -296,7 +301,7 @@ export const LOCATIONS_CATALOG: LocationEntry[] = [
       {
         title: 'SafeContractor Gold Governance',
         description:
-          'Full site-specific RAMS, COSHH compliance, and £10M public liability insurance delivered as standard.',
+          'Full site-specific RAMS, COSHH compliance, and £10M Public & Staff Liability insurance delivered as standard.',
       },
       {
         title: 'Integrated Workplace Solutions',
@@ -1080,4 +1085,103 @@ export const LOCATIONS_OVERVIEW_DATA: LocationsOverviewData = {
     primaryCta: { label: 'Office Cleaning London', href: '/services/office-cleaning-london' },
     secondaryCta: { label: 'Contact Our Team', href: '/contact' },
   },
+};
+
+export const LONDON_AREA_REGIONS: LondonAreaRegion[] = [
+  { id: 'all', label: 'All Areas', count: 49 },
+  { id: 'city', label: 'City of London', count: 15 },
+  { id: 'central', label: 'Central / West End', count: 9 },
+  { id: 'west', label: 'West London', count: 6 },
+  { id: 'north', label: 'North London', count: 4 },
+  { id: 'east', label: 'East London', count: 7 },
+  { id: 'south', label: 'South London', count: 8 },
+];
+
+type LondonAreaSeed = {
+  slug: string;
+  name: string;
+  regionId: LondonAreaItem['regionId'];
+  regionLabel: string;
+  postcodeHint: string;
+  parentDistrictSlug: string;
+};
+
+const LONDON_AREA_SEEDS: LondonAreaSeed[] = [
+  // City of London (15)
+  { slug: 'city-of-london', name: 'City of London', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC2 · EC3 · EC4', parentDistrictSlug: 'city-of-london' },
+  { slug: 'barbican', name: 'Barbican', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC2Y · EC1', parentDistrictSlug: 'city-of-london' },
+  { slug: 'liverpool-street', name: 'Liverpool Street', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC2M · EC2A', parentDistrictSlug: 'city-of-london' },
+  { slug: 'old-street', name: 'Old Street', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC1V · EC2A', parentDistrictSlug: 'shoreditch' },
+  { slug: 'moorgate', name: 'Moorgate', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC2M · EC2Y', parentDistrictSlug: 'city-of-london' },
+  { slug: 'cannon-street', name: 'Cannon Street', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC4N · EC4R', parentDistrictSlug: 'city-of-london' },
+  { slug: 'fenchurch-street', name: 'Fenchurch Street', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC3M · EC3N', parentDistrictSlug: 'city-of-london' },
+  { slug: 'bishopsgate', name: 'Bishopsgate', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC2N · EC2M', parentDistrictSlug: 'city-of-london' },
+  { slug: 'monument', name: 'Monument', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC3R · EC4R', parentDistrictSlug: 'city-of-london' },
+  { slug: 'bank', name: 'Bank', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC2V · EC3V', parentDistrictSlug: 'city-of-london' },
+  { slug: 'st-pauls', name: "St Paul's", regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC4M · EC4V', parentDistrictSlug: 'city-of-london' },
+  { slug: 'blackfriars', name: 'Blackfriars', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC4V · EC4Y', parentDistrictSlug: 'city-of-london' },
+  { slug: 'farringdon', name: 'Farringdon', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC1M · EC1R', parentDistrictSlug: 'holborn' },
+  { slug: 'clerkenwell', name: 'Clerkenwell', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC1R · EC1V', parentDistrictSlug: 'shoreditch' },
+  { slug: 'finsbury', name: 'Finsbury', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC2A · EC1Y', parentDistrictSlug: 'city-of-london' },
+
+  // Central / West End (9)
+  { slug: 'west-end', name: 'West End', regionId: 'central', regionLabel: 'Central / West End', postcodeHint: 'W1 · WC2', parentDistrictSlug: 'west-end' },
+  { slug: 'soho', name: 'Soho', regionId: 'central', regionLabel: 'Central / West End', postcodeHint: 'W1F · W1D', parentDistrictSlug: 'west-end' },
+  { slug: 'covent-garden', name: 'Covent Garden', regionId: 'central', regionLabel: 'Central / West End', postcodeHint: 'WC2E · WC2H', parentDistrictSlug: 'west-end' },
+  { slug: 'the-strand', name: 'The Strand', regionId: 'central', regionLabel: 'Central / West End', postcodeHint: 'WC2R · WC2N', parentDistrictSlug: 'west-end' },
+  { slug: 'bloomsbury', name: 'Bloomsbury', regionId: 'central', regionLabel: 'Central / West End', postcodeHint: 'WC1A · WC1B', parentDistrictSlug: 'holborn' },
+  { slug: 'holborn', name: 'Holborn', regionId: 'central', regionLabel: 'Central / West End', postcodeHint: 'WC1V · WC2A', parentDistrictSlug: 'holborn' },
+  { slug: 'regent-street', name: 'Regent Street', regionId: 'central', regionLabel: 'Central / West End', postcodeHint: 'W1B · W1S', parentDistrictSlug: 'west-end' },
+  { slug: 'bond-street', name: 'Bond Street', regionId: 'central', regionLabel: 'Central / West End', postcodeHint: 'W1S · W1K', parentDistrictSlug: 'west-end' },
+  { slug: 'piccadilly-circus', name: 'Piccadilly Circus', regionId: 'central', regionLabel: 'Central / West End', postcodeHint: 'W1J · SW1Y', parentDistrictSlug: 'west-end' },
+
+  // West London (6)
+  { slug: 'west-london', name: 'West London', regionId: 'west', regionLabel: 'West London', postcodeHint: 'W1 · SW1 · W2', parentDistrictSlug: 'west-end' },
+  { slug: 'mayfair', name: 'Mayfair', regionId: 'west', regionLabel: 'West London', postcodeHint: 'W1K · W1J', parentDistrictSlug: 'west-end' },
+  { slug: 'marylebone', name: 'Marylebone', regionId: 'west', regionLabel: 'West London', postcodeHint: 'W1U · W1G', parentDistrictSlug: 'west-end' },
+  { slug: 'belgravia', name: 'Belgravia', regionId: 'west', regionLabel: 'West London', postcodeHint: 'SW1X · SW1W', parentDistrictSlug: 'south-london' },
+  { slug: 'pimlico', name: 'Pimlico', regionId: 'west', regionLabel: 'West London', postcodeHint: 'SW1V · SW1P', parentDistrictSlug: 'south-london' },
+  { slug: 'westminster', name: 'Westminster', regionId: 'west', regionLabel: 'West London', postcodeHint: 'SW1A · SW1H', parentDistrictSlug: 'south-london' },
+
+  // North London (4)
+  { slug: 'north-london', name: 'North London', regionId: 'north', regionLabel: 'North London', postcodeHint: 'N1 · NW1 · N1C', parentDistrictSlug: 'kings-cross' },
+  { slug: 'camden', name: 'Camden', regionId: 'north', regionLabel: 'North London', postcodeHint: 'NW1 · NW5', parentDistrictSlug: 'kings-cross' },
+  { slug: 'angel', name: 'Angel', regionId: 'north', regionLabel: 'North London', postcodeHint: 'N1 · EC1V', parentDistrictSlug: 'kings-cross' },
+  { slug: 'kings-cross-euston', name: "King's Cross & Euston", regionId: 'north', regionLabel: 'North London', postcodeHint: 'N1C · NW1', parentDistrictSlug: 'kings-cross' },
+
+  // East London (7)
+  { slug: 'east-london', name: 'East London', regionId: 'east', regionLabel: 'East London', postcodeHint: 'E1 · E14 · E20', parentDistrictSlug: 'stratford' },
+  { slug: 'shoreditch', name: 'Shoreditch', regionId: 'east', regionLabel: 'East London', postcodeHint: 'EC2A · E1', parentDistrictSlug: 'shoreditch' },
+  { slug: 'bethnal-green', name: 'Bethnal Green', regionId: 'east', regionLabel: 'East London', postcodeHint: 'E2 · E1', parentDistrictSlug: 'shoreditch' },
+  { slug: 'whitechapel', name: 'Whitechapel', regionId: 'east', regionLabel: 'East London', postcodeHint: 'E1 · E1W', parentDistrictSlug: 'shoreditch' },
+  { slug: 'hackney', name: 'Hackney', regionId: 'east', regionLabel: 'East London', postcodeHint: 'E8 · E9 · E5', parentDistrictSlug: 'shoreditch' },
+  { slug: 'canary-wharf', name: 'Canary Wharf', regionId: 'east', regionLabel: 'East London', postcodeHint: 'E14 · Wood Wharf', parentDistrictSlug: 'canary-wharf' },
+  { slug: 'stratford-olympic-park', name: 'Stratford & Olympic Park', regionId: 'east', regionLabel: 'East London', postcodeHint: 'E15 · E20', parentDistrictSlug: 'stratford' },
+
+  // South London (8)
+  { slug: 'south-london', name: 'South London', regionId: 'south', regionLabel: 'South London', postcodeHint: 'SE1 · SW1 · South', parentDistrictSlug: 'south-london' },
+  { slug: 'southwark', name: 'Southwark', regionId: 'south', regionLabel: 'South London', postcodeHint: 'SE1 · SE1P', parentDistrictSlug: 'south-london' },
+  { slug: 'vauxhall-nine-elms', name: 'Vauxhall & Nine Elms', regionId: 'south', regionLabel: 'South London', postcodeHint: 'SW8 · SE11', parentDistrictSlug: 'south-london' },
+  { slug: 'london-bridge-bermondsey', name: 'London Bridge & Bermondsey', regionId: 'south', regionLabel: 'South London', postcodeHint: 'SE1 · SE16', parentDistrictSlug: 'south-london' },
+  { slug: 'croydon', name: 'Croydon', regionId: 'south', regionLabel: 'South London', postcodeHint: 'CR0 · CR9', parentDistrictSlug: 'london' },
+  { slug: 'brighton', name: 'Brighton', regionId: 'south', regionLabel: 'South London', postcodeHint: 'BN1 · BN2', parentDistrictSlug: 'london' },
+  { slug: 'bromley', name: 'Bromley', regionId: 'south', regionLabel: 'South London', postcodeHint: 'BR1 · BR2', parentDistrictSlug: 'london' },
+  { slug: 'crawley-gatwick', name: 'Crawley Gatwick', regionId: 'south', regionLabel: 'South London', postcodeHint: 'RH10 · RH6', parentDistrictSlug: 'london' },
+];
+
+export const LONDON_AREAS_DIRECTORY: LondonAreaItem[] = LONDON_AREA_SEEDS.map((seed) => ({
+  ...seed,
+  href: `/locations/${seed.parentDistrictSlug}`,
+  quoteHref: `/contact?location=${seed.parentDistrictSlug}&area=${seed.slug}`,
+}));
+
+export const LONDON_KEY_AREA_HREFS: Record<string, string> = {
+  'City of London (EC2–EC4)': '/locations/city-of-london',
+  'Shoreditch & Old Street (EC2A)': '/locations/shoreditch',
+  'West End & Mayfair (W1, WC2)': '/locations/west-end',
+  'Canary Wharf (E14)': '/locations/canary-wharf',
+  'Holborn & Midtown (WC1)': '/locations/holborn',
+  "King's Cross (N1C, NW1)": '/locations/kings-cross',
+  'South London & Victoria (SE1, SW1)': '/locations/south-london',
+  'Stratford & East London (E15, E20)': '/locations/stratford',
 };

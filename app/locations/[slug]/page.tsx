@@ -8,6 +8,7 @@ import {
   getLocationBySlug,
   getRelatedLocations,
   LOCATIONS_CATALOG,
+  LONDON_KEY_AREA_HREFS,
 } from '@/data/locations';
 import { getServiceBySlug } from '@/data/services';
 import type { ServiceEntry } from '@/types/services';
@@ -152,12 +153,50 @@ export default async function LocationDetailPage({
                 <div>
                   <h3>Key Neighbourhoods &amp; Postcodes</h3>
                   <div className="ld-areas-pills" style={{ marginTop: '14px' }}>
-                    {location.keyAreas.map((area) => (
-                      <span key={area} className="ld-area-pill">
-                        {area}
-                      </span>
-                    ))}
+                    {location.keyAreas.map((area) => {
+                      const areaHref =
+                        location.slug === 'london'
+                          ? LONDON_KEY_AREA_HREFS[area]
+                          : undefined;
+
+                      return areaHref ? (
+                        <Link
+                          key={area}
+                          href={areaHref}
+                          className="ld-area-pill ld-area-pill--link"
+                        >
+                          <span>{area}</span>
+                          <svg
+                            width="13"
+                            height="13"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                              stroke="currentColor"
+                              strokeWidth="1.75"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </Link>
+                      ) : (
+                        <span key={area} className="ld-area-pill">
+                          {area}
+                        </span>
+                      );
+                    })}
                   </div>
+                  {location.slug === 'london' && (
+                    <Link
+                      href="/locations#london-areas"
+                      className="ld-areas-cta"
+                    >
+                      Browse all 49 London areas →
+                    </Link>
+                  )}
                 </div>
 
                 {location.officeAddress && (

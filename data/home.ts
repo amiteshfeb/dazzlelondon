@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   CalculatorConfig,
   CaseStudiesSectionData,
   CleaningEstimate,
@@ -104,7 +104,7 @@ export const ESG_DATA: EsgSectionData = {
     },
     {
       id: 'ev-fleet',
-      imageSrc: '/assets/img_68d02747.webp',
+      imageSrc: '/assets/waste-truck-london.jpg',
       imageAlt: '100% EV Fleet',
       title: '100% EV Fleet',
       description: 'Electric vehicles across all London operations',
@@ -120,7 +120,7 @@ export const ESG_DATA: EsgSectionData = {
       id: 'insured',
       metricText: '£10M',
       title: '£10M insured',
-      description: '£10 million public liability insurance',
+      description: '£10M Public & Staff Liability',
     },
   ],
 };
@@ -175,7 +175,7 @@ export const SERVICES_DATA: ServicesSectionData = {
       title: 'Office Cleaning',
       description:
         'Daily, weekly, and bespoke contract office cleaning for London businesses of all sizes. Desks, washrooms, kitchens, meeting rooms, and communal areas covered as standard. Out-of-hours available.',
-      imageSrc: '/assets/img_ac330fe7.webp',
+      imageSrc: '/assets/office-cleaning-london-stock.jpg',
       imageAlt: 'Office Cleaning',
       iconSrc: '/assets/figma-svc-office.svg',
       href: '/services/office-cleaning-london',
@@ -466,37 +466,43 @@ export const CASE_STUDIES_DATA: CaseStudiesSectionData = {
   title: 'Proven results across London',
   cases: [
     {
-      imageSrc: '/assets/img_22d8bf72.webp',
-      imageAlt: 'Case study',
+      imageSrc: '/assets/case-studies/sony-1-office-building.jpg',
+      imageAlt: 'Modern London office building exterior for Sony case study',
       icon: '🏢',
-      clientType: '[Client type]',
-      area: '[Area]',
-      size: '[Size]',
-      frequency: '[Frequency]',
-      duration: '[Length of time]',
-      quote: '[One result or short client quote. Room for around two to three lines of text.]',
+      clientType: 'Sony',
+      area: 'London',
+      size: 'London offices',
+      frequency: 'Dedicated daily team',
+      duration: '4 years',
+      quote:
+        'Dazzle have kept our offices immaculate with zero fuss. Reliable teams, proactive management, and standards that never slip.',
+      href: '/case-studies/sony',
     },
     {
-      imageSrc: '/assets/img_0cca2db2.webp',
-      imageAlt: 'Case study',
+      imageSrc: '/assets/case-studies/vitabiotics-1-reception.jpg',
+      imageAlt: 'Bright head office reception area for Vitabiotics case study',
       icon: '🏢',
-      clientType: '[Client type]',
-      area: '[Area]',
-      size: '[Size]',
-      frequency: '[Frequency]',
-      duration: '[Length of time]',
-      quote: '[One result or short client quote. Room for around two to three lines of text.]',
+      clientType: 'Vitabiotics',
+      area: 'North-west London',
+      size: 'Head office & warehouse',
+      frequency: '3 shifts/day (52.5 hrs/wk)',
+      duration: 'Over 6 years',
+      quote:
+        'Consistent, high-quality cleaning and a responsive account team. Issues are rare — and fixed the same day when they arise.',
+      href: '/case-studies/vitabiotics',
     },
     {
-      imageSrc: '/assets/img_61927826.webp',
-      imageAlt: 'Case study',
+      imageSrc: '/assets/case-studies/lovable-1-open-plan-office.jpg',
+      imageAlt: 'Open-plan tech office space for Lovable case study',
       icon: '🏢',
-      clientType: '[Client type]',
-      area: '[Area]',
-      size: '[Size]',
-      frequency: '[Frequency]',
-      duration: '[Length of time]',
-      quote: '[One result or short client quote. Room for around two to three lines of text.]',
+      clientType: 'Lovable',
+      area: 'Clerkenwell',
+      size: '12,000 sq ft (2 floors)',
+      frequency: 'Lunch & evening (47.5 hrs/wk)',
+      duration: 'Since October 2026',
+      quote:
+        'Mobilised from day one — scaled from 40 to 47.5 hours a week within the first week to support a growing team.',
+      href: '/case-studies/lovable',
     },
   ],
 };
@@ -545,21 +551,54 @@ export const REVIEWS_DATA: ReviewsSectionData = {
   ],
   reviews: [
     {
-      avatar: 'F',
-      author: 'Four Seasons Hotel',
-      quote: 'Five-star standards from a five-star partner. Immaculate presentation, every single day.',
+      author: 'Panasonic UK',
+      quote:
+        'Efficient, eco-conscious and utterly reliable. Dazzle’s EV fleet and Living Wage ethos align perfectly with our values.',
     },
     {
-      avatar: 'N',
+      author: 'Four Seasons Hotel',
+      quote:
+        'Five-star standards from a five-star partner. Immaculate presentation, every single day.',
+    },
+    {
       author: 'NHS',
       quote:
         'Dazzle meet the rigorous hygiene standards our environment requires, with trained, DBS-checked staff and meticulous reporting.',
     },
     {
-      avatar: 'P',
-      author: 'Panasonic UK',
+      author: 'Trident Energy',
       quote:
-        'Efficient, eco-conscious and utterly reliable. Dazzle’s EV fleet and Living Wage ethos align perfectly with our values.',
+        'A safe pair of hands. Fully compliant, well-managed, and consistently excellent across our London offices.',
+    },
+    {
+      author: 'XYZ',
+      quote:
+        'Switching to Dazzle was the easiest facilities decision we’ve made. Dependable people and management that actually listens.',
+    },
+    {
+      author: 'Wayfair',
+      quote:
+        'Dazzle scaled effortlessly with us as we grew. Great communication, vetted staff, and spotless results across every floor.',
+    },
+    {
+      author: 'Lacoste',
+      quote:
+        'Our retail and office spaces always look their best. Flexible scheduling and a team that genuinely cares about the detail.',
+    },
+    {
+      author: 'QIB Bank',
+      quote:
+        'Professional, discreet and thorough. Dazzle understand the standards a banking environment demands and deliver them daily.',
+    },
+    {
+      author: 'Vitabiotics',
+      quote:
+        'Consistent, high-quality cleaning and a responsive account team. Issues are rare — and fixed the same day when they arise.',
+    },
+    {
+      author: 'Sony',
+      quote:
+        'Dazzle have kept our offices immaculate with zero fuss. Reliable teams, proactive management, and standards that never slip.',
     },
   ],
 };
@@ -619,7 +658,7 @@ export const FAQ_DATA: FaqSectionData = {
     {
       question: 'What accreditations should a London commercial cleaning company hold?',
       answer:
-        'Look for SafeContractor Gold, Real Living Wage accreditation, ISO 9001/14001/45001 alignment, and at least £10M public liability insurance — all held by Dazzle.',
+        'Look for SafeContractor Gold, Real Living Wage accreditation, ISO 9001/14001/45001 alignment, and at least £10M Public & Staff Liability insurance — all held by Dazzle.',
     },
     {
       question: 'How quickly can you start a new office cleaning contract in London?',

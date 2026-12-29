@@ -1,4 +1,4 @@
-import type { ServiceEntry, ServicesOverviewData } from '@/types/services';
+﻿import type { ServiceEntry, ServicesOverviewData } from '@/types/services';
 
 const STANDARD_PROCESS_STEPS = [
   {
@@ -41,7 +41,7 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
       'Daily, weekly, and bespoke contract office cleaning for London businesses of all sizes. Desks, washrooms, kitchens, meeting rooms, and communal areas covered as standard.',
     lead: 'Consistent, site-trained Real Living Wage teams paired with GPS-verified check-ins and live digital quality audits across London workplaces.',
     heroImage: {
-      src: '/assets/img_ac330fe7.webp',
+      src: '/assets/office-cleaning-london-stock.jpg',
       alt: 'Spotless modern London office cleaned by Dazzle',
     },
     iconSrc: '/assets/figma-svc-office.svg',
@@ -49,7 +49,7 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
     responseSla: '30-min quote response',
     mobilisation: '7 working days or less',
     trustPills: [
-      '£10M Public Liability',
+      '£10M Public & Staff Liability',
       'DBS-Vetted Teams',
       'Real Living Wage',
       'SafeContractor Gold',
@@ -90,7 +90,7 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
       'Bespoke room-by-room cleaning specification & colour-coded matrix',
       'GPS-verified shift attendance & digital audit scoring (98% average)',
       'Dedicated London account manager & regular supervisor site walks',
-      'Full COSHH files, site-specific RAMS, and £10M insurance pack',
+      'Full COSHH files, site-specific RAMS, and £10M Public & Staff Liability cover',
       'Eco-certified EU Ecolabel cleaning formulas & 100% EV support fleet',
     ],
     sectorsServed: [
@@ -148,7 +148,7 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
     mobilisation: '7 working days or less',
     trustPills: [
       'SafeContractor Gold',
-      '£10M Public Liability',
+      '£10M Public & Staff Liability',
       'Sector-Trained Teams',
       '100% EV London Fleet',
     ],
@@ -214,7 +214,7 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
       {
         question: 'Do your commercial teams hold sector-specific safety documentation?',
         answer:
-          'Every site receives bespoke RAMS, COSHH data sheets, SafeContractor Gold compliance packs, and £10M public liability certification.',
+          'Every site receives bespoke RAMS, COSHH data sheets, SafeContractor Gold compliance packs, and £10M Public & Staff Liability certification.',
       },
     ],
     relatedSlugs: [
@@ -1070,7 +1070,7 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
     deliverables: [
       'DBS-vetted, uniformed multi-trade maintenance technicians',
       'Pre-visit task list tracking & digital completion photos',
-      'Full RAMS documentation and £10M public liability cover',
+      'Full RAMS documentation and £10M Public & Staff Liability cover',
       'Direct coordination with your Dazzle cleaning supervisor for snag spotting',
       'Transparent hourly, half-day, or retained monthly pricing',
     ],
@@ -1120,7 +1120,7 @@ export const SERVICES_CATALOG: ServiceEntry[] = [
       'Compliant commercial waste segregation, dry-mixed recycling, food waste, confidential shredding, and ESG diversion reporting for London workplaces.',
     lead: 'Bridge the gap between internal bin collection and external waste uplift—improving recycling rates, cutting contamination, and backing up your ESG reporting.',
     heroImage: {
-      src: '/assets/img_68d02747.webp',
+      src: '/assets/waste-truck-london.jpg',
       alt: 'Sustainable electric fleet and waste management operations in London',
     },
     iconSrc: '/assets/figma-why-5.svg',
@@ -1244,7 +1244,7 @@ export const SERVICES_OVERVIEW_DATA: ServicesOverviewData = {
     primaryCta: { label: 'Get a Free Quote', href: '/contact' },
     secondaryCta: { label: 'Estimate Monthly Cost', href: '/#pricing' },
     trustPills: [
-      '£10M Public Liability',
+      '£10M Public & Staff Liability',
       'Real Living Wage Employer',
       'SafeContractor Gold',
       'Mobilisation in ≤ 7 Days',
@@ -1297,7 +1297,7 @@ export const SERVICES_OVERVIEW_DATA: ServicesOverviewData = {
         iconSrc: '/assets/figma-why-6.svg',
         title: 'SafeContractor Gold & £10M Cover',
         description:
-          'Complete COSHH files, site-specific RAMS, DBS vetting where required, and £10M public liability insurance.',
+          'Complete COSHH files, site-specific RAMS, DBS vetting where required, and £10M Public & Staff Liability insurance.',
       },
     ],
   },

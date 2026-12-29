@@ -126,12 +126,22 @@ export interface RatingItem {
   starSrc?: string;
 }
 
+export type SocialIconKey =
+  | 'facebook'
+  | 'instagram'
+  | 'linkedin'
+  | 'tiktok'
+  | 'messenger'
+  | 'whatsapp'
+  | 'google-maps';
+
 export interface ContactInfo {
   phoneDisplay: string;
   phoneHref: string;
   emailDisplay: string;
   emailHref: string;
   offices: string[];
+  officeAddressLines?: string[][];
 }
 
 export interface FooterLink {
@@ -147,6 +157,7 @@ export interface FooterColumn {
 export interface SocialLink {
   label: string;
   href: string;
+  iconKey?: SocialIconKey;
 }
 
 export interface FooterMeta {
@@ -393,6 +404,7 @@ export interface CaseStudyItem {
   frequency: string;
   duration: string;
   quote: string;
+  href?: string;
 }
 
 export interface CaseStudiesSectionData {
@@ -426,7 +438,6 @@ export interface ReviewBadgeItem {
 }
 
 export interface ReviewCardItem {
-  avatar: string;
   author: string;
   quote: string;
 }

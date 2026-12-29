@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   IndustriesOverviewData,
   IndustryEntry,
 } from '@/types/industries';
@@ -51,7 +51,7 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
     complianceLevel: 'ISO 9001 · 14001 · 45001 aligned',
     mobilisation: '7 working days or less',
     trustPills: [
-      '£10M Public Liability',
+      '£10M Public & Staff Liability',
       'Single Portfolio SLA',
       'Real Living Wage',
       'SafeContractor Gold',
@@ -82,14 +82,14 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       'Unified multi-site cleaning specification & KPI scorecard',
       'GPS-verified shift attendance & digital audit scoring (98% average)',
       'Dedicated daytime porterage and reactive spill response',
-      'Full COSHH, site-specific RAMS, and £10M public liability pack',
+      'Full COSHH, site-specific RAMS, and £10M Public & Staff Liability pack',
       'ESG & Scope 3 reporting with eco-certified EU Ecolabel formulas',
     ],
     recommendedServices: [
-      'Office Cleaning London',
-      'Daytime Cleaning & Porters',
-      'Window & Facade Cleaning',
-      'Washroom Services & Consumables',
+      { label: 'Office Cleaning London', href: '/services/office-cleaning-london' },
+      { label: 'Daytime Cleaning & Porters', href: '/services/daytime-office-cleaning-janitorial-services-london' },
+      { label: 'Window & Facade Cleaning', href: '/services/window-cleaning-london' },
+      { label: 'Washroom Services & Consumables', href: '/services/washroom-services-london' },
     ],
     processSteps: STANDARD_INDUSTRY_PROCESS,
     faqs: [
@@ -168,10 +168,10 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       'Quarterly business reviews (QBRs) with SLA trend reporting',
     ],
     recommendedServices: [
-      'Office Cleaning London',
-      'Daytime Cleaning & Porters',
-      'Carpet & Upholstery Care',
-      'Reception & Front of House',
+      { label: 'Office Cleaning London', href: '/services/office-cleaning-london' },
+      { label: 'Daytime Cleaning & Porters', href: '/services/daytime-office-cleaning-janitorial-services-london' },
+      { label: 'Carpet & Upholstery Care', href: '/services/office-carpet-cleaning-london' },
+      { label: 'Reception & Front of House', href: '/services/london-reception-security-services' },
     ],
     processSteps: STANDARD_INDUSTRY_PROCESS,
     faqs: [
@@ -249,10 +249,10 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       'Transparent digital portal with instant feedback tickets',
     ],
     recommendedServices: [
-      'Office Cleaning London',
-      'Daytime Cleaning & Porters',
-      'Washroom Services & Consumables',
-      'Office Wellbeing & Plants',
+      { label: 'Office Cleaning London', href: '/services/office-cleaning-london' },
+      { label: 'Daytime Cleaning & Porters', href: '/services/daytime-office-cleaning-janitorial-services-london' },
+      { label: 'Washroom Services & Consumables', href: '/services/washroom-services-london' },
+      { label: 'Office Wellbeing & Plants', href: '/services/office-wellbeing-solutions-london' },
     ],
     processSteps: STANDARD_INDUSTRY_PROCESS,
     faqs: [
@@ -330,10 +330,10 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       'Member-ready presentation audits shared with site managers',
     ],
     recommendedServices: [
-      'Daytime Cleaning & Porters',
-      'Communal Area Cleaning',
-      'Washroom Services & Consumables',
-      'Carpet & Upholstery Care',
+      { label: 'Daytime Cleaning & Porters', href: '/services/daytime-office-cleaning-janitorial-services-london' },
+      { label: 'Communal Area Cleaning', href: '/services/communal-block-cleaning' },
+      { label: 'Washroom Services & Consumables', href: '/services/washroom-services-london' },
+      { label: 'Carpet & Upholstery Care', href: '/services/office-carpet-cleaning-london' },
     ],
     processSteps: STANDARD_INDUSTRY_PROCESS,
     faqs: [
@@ -412,10 +412,10 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       'Consistent multi-branch reporting for retail groups',
     ],
     recommendedServices: [
-      'Commercial Cleaning',
-      'Window & Facade Cleaning',
-      'Hard Floor Maintenance',
-      'Washroom Services & Consumables',
+      { label: 'Commercial Cleaning', href: '/services/commercial-cleaning-london' },
+      { label: 'Window & Facade Cleaning', href: '/services/window-cleaning-london' },
+      { label: 'Hard Floor Maintenance', href: '/services/commercial-cleaning-london' },
+      { label: 'Washroom Services & Consumables', href: '/services/washroom-services-london' },
     ],
     processSteps: STANDARD_INDUSTRY_PROCESS,
     faqs: [
@@ -493,10 +493,10 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       'Full COSHH, safeguarding, and RAMS compliance file',
     ],
     recommendedServices: [
-      'Commercial Cleaning',
-      'Washroom Services & Consumables',
-      'Carpet & Upholstery Care',
-      'Deep & Specialist Cleaning',
+      { label: 'Commercial Cleaning', href: '/services/commercial-cleaning-london' },
+      { label: 'Washroom Services & Consumables', href: '/services/washroom-services-london' },
+      { label: 'Carpet & Upholstery Care', href: '/services/office-carpet-cleaning-london' },
+      { label: 'Deep & Specialist Cleaning', href: '/services/commercial-cleaning-london' },
     ],
     processSteps: STANDARD_INDUSTRY_PROCESS,
     faqs: [
@@ -574,10 +574,10 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       'Flexible staffing for premieres, galas, and seasonal peaks',
     ],
     recommendedServices: [
-      'Commercial Cleaning',
-      'Daytime Cleaning & Porters',
-      'Carpet & Upholstery Care',
-      'Washroom Services & Consumables',
+      { label: 'Commercial Cleaning', href: '/services/commercial-cleaning-london' },
+      { label: 'Daytime Cleaning & Porters', href: '/services/daytime-office-cleaning-janitorial-services-london' },
+      { label: 'Carpet & Upholstery Care', href: '/services/office-carpet-cleaning-london' },
+      { label: 'Washroom Services & Consumables', href: '/services/washroom-services-london' },
     ],
     processSteps: STANDARD_INDUSTRY_PROCESS,
     faqs: [
@@ -612,7 +612,7 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       'High-frequency sanitisation and deep-cleaning protocols tailored for boutique fitness studios, luxury health clubs, and commercial gyms.',
     lead: 'Member retention starts with hygiene. We keep changing rooms, showers, equipment zones, and reception lounges visibly spotless and odour-free.',
     heroImage: {
-      src: '/assets/office-washroom-cleaning-london.webp',
+      src: '/assets/office-washroom-commercial-london.jpg',
       alt: 'Spotless modern shower and washroom suite cleaned by Dazzle',
     },
     iconSrc: '/assets/figma-svc-washroom.svg',
@@ -655,10 +655,10 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       'Regular hygiene audit scoring for club managers',
     ],
     recommendedServices: [
-      'Deep & Specialist Cleaning',
-      'Washroom Services & Consumables',
-      'Daytime Cleaning & Porters',
-      'Commercial Cleaning',
+      { label: 'Deep & Specialist Cleaning', href: '/services/commercial-cleaning-london' },
+      { label: 'Washroom Services & Consumables', href: '/services/washroom-services-london' },
+      { label: 'Daytime Cleaning & Porters', href: '/services/daytime-office-cleaning-janitorial-services-london' },
+      { label: 'Commercial Cleaning', href: '/services/commercial-cleaning-london' },
     ],
     processSteps: STANDARD_INDUSTRY_PROCESS,
     faqs: [
@@ -705,7 +705,7 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       'Permanently Assigned Staff',
       'Strict NDA & Vetting',
       'Diplomatic Discretion',
-      '£10M Public Liability',
+      '£10M Public & Staff Liability',
     ],
     challenges: [
       {
@@ -733,14 +733,14 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       'Dedicated, DBS-vetted, permanently assigned cleaning team',
       'Strict confidentiality agreements & diplomatic etiquette briefing',
       'Formal reception room, library, and chandelier/brass detailing',
-      'Full RAMS, COSHH, and £10M public liability documentation',
+      'Full RAMS, COSHH, and £10M Public & Staff Liability documentation',
       'Direct line to a senior London operations director',
     ],
     recommendedServices: [
-      'Office Cleaning London',
-      'Daytime Cleaning & Porters',
-      'Carpet & Upholstery Care',
-      'Window & Facade Cleaning',
+      { label: 'Office Cleaning London', href: '/services/office-cleaning-london' },
+      { label: 'Daytime Cleaning & Porters', href: '/services/daytime-office-cleaning-janitorial-services-london' },
+      { label: 'Carpet & Upholstery Care', href: '/services/office-carpet-cleaning-london' },
+      { label: 'Window & Facade Cleaning', href: '/services/window-cleaning-london' },
     ],
     processSteps: STANDARD_INDUSTRY_PROCESS,
     faqs: [
@@ -801,7 +801,7 @@ export const INDUSTRIES_OVERVIEW_DATA: IndustriesOverviewData = {
         iconSrc: '/assets/figma-why-2.svg',
         title: 'Compliance-ready documentation',
         description:
-          'Enhanced DBS vetting, site-specific RAMS, COSHH packs, and £10M public liability supplied before Day 1.',
+          'Enhanced DBS vetting, site-specific RAMS, COSHH packs, and £10M Public & Staff Liability supplied before Day 1.',
       },
       {
         iconSrc: '/assets/figma-why-3.svg',

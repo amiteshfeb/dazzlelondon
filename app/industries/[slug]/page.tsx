@@ -199,9 +199,29 @@ export default async function IndustryDetailPage({
                 <h3>Recommended Services</h3>
                 <div className="ind-sectors-wrap">
                   {industry.recommendedServices.map((svc) => (
-                    <span key={svc} className="ind-sector-pill">
-                      {svc}
-                    </span>
+                    <Link
+                      key={svc.label}
+                      href={svc.href}
+                      className="ind-sector-pill ind-sector-pill--link"
+                    >
+                      <span>{svc.label}</span>
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </Link>
                   ))}
                 </div>
               </div>

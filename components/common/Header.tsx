@@ -423,18 +423,22 @@ export function Header({
                     aria-hidden="true"
                   />{' '}
                   <strong>{rating.score}</strong>
-                  {rating.label ? ` ${rating.label}` : ''}
-                  {rating.starSrc && (
-                    <>
-                      {' '}
-                      <img
-                        src={rating.starSrc}
-                        alt=""
-                        width={13}
-                        height={13}
-                        aria-hidden="true"
-                      />
-                    </>
+                  {(rating.label || rating.starSrc) && (
+                    <span className="rating-pill-extra">
+                      {rating.label ? ` ${rating.label}` : ''}
+                      {rating.starSrc && (
+                        <>
+                          {' '}
+                          <img
+                            src={rating.starSrc}
+                            alt=""
+                            width={13}
+                            height={13}
+                            aria-hidden="true"
+                          />
+                        </>
+                      )}
+                    </span>
                   )}
                 </span>
               ))}
@@ -443,10 +447,11 @@ export function Header({
             <a
               href={CONTACT_INFO.phoneHref}
               className="header-phone"
+              aria-label={`Call ${CONTACT_INFO.phoneDisplay}`}
               onClick={closeMegaNow}
             >
-              <PhoneIcon size={15} />
-              <span>{CONTACT_INFO.phoneDisplay}</span>
+              <PhoneIcon size={18} />
+              <span className="header-phone-text">{CONTACT_INFO.phoneDisplay}</span>
             </a>
 
             <Button
@@ -496,18 +501,14 @@ export function Header({
                 </svg>
               ) : (
                 <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
+                  width="18"
+                  height="10"
+                  viewBox="0 0 18 10"
                   fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
                   aria-hidden="true"
                 >
-                  <path d="M4 7H20" />
-                  <path d="M4 12H20" />
-                  <path d="M4 17H20" />
+                  <rect width="18" height="2" rx="1" fill="currentColor" />
+                  <rect y="7" width="18" height="2" rx="1" fill="currentColor" />
                 </svg>
               )}
             </button>

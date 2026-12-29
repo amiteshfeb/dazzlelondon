@@ -235,6 +235,36 @@
   color: var(--violet-950);
 }
 
+.ind-sector-pill--link {
+  min-height: 44px;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ind-sector-pill--link svg {
+  flex-shrink: 0;
+  color: var(--pink-dark);
+  transition: transform 0.18s ease;
+}
+
+.ind-sector-pill--link:hover {
+  transform: translateY(-1px);
+  border-color: rgba(238, 38, 121, 0.42);
+  background: rgba(238, 38, 121, 0.06);
+  color: var(--pink-dark);
+  box-shadow: 0 6px 16px rgba(238, 38, 121, 0.12);
+}
+
+.ind-sector-pill--link:hover svg {
+  transform: translateX(2px);
+}
+
+.ind-sector-pill--link:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
 /* 4-Step Process */
 .ind-steps-grid {
   display: grid;

@@ -32,17 +32,59 @@ const HERO_SQFT_PER_SQM = 10.764;
 const HERO_SQFT_PER_HOUR = 1500;
 const HERO_MIN_HOURS_PER_WEEK = 10;
 
-function calcHeroMonthly(unit: HeroUnit, amount: number, daysPerWeek: number): number {
+interface HeroEstimate {
+  sqft: number;
+  perVisitNeeded: number;
+  weeklyNeeded: number;
+  weekly: number;
+  monthlyHours: number;
+  monthly: number;
+  minApplied: boolean;
+}
+
+const HERO_VISIT_OPTIONS = [
+  { days: 3, label: '3 times a week', popular: false },
+  { days: 5, label: 'Every weekday', popular: true },
+  { days: 6, label: '6 days a week', popular: false },
+  { days: 7, label: '7 days a week', popular: false },
+];
+
+function calcHeroEstimate(
+  unit: HeroUnit,
+  amount: number,
+  daysPerWeek: number
+): HeroEstimate {
   const sqft =
     unit === 'desks'
       ? amount * HERO_SQFT_PER_DESK
       : unit === 'sqm'
         ? amount * HERO_SQFT_PER_SQM
         : amount;
-  const perVisitNeeded = Math.max(0.5, Math.round((sqft / HERO_SQFT_PER_HOUR) * 2) / 2);
-  const weekly = Math.max(perVisitNeeded * daysPerWeek, HERO_MIN_HOURS_PER_WEEK);
+  const perVisitNeeded = Math.max(
+    0.5,
+    Math.round((sqft / HERO_SQFT_PER_HOUR) * 2) / 2
+  );
+  const weeklyNeeded = perVisitNeeded * daysPerWeek;
+  const minApplied = weeklyNeeded < HERO_MIN_HOURS_PER_WEEK;
+  const weekly = Math.max(weeklyNeeded, HERO_MIN_HOURS_PER_WEEK);
   const monthlyHours = weekly * (52 / 12);
-  return Math.round((monthlyHours * HERO_RATE) / 10) * 10;
+  const monthly = Math.round((monthlyHours * HERO_RATE) / 10) * 10;
+  return {
+    sqft,
+    perVisitNeeded,
+    weeklyNeeded,
+    weekly,
+    monthlyHours,
+    monthly,
+    minApplied,
+  };
+}
+
+function pushDataLayer(event: string, payload: Record<string, unknown>) {
+  if (typeof window === 'undefined') return;
+  const w = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
+  w.dataLayer = w.dataLayer ?? [];
+  w.dataLayer.push({ event, ...payload });
 }
 
 const HERO_EXTRA_OPTIONS = [
@@ -60,6 +102,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
   const [heroStep, setHeroStep] = useState<number>(0); // 0=size/days, 1=extras, 2=details, 3=result
   const [heroUnit, setHeroUnit] = useState<HeroUnit>('sqft');
   const [heroAmount, setHeroAmount] = useState<number>(HERO_UNITS.sqft.defaultVal);
+  const [heroNotSure, setHeroNotSure] = useState<boolean>(false);
   const [heroExtras, setHeroExtras] = useState<string[]>([]);
   const [heroName, setHeroName] = useState('');
   const [heroCompany, setHeroCompany] = useState('');
@@ -68,7 +111,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
   const [heroMessage, setHeroMessage] = useState('');
   const [heroError, setHeroError] = useState('');
   const [size, setSize] = useState<number>(CALCULATOR_CONFIG.defaultSize);
-  const [days, setDays] = useState<number>(CALCULATOR_CONFIG.defaultDays);
+  const [days, setDays] = useState<number>(5);
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
 
   const extrasTotal = CALCULATOR_CONFIG.extras.reduce(
@@ -86,7 +129,8 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
   const heroProgress =
     ((heroAmount - activeUnit.min) / (activeUnit.max - activeUnit.min)) * 100;
   const heroSliderBg = `linear-gradient(90deg, #8e1f5e 0%, #ee2679 ${heroProgress}%, #f1e2ea ${heroProgress}%, #f1e2ea 100%)`;
-  const heroMonthly = calcHeroMonthly(heroUnit, heroAmount, days);
+  const heroEstimate = calcHeroEstimate(heroUnit, heroAmount, days);
+  const heroMonthly = heroEstimate.monthly;
 
   const progress =
     ((size - CALCULATOR_CONFIG.minSize) /
@@ -128,24 +172,44 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
         return;
       }
       setHeroError('');
-      console.info('[demo] hero lead:', {
+      const extrasLabels = HERO_EXTRA_OPTIONS.filter((o) =>
+        heroExtras.includes(o.value)
+      ).map((o) => o.label);
+      const leadPayload = {
         name: heroName.trim(),
         company: heroCompany.trim(),
         email: heroEmail.trim(),
         phone: heroPhone.trim(),
         message: heroMessage.trim(),
-        unit: heroUnit,
-        amount: heroAmount,
+        unit: heroNotSure ? 'not_sure' : heroUnit,
+        amount: heroNotSure ? null : heroAmount,
         days,
-        extras: heroExtras,
-        monthlyEstimate: heroMonthly,
-      });
+        surveyRequired: heroNotSure,
+        extrasToQuote: extrasLabels,
+        estimate: heroNotSure
+          ? null
+          : {
+              monthly: heroMonthly,
+              hoursPerVisit: heroEstimate.perVisitNeeded,
+              weeklyHours: heroEstimate.weekly,
+              minApplied: heroEstimate.minApplied,
+            },
+        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+        timestamp: new Date().toISOString(),
+      };
+      pushDataLayer('calculator_lead', leadPayload);
+      console.info('[demo] hero lead:', leadPayload);
       setHeroStep(3);
     };
 
+    const goToStep = (next: number) => {
+      setHeroStep(next);
+      pushDataLayer('calculator_step', { step: next + 1, surveyRequired: heroNotSure });
+    };
+
     const handleHeroCta = () => {
-      if (heroStep === 0) setHeroStep(1);
-      else if (heroStep === 1) setHeroStep(2);
+      if (heroStep === 0) goToStep(1);
+      else if (heroStep === 1) goToStep(2);
       else if (heroStep === 2) handleHeroSubmit();
     };
 
@@ -155,8 +219,16 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
         : heroStep === 1
           ? 'Next: Your details'
           : heroStep === 2
-            ? 'Show my estimate'
+            ? heroNotSure
+              ? 'Book my free site survey'
+              : 'Show my estimate'
             : 'Call 020 3551 9997';
+
+    const activeVisitOption =
+      HERO_VISIT_OPTIONS.find((v) => v.days === days) ?? HERO_VISIT_OPTIONS[1];
+    const selectedExtraLabels = HERO_EXTRA_OPTIONS.filter((o) =>
+      heroExtras.includes(o.value)
+    ).map((o) => o.label);
 
     return (
       <aside className="calc-card" aria-label="Quick price estimate">
@@ -192,15 +264,20 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                     <button
                       key={u}
                       type="button"
-                      aria-pressed={heroUnit === u}
+                      aria-pressed={!heroNotSure && heroUnit === u}
                       onClick={() => {
+                        setHeroNotSure(false);
                         setHeroUnit(u);
                         setHeroAmount(HERO_UNITS[u].defaultVal);
                       }}
                       style={{
-                        border: heroUnit === u ? '1px solid #ee2679' : '1px solid #e9e2ee',
-                        background: heroUnit === u ? '#fbe8f1' : '#f8f5fa',
-                        color: heroUnit === u ? '#8e1f5e' : '#5a5f7a',
+                        border:
+                          !heroNotSure && heroUnit === u
+                            ? '1px solid #ee2679'
+                            : '1px solid #e9e2ee',
+                        background:
+                          !heroNotSure && heroUnit === u ? '#fbe8f1' : '#f8f5fa',
+                        color: !heroNotSure && heroUnit === u ? '#8e1f5e' : '#5a5f7a',
                         borderRadius: 999,
                         padding: '4px 10px',
                         fontSize: 12,
@@ -211,6 +288,26 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                       {HERO_UNITS[u].tab}
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    aria-pressed={heroNotSure}
+                    onClick={() => {
+                      setHeroNotSure(true);
+                      goToStep(1);
+                    }}
+                    style={{
+                      border: heroNotSure ? '1px solid #ee2679' : '1px solid #e9e2ee',
+                      background: heroNotSure ? '#fbe8f1' : '#f8f5fa',
+                      color: heroNotSure ? '#8e1f5e' : '#5a5f7a',
+                      borderRadius: 999,
+                      padding: '4px 10px',
+                      fontSize: 12,
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Not sure
+                  </button>
                 </div>
               </div>
 
@@ -218,19 +315,47 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                 <div className="calc-label">
                   <span>{calculator.daysLabel}</span>
                 </div>
-                <div className="days-grid" id="hero-days">
-                  {CALCULATOR_CONFIG.dayOptions.map((day) => (
+                <p style={{ fontSize: 11, color: '#5a5f7a', margin: '0 0 8px' }}>
+                  Contracts start from 10 cleaning hours a week.
+                </p>
+                <div
+                  className="days-grid"
+                  id="hero-days"
+                  style={{ gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}
+                >
+                  {HERO_VISIT_OPTIONS.map((opt) => (
                     <motion.button
-                      key={day}
+                      key={opt.days}
                       type="button"
-                      className={days === day ? 'day-btn active' : 'day-btn'}
-                      data-days={day}
-                      aria-pressed={days === day}
-                      onClick={() => setDays(day)}
+                      className={days === opt.days ? 'day-btn active' : 'day-btn'}
+                      data-days={opt.days}
+                      aria-pressed={days === opt.days}
+                      onClick={() => setDays(opt.days)}
                       whileTap={{ scale: 0.95 }}
                       transition={{ duration: 0.12, ease: EASE_OUT }}
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        minHeight: 44,
+                        padding: '6px 10px',
+                        fontSize: 12,
+                        lineHeight: 1.25,
+                      }}
                     >
-                      {day}
+                      <span>{opt.label}</span>
+                      {opt.popular && (
+                        <span
+                          style={{
+                            fontSize: 10,
+                            fontWeight: 700,
+                            opacity: 0.85,
+                          }}
+                        >
+                          Most popular
+                        </span>
+                      )}
                     </motion.button>
                   ))}
                 </div>
@@ -380,6 +505,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   type="button"
                   onClick={() => {
                     setHeroStep(0);
+                    setHeroNotSure(false);
                     setHeroExtras([]);
                     setHeroName('');
                     setHeroCompany('');
@@ -402,13 +528,22 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                 </button>
               </div>
               <p style={{ fontSize: 13, color: '#2a0f38', margin: '0 0 8px' }}>
-                {heroAmount.toLocaleString('en-GB')}
-                {activeUnit.suffix} · {days} days/week
-                {heroExtras.length > 0 ? ` + ${heroExtras.length} extra(s)` : ''}
+                {heroNotSure
+                  ? 'Office size to confirm'
+                  : `${heroAmount.toLocaleString('en-GB')}${activeUnit.suffix}`}{' '}
+                · {activeVisitOption.label.toLowerCase()}
+                {selectedExtraLabels.length > 0
+                  ? ` + ${selectedExtraLabels.length} extra(s)`
+                  : ''}
               </p>
+              {selectedExtraLabels.length > 0 && (
+                <p style={{ fontSize: 12, color: '#2a0f38', margin: '0 0 8px' }}>
+                  <strong>Your extras:</strong> {selectedExtraLabels.join(', ')}. We&apos;ll
+                  email you prices for these.
+                </p>
+              )}
               <p style={{ fontSize: 12, color: '#5a5f7a', margin: 0 }}>
                 One of our FM specialists will contact you very shortly to follow up.
-                {heroExtras.length > 0 ? " We'll email you prices for your selected extras." : ''}
               </p>
             </div>
           )}
@@ -424,20 +559,98 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                 height={14}
                 aria-hidden="true"
               />{' '}
-              {calculator.outputLabel}
+              {heroStep === 3
+                ? heroNotSure
+                  ? 'FREE SITE SURVEY'
+                  : 'ESTIMATE ONLY'
+                : calculator.outputLabel}
             </small>
-            <motion.div
-              className="calc-price"
-              id="hero-price"
-              key={heroMonthly}
-              initial={{ opacity: 0.4, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2, ease: EASE_OUT }}
-            >
-              £{heroMonthly.toLocaleString('en-GB')}{' '}
-              <span className="calc-price-suffix">{calculator.perMonthSuffix}</span>
-            </motion.div>
-            <p className="calc-note">{calculator.note}</p>
+            {heroStep < 3 ? (
+              <>
+                <div className="calc-price" id="hero-price" style={{ fontSize: 22 }}>
+                  {heroNotSure
+                    ? 'Site survey required'
+                    : 'Your estimate is ready'}
+                </div>
+                <p className="calc-note">
+                  {heroNotSure
+                    ? 'Free, no obligation. Fixed price after a free site survey.'
+                    : 'Enter your details to reveal your monthly cleaning estimate (cleaning only).'}
+                </p>
+              </>
+            ) : heroNotSure ? (
+              <>
+                <motion.div
+                  className="calc-price"
+                  id="hero-price"
+                  initial={{ opacity: 0.4, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2, ease: EASE_OUT }}
+                  style={{ fontSize: 26 }}
+                >
+                  Site survey required
+                </motion.div>
+                <p className="calc-note">
+                  Free and no obligation. Fixed price after the survey.
+                </p>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    padding: 0,
+                    margin: '10px 0 0',
+                    fontSize: 12,
+                    color: '#fff',
+                    display: 'grid',
+                    gap: 4,
+                    textAlign: 'left',
+                  }}
+                >
+                  <li>✓ We need to see your office to price it accurately</li>
+                  <li>✓ Free and no obligation. Fixed price after the survey</li>
+                </ul>
+              </>
+            ) : (
+              <>
+                <motion.div
+                  className="calc-price"
+                  id="hero-price"
+                  key={heroMonthly}
+                  initial={{ opacity: 0.4, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2, ease: EASE_OUT }}
+                >
+                  £{heroMonthly.toLocaleString('en-GB')}{' '}
+                  <span className="calc-price-suffix">
+                    {calculator.perMonthSuffix} (estimated)
+                  </span>
+                </motion.div>
+                <p className="calc-note">
+                  Estimate, not a quote. Cleaning only, excludes extras and equipment
+                  hire. Fixed price after a free site survey.
+                </p>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    padding: 0,
+                    margin: '10px 0 0',
+                    fontSize: 12,
+                    color: '#fff',
+                    display: 'grid',
+                    gap: 4,
+                    textAlign: 'left',
+                  }}
+                >
+                  <li>✓ Includes all products and cleaning materials</li>
+                  <li>
+                    ✓ About {heroEstimate.perVisitNeeded} hours per visit (
+                    {heroEstimate.weekly} hours a week)
+                  </li>
+                  {heroEstimate.minApplied && (
+                    <li>✓ Includes our 10-hour weekly minimum</li>
+                  )}
+                </ul>
+              </>
+            )}
           </div>
           <Button
             variant="primary"

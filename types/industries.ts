@@ -16,6 +16,11 @@ export interface IndustryFaqItem {
   answer: string;
 }
 
+export interface IndustryRecommendedService {
+  label: string;
+  href: string;
+}
+
 export interface IndustryEntry {
   slug: string;
   title: string;
@@ -37,7 +42,7 @@ export interface IndustryEntry {
   trustPills: string[];
   challenges: IndustryChallenge[];
   deliverables: string[];
-  recommendedServices: string[];
+  recommendedServices: IndustryRecommendedService[];
   processSteps: IndustryProcessStep[];
   faqs: IndustryFaqItem[];
   relatedSlugs: string[];

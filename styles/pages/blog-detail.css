@@ -609,7 +609,9 @@ html.sr-ready main .section.bd-section.is-inview > .container > .bd-layout {
 /* Sticky Sidebar */
 .bd-sidebar {
   position: sticky;
-  top: 108px;
+  top: 72px;
+  max-height: calc(100vh - 144px);
+  overflow-y: auto;
   align-self: start;
   min-width: 0;
   display: flex;

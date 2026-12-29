@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   BlogAuthor,
   BlogCategory,
   BlogCategorySlug,
@@ -134,7 +134,7 @@ export const BLOG_POSTS: BlogPost[] = [
         id: 'retail-porterage-callout',
         eyebrow: 'Flagship Support',
         title: 'Need discreet pre-opening or mid-day retail cover?',
-        body: 'Dazzle supplies DBS-vetted, uniformed retail teams across West End, City, and destination shopping centres with £10M public liability cover.',
+        body: 'Dazzle supplies DBS-vetted, uniformed retail teams across West End, City, and destination shopping centres with £10M Public & Staff Liability cover.',
         ctaLabel: 'Request a retail quote',
         ctaHref: '/contact?service=commercial-cleaning-london',
       },
@@ -380,7 +380,7 @@ export const BLOG_POSTS: BlogPost[] = [
           },
           {
             title: 'Governance: H&S accreditations & digital audit trails',
-            text: 'SafeContractor Gold status, £10M public liability cover, COSHH data sheets stored centrally, and GPS-verified attendance logs.',
+            text: 'SafeContractor Gold status, £10M Public & Staff Liability cover, COSHH data sheets stored centrally, and GPS-verified attendance logs.',
           },
         ],
       },
@@ -399,7 +399,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'ESG documents to request during supplier onboarding',
         items: [
           'Current Real Living Wage Foundation employer certificate.',
-          'SafeContractor Gold and £10M public liability insurance schedules.',
+          'SafeContractor Gold and £10M Public & Staff Liability insurance schedules.',
           'London fleet electrification confirmation and carbon-offset partnership details.',
           'COSHH register confirming low-VOC, phosphate-free chemical formulations.',
           'Waste segregation and Simpler Recycling compliance reporting format.',
@@ -771,7 +771,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTimeMinutes: 5,
     author: AUTHORS.marcus,
     heroImage: {
-      src: '/assets/office-washroom-cleaning-london.webp',
+      src: '/assets/office-washroom-commercial-london.jpg',
       alt: 'Clean modern office washroom in London',
     },
     keyTakeaways: [

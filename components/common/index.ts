@@ -9,9 +9,13 @@ export type { MobileNavDrawerProps } from './MobileNavDrawer';
 export {
   ArrowRightIcon,
   ChevronDownIcon,
+  MapPinIcon,
   NavIcon,
   PhoneIcon,
+  SocialIcon,
 } from './NavIcons';
-export type { IconProps, NavIconProps } from './NavIcons';
+export type { IconProps, NavIconProps, SocialIconProps } from './NavIcons';
 export { Footer } from './Footer';
 export type { FooterProps } from './Footer';
+export { WhatsAppButton } from './WhatsAppButton';
+export type { WhatsAppButtonProps } from './WhatsAppButton';

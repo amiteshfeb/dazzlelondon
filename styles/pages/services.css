@@ -45,6 +45,66 @@
   flex-shrink: 0;
 }
 
+.sv-hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sv-hero-socials-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.01em;
+}
+
+.sv-hero-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.sv-hero-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(249, 198, 220, 0.24);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.sv-hero-social-link svg {
+  flex-shrink: 0;
+}
+
+.sv-hero-social-link:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.sv-hero-social-link:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.sv-hero-social-text {
+  line-height: 1;
+}
+
 /* Directory Filter Bar */
 .sv-filter-row {
   display: flex;
@@ -208,8 +268,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
+  background: rgba(238, 38, 121, 0.12);
+  border: 1px solid rgba(238, 38, 121, 0.22);
   flex-shrink: 0;
   padding: 8px;
 }
@@ -218,6 +278,7 @@
   width: 22px;
   height: 22px;
   object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(24%) sepia(93%) saturate(2690%) hue-rotate(317deg) brightness(96%) contrast(94%);
 }
 
 .sv-card h3 {
@@ -300,6 +361,7 @@
   width: 26px;
   height: 26px;
   object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(24%) sepia(93%) saturate(2690%) hue-rotate(317deg) brightness(96%) contrast(94%);
 }
 
 .sv-standard-card h3 {
@@ -363,10 +425,36 @@
   .sv-hero-actions {
     flex-direction: column;
     align-items: stretch;
+    margin-top: 18px;
+    gap: 10px;
   }
 
   .sv-hero-actions .btn {
     width: 100%;
+  }
+
+  .sv-hero-trust {
+    margin-top: 14px;
+    gap: 6px;
+  }
+
+  .sv-trust-pill {
+    padding: 6px 10px;
+    font-size: 11.5px;
+    gap: 6px;
+  }
+
+  .sv-hero-socials {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 14px;
+    padding-top: 12px;
+    gap: 8px;
+  }
+
+  .sv-hero-social-link {
+    min-height: 44px;
+    padding: 10px 14px;
   }
 
   .sv-grid,
@@ -381,5 +469,15 @@
 
   .sv-cta-actions .btn {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-hero-social-link {
+    transition: none;
+  }
+
+  .sv-hero-social-link:hover {
+    transform: none;
   }
 }

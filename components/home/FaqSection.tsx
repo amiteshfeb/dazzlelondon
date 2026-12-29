@@ -6,14 +6,10 @@ import { EASE_OUT, Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { FAQ_DATA } from '@/data/home';
 
 export function FaqSection() {
-  const [openIndices, setOpenIndices] = useState<number[]>([0]);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleItem = (index: number) => {
-    setOpenIndices((prev) =>
-      prev.includes(index)
-        ? prev.filter((item) => item !== index)
-        : [...prev, index]
-    );
+    setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   return (
@@ -27,7 +23,7 @@ export function FaqSection() {
 
         <Stagger className="faq-list" staggerDelay={0.06}>
           {FAQ_DATA.items.map((item, index) => {
-            const isOpen = openIndices.includes(index);
+            const isOpen = openIndex === index;
             return (
               <StaggerItem key={item.question}>
                 <div className={isOpen ? 'faq-item open' : 'faq-item'}>

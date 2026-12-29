@@ -58,8 +58,12 @@ export interface OfficeHeroData {
 export interface OfficeWhyPillar {
   id: string;
   iconKey: WhyPillarIconKey;
+  badge?: string;
+  metric?: string;
   title: string;
   description: string;
+  highlights?: string[];
+  footerNote?: string;
 }
 
 export interface OfficeWhyAnchorCard {

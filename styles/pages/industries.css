@@ -265,8 +265,10 @@
 /* Delivery Standards Band */
 .in-standards-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
 .in-standards-grid > * {
@@ -347,16 +349,20 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .in-standards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .in-cta-box {
     grid-template-columns: 1fr;
   }
 
   .in-cta-actions {
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .in-standards-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin: 0 auto;
   }
 }
 
@@ -370,8 +376,7 @@
     width: 100%;
   }
 
-  .in-grid,
-  .in-standards-grid {
+  .in-grid {
     grid-template-columns: 1fr;
   }
 

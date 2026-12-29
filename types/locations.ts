@@ -1,5 +1,31 @@
 export type LocationKind = 'uk-hub' | 'london-district';
 
+export type LondonSubRegionId =
+  | 'all'
+  | 'city'
+  | 'central'
+  | 'west'
+  | 'north'
+  | 'east'
+  | 'south';
+
+export interface LondonAreaRegion {
+  id: LondonSubRegionId;
+  label: string;
+  count: number;
+}
+
+export interface LondonAreaItem {
+  slug: string;
+  name: string;
+  regionId: Exclude<LondonSubRegionId, 'all'>;
+  regionLabel: string;
+  postcodeHint: string;
+  parentDistrictSlug: string;
+  href: string;
+  quoteHref: string;
+}
+
 export interface LocationHighlight {
   title: string;
   description: string;

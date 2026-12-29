@@ -1,4 +1,4 @@
-import { CALCULATOR_CONFIG, calculateCleaningEstimate } from '@/data/home';
+﻿import { CALCULATOR_CONFIG, calculateCleaningEstimate } from '@/data/home';
 import type {
   OfficeComplianceSustainabilityData,
   OfficeEstimateData,
@@ -25,7 +25,7 @@ export const OFFICE_HERO_DATA: OfficeHeroData = {
   primaryCta: { label: 'Get a Free Quote', href: '#quote' },
   secondaryCta: { label: 'Estimate Monthly Cost', href: '#pricing' },
   trustPills: [
-    '£10M Public Liability',
+    '£10M Public & Staff Liability',
     'DBS-Vetted & Site-Trained',
     '≤ 7-Day Mobilisation',
     'SafeContractor Gold',
@@ -71,7 +71,7 @@ export const OFFICE_HERO_DATA: OfficeHeroData = {
       detail: 'Hospital-grade disinfection with automated soap, tissue, towel, and sanitiser replenishment.',
       metric: '100% Colour-Coded',
       image: {
-        src: '/assets/office-washroom-cleaning-london.webp',
+        src: '/assets/office-washroom-commercial-london.jpg',
         alt: 'Gloved Dazzle cleaner sanitising a modern London office washroom basin and tap',
         width: 427,
         height: 285,
@@ -138,30 +138,62 @@ export const OFFICE_WHY_CHOOSE_DATA: OfficeWhyChooseData = {
     {
       id: 'consistent-teams',
       iconKey: 'team',
+      badge: 'Dedicated Staff',
+      metric: 'Real Living Wage',
       title: 'Consistent, Site-Trained Teams',
       description:
         'Familiar, Real Living Wage operatives trained specifically on your floorplan, security rules, and architectural finishes.',
+      highlights: [
+        'Same vetted operatives assigned to your floorplan',
+        'Paid holiday & sickness cover built in',
+        'Site-specific finishes & security induction',
+      ],
+      footerNote: 'High retention · zero agency churn',
     },
     {
       id: 'flexible-schedules',
       iconKey: 'schedule',
+      badge: 'Hybrid-Ready',
+      metric: '1–7 Days / Wk',
       title: 'Flexible Cleaning Schedules',
       description:
         'Early morning, evening, overnight, weekend, or discreet daytime porter coverage built cleanly around your hybrid week.',
+      highlights: [
+        'Early morning (pre-08:30) or evening out-of-hours',
+        'Discreet daytime porter & kitchen cover',
+        'Scaled easily around peak occupancy days',
+      ],
+      footerNote: 'Zero workflow disruption',
     },
     {
       id: 'rapid-resolution',
       iconKey: 'rapid',
+      badge: 'Direct Escalation',
+      metric: '24/7 Ops Desk',
       title: 'Rapid Issue Resolution',
       description:
         'Responsive central operations support and London area supervisors ready to resolve ad-hoc requests fast.',
+      highlights: [
+        'Dedicated London area supervisor nearby',
+        'Instant digital ticketing in your client portal',
+        'Same-day response for urgent spill or event cover',
+      ],
+      footerNote: 'Backed by 90-Day Guarantee',
     },
     {
       id: 'compliance-insurance',
       iconKey: 'compliance',
+      badge: 'Tender-Ready',
+      metric: '£10M Cover',
       title: 'Full Compliance & Insurance',
       description:
-        'SafeContractor Gold accreditation, site-specific RAMS, complete COSHH documentation, and £10M public & employer liability cover.',
+        'SafeContractor Gold accreditation, site-specific RAMS, complete COSHH documentation, and £10M Public & Staff Liability cover.',
+      highlights: [
+        'SafeContractor Gold H&S accreditation',
+        'Site-specific RAMS & full COSHH documentation',
+        '£10M Public & Staff Liability + DBS vetting',
+      ],
+      footerNote: 'ISO 9001 · 14001 · 45001 aligned',
     },
   ],
 };
@@ -262,7 +294,7 @@ export const OFFICE_PROGRAMMES_DATA: OfficeProgrammesData = {
         'Dedicated sanitary and clinical bin servicing on one invoice',
       ],
       image: {
-        src: '/assets/office-washroom-cleaning-london.webp',
+        src: '/assets/office-washroom-commercial-london.jpg',
         alt: 'Gloved Dazzle cleaner sanitising a modern London office washroom basin and tap',
         width: 427,
         height: 285,
