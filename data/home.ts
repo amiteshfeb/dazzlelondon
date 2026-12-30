@@ -161,7 +161,7 @@ export const STATS_LOGOS_DATA: StatsLogosSectionData = {
     {
       id: 'heritage',
       value: '14',
-      suffix: 'yr',
+      suffix: ' Yrs',
       description: 'Trading since 2011',
     },
   ],

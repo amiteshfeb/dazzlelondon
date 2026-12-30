@@ -37,7 +37,7 @@ export function IndustriesSection() {
         </Stagger>
 
         <Reveal className="industries-cta-wrap" delay={0.1}>
-          <Button variant="outline-dark" href="/industries/" showArrow>
+          <Button variant="primary" href="/industries/" showArrow>
             View All Industries
           </Button>
         </Reveal>
