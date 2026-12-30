@@ -39,7 +39,7 @@ export function BlogCard({ post, priority = false }: BlogCardProps) {
         </div>
 
         <h3 className="bl-card-title">
-          <Link href={`/blog/${post.slug}`} className="bl-card-title-link">
+          <Link href={`/blogs/${post.slug}/`} className="bl-card-title-link">
             {post.title}
           </Link>
         </h3>
@@ -60,7 +60,7 @@ export function BlogCard({ post, priority = false }: BlogCardProps) {
         )}
 
         <div className="bl-card-footer">
-          <Link href={`/blog/${post.slug}`} className="card-link bl-read-link">
+          <Link href={`/blogs/${post.slug}/`} className="card-link bl-read-link">
             <span>Read article</span>
             <svg
               width="14"

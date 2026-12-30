@@ -69,7 +69,7 @@ const AUTHORS: Record<'elena' | 'marcus' | 'priya', BlogAuthor> = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: 'retail-cleaning-welcoming-professional-store',
+    slug: 'retail-cleaning-guide',
     title: 'Retail Cleaning: How to Maintain a Clean, Welcoming and Professional Store',
     shortTitle: 'Retail Cleaning Store Guide',
     excerpt:
@@ -136,7 +136,7 @@ export const BLOG_POSTS: BlogPost[] = [
         title: 'Need discreet pre-opening or mid-day retail cover?',
         body: 'Dazzle supplies DBS-vetted, uniformed retail teams across West End, City, and destination shopping centres with £10M Public & Staff Liability cover.',
         ctaLabel: 'Request a retail quote',
-        ctaHref: '/contact?service=commercial-cleaning-london',
+        ctaHref: '/contactus/?service=commercial-cleaning-london',
       },
       {
         type: 'checklist',
@@ -161,7 +161,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Learn how London retailers maintain spotless entrance glazing, fitting rooms, stone floors, and staff welfare spaces with structured pre-opening and daytime cleaning.',
   },
   {
-    slug: 'how-often-should-office-be-cleaned-london-guide',
+    slug: 'office-cleaning-schedule-london',
     title: 'How Often Should an Office Be Cleaned? A London Guide',
     shortTitle: 'Office Cleaning Frequency Guide',
     excerpt:
@@ -239,7 +239,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     relatedSlugs: [
-      'office-cleaning-cost-london-2026-pricing-guide',
+      'office-cleaning-costs-london',
       'daytime-porters-vs-out-of-hours-office-cleaning',
       'multi-site-office-cleaning-audit-scoring-london',
     ],
@@ -248,7 +248,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Discover how London facilities managers match office cleaning frequency to hybrid occupancy, footfall peaks, washroom demand, and budget.',
   },
   {
-    slug: 'office-cleaning-cost-london-2026-pricing-guide',
+    slug: 'office-cleaning-costs-london',
     title: 'How Much Does Office Cleaning Cost in London? A 2026 Pricing Guide',
     shortTitle: '2026 London Pricing Guide',
     excerpt:
@@ -309,7 +309,7 @@ export const BLOG_POSTS: BlogPost[] = [
         title: 'Why the lowest hourly quote rarely stays cheapest',
         body: 'Quotes priced below London Living Wage cost floors frequently rely on under-hours staffing, missed sick cover, or rotating unvetted operatives—triggering costly re-tendering within six months.',
         ctaLabel: 'Get a fixed, itemised quote',
-        ctaHref: '/contact',
+        ctaHref: '/contactus/',
       },
       {
         type: 'checklist',
@@ -327,7 +327,7 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedSlugs: [
       'real-living-wage-cleaning-retention-standards',
       'how-to-switch-commercial-cleaning-providers-london',
-      'how-often-should-office-be-cleaned-london-guide',
+      'office-cleaning-schedule-london',
     ],
     metaTitle: 'Office Cleaning Cost in London: 2026 Pricing Guide | Dazzle',
     metaDescription:
@@ -391,7 +391,7 @@ export const BLOG_POSTS: BlogPost[] = [
         title: 'Need ESG credentials for a board or landlord audit?',
         body: 'Dazzle provides full SafeContractor Gold, Real Living Wage, 100% EV fleet, and Ecologi partner documentation with every corporate proposal.',
         ctaLabel: 'Request ESG documentation',
-        ctaHref: '/contact',
+        ctaHref: '/contactus/',
       },
       {
         type: 'checklist',
@@ -409,7 +409,7 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedSlugs: [
       'real-living-wage-cleaning-retention-standards',
       'workplace-wellbeing-office-hygiene-productivity',
-      'office-cleaning-cost-london-2026-pricing-guide',
+      'office-cleaning-costs-london',
     ],
     metaTitle: 'ESG Cleaning Checklist for London Corporates | Dazzle London',
     metaDescription:
@@ -489,9 +489,9 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     relatedSlugs: [
-      'how-often-should-office-be-cleaned-london-guide',
+      'office-cleaning-schedule-london',
       'washroom-hygiene-consumables-compliance-uk',
-      'retail-cleaning-welcoming-professional-store',
+      'retail-cleaning-guide',
     ],
     metaTitle: 'Daytime Porters vs Out-of-Hours Office Cleaning | Dazzle London',
     metaDescription:
@@ -559,7 +559,7 @@ export const BLOG_POSTS: BlogPost[] = [
         title: 'Every Dazzle operative earns the Real Living Wage—no exceptions',
         body: 'Across 375+ trained operatives, fair pay, paid holidays, and wellbeing support underpin our 90-Day Performance Guarantee.',
         ctaLabel: 'Book a consultation',
-        ctaHref: '/contact',
+        ctaHref: '/contactus/',
       },
       {
         type: 'checklist',
@@ -575,7 +575,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedSlugs: [
       'esg-cleaning-checklist-london-corporates',
-      'office-cleaning-cost-london-2026-pricing-guide',
+      'office-cleaning-costs-london',
       'workplace-wellbeing-office-hygiene-productivity',
     ],
     metaTitle: 'Real Living Wage & Cleaning Quality in London | Dazzle London',
@@ -734,7 +734,7 @@ export const BLOG_POSTS: BlogPost[] = [
         title: 'Backed by our 90-Day Performance Guarantee',
         body: 'Dazzle manages site surveys, RAMS, TUPE onboarding, and supervised launches in 7 working days or less across London.',
         ctaLabel: 'Book your free site survey',
-        ctaHref: '/contact',
+        ctaHref: '/contactus/',
       },
       {
         type: 'checklist',
@@ -749,7 +749,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     relatedSlugs: [
-      'office-cleaning-cost-london-2026-pricing-guide',
+      'office-cleaning-costs-london',
       'multi-site-office-cleaning-audit-scoring-london',
       'real-living-wage-cleaning-retention-standards',
     ],
@@ -837,7 +837,7 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedSlugs: [
       'daytime-porters-vs-out-of-hours-office-cleaning',
       'workplace-wellbeing-office-hygiene-productivity',
-      'how-often-should-office-be-cleaned-london-guide',
+      'office-cleaning-schedule-london',
     ],
     metaTitle: 'Washroom Hygiene & Consumables Compliance UK | Dazzle London',
     metaDescription:
@@ -1006,7 +1006,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedSlugs: [
       'how-to-switch-commercial-cleaning-providers-london',
-      'how-often-should-office-be-cleaned-london-guide',
+      'office-cleaning-schedule-london',
       'law-firm-gdpr-clean-desk-confidentiality',
     ],
     metaTitle: 'Multi-Site Office Cleaning & Digital Audit Scoring | Dazzle',
@@ -1086,7 +1086,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     relatedSlugs: [
-      'retail-cleaning-welcoming-professional-store',
+      'retail-cleaning-guide',
       'law-firm-gdpr-clean-desk-confidentiality',
       'daytime-porters-vs-out-of-hours-office-cleaning',
     ],

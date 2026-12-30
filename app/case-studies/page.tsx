@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   description:
     'See how Dazzle London delivers reliable office and commercial cleaning for Sony, Vitabiotics, and Lovable across London.',
   alternates: {
-    canonical: '/case-studies',
+    canonical: '/case-studies/',
   },
   openGraph: {
     title: 'Case Studies | Dazzle London',
     description:
       'Real cleaning partnerships with Sony, Vitabiotics, and Lovable across London.',
-    url: '/case-studies',
+    url: '/case-studies/',
     siteName: 'Dazzle London',
     locale: 'en_GB',
     type: 'website',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 export default function CaseStudiesPage() {
   return (
     <>
-      <Header variant="solid" ctaHref="/contact" />
+      <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero cs-hero">
           <div className="container">
@@ -52,7 +52,7 @@ export default function CaseStudiesPage() {
               </p>
 
               <div className="cs-hero-actions">
-                <Button variant="primary" href="/contact" showArrow>
+                <Button variant="primary" href="/contactus/" showArrow>
                   Get a Free Quote
                 </Button>
                 <Button variant="outline" href="#case-studies-list" showArrow>
@@ -127,7 +127,7 @@ export default function CaseStudiesPage() {
                 </p>
               </div>
               <div className="cs-cta-actions">
-                <Button variant="primary" href="/contact" showArrow>
+                <Button variant="primary" href="/contactus/" showArrow>
                   Get a Free Quote
                 </Button>
                 <Button variant="outline" href="/services" showArrow>

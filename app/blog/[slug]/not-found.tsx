@@ -5,7 +5,7 @@ import { Footer, Header } from '@/components/common';
 export default function BlogPostNotFound() {
   return (
     <>
-      <Header variant="solid" ctaHref="/contact" />
+      <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero bd-hero bd-notfound-hero">
           <div className="container">
@@ -46,7 +46,7 @@ export default function BlogPostNotFound() {
                     />
                   </svg>
                 </Link>
-                <Link href="/contact" className="btn btn--outline">
+                <Link href="/contactus/" className="btn btn--outline">
                   <span>Get a Free Quote</span>
                   <svg
                     width="18"

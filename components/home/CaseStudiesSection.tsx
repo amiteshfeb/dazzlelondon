@@ -5,7 +5,7 @@ import { CASE_STUDIES_DATA } from '@/data/home';
 
 export function CaseStudiesSection() {
   return (
-    <section className="section section--dark">
+    <section className="section section--blush cases-modern">
       <div className="container">
         <Reveal className="section-head">
           <span className="eyebrow">{CASE_STUDIES_DATA.eyebrow}</span>
@@ -44,7 +44,7 @@ export function CaseStudiesSection() {
                     <div className="case-quote-mark" aria-hidden="true">
                       “
                     </div>
-                    <p className="case-quote">{item.quote}</p>
+                    <p className="case-quote">{item.quote}</p>{item.href && <span className="case-read-link">Read case study <span aria-hidden="true">&rarr;</span></span>}
                   </div>
                 </article>
               );
@@ -72,7 +72,7 @@ export function CaseStudiesSection() {
         </Scroll3D>
 
         <div style={{ marginTop: '36px', textAlign: 'center' }}>
-          <Button variant="outline" href="/case-studies" showArrow>
+          <Button variant="primary" href="/case-studies" showArrow>
             View All Case Studies
           </Button>
         </div>

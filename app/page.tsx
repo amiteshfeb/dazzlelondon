@@ -44,7 +44,7 @@ export default function HomePage() {
         <InsightsSection />
         <QuoteSection />
       </main>
-      <Footer />
+      <Footer showTrustStrip={false} />
       <ScrollReveal />
     </>
   );

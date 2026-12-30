@@ -111,6 +111,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
   const [heroMessage, setHeroMessage] = useState('');
   const [heroError, setHeroError] = useState('');
   const [size, setSize] = useState<number>(CALCULATOR_CONFIG.defaultSize);
+  const [sizeDraft, setSizeDraft] = useState<string | null>(null);
   const [days, setDays] = useState<number>(5);
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
 
@@ -175,30 +176,15 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
       const extrasLabels = HERO_EXTRA_OPTIONS.filter((o) =>
         heroExtras.includes(o.value)
       ).map((o) => o.label);
-      const leadPayload = {
-        name: heroName.trim(),
-        company: heroCompany.trim(),
-        email: heroEmail.trim(),
-        phone: heroPhone.trim(),
-        message: heroMessage.trim(),
+      // The prototype does not submit a lead or collect personal details in analytics.
+      pushDataLayer('calculator_estimate_view', {
         unit: heroNotSure ? 'not_sure' : heroUnit,
         amount: heroNotSure ? null : heroAmount,
         days,
         surveyRequired: heroNotSure,
         extrasToQuote: extrasLabels,
-        estimate: heroNotSure
-          ? null
-          : {
-              monthly: heroMonthly,
-              hoursPerVisit: heroEstimate.perVisitNeeded,
-              weeklyHours: heroEstimate.weekly,
-              minApplied: heroEstimate.minApplied,
-            },
-        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
-        timestamp: new Date().toISOString(),
-      };
-      pushDataLayer('calculator_lead', leadPayload);
-      console.info('[demo] hero lead:', leadPayload);
+        estimate: heroNotSure ? null : heroMonthly,
+      });
       setHeroStep(3);
     };
 
@@ -233,6 +219,9 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
     return (
       <aside className="calc-card" aria-label="Quick price estimate">
         <div className="calc-left">
+          <div className="calc-progress" aria-label={`Step ${heroStep+1} of 4`}>
+            {['Size & frequency','Extras','Your details','Estimate'].map((label,i)=><span key={label} className={i===heroStep?'current':i<heroStep?'complete':''} aria-current={i===heroStep?'step':undefined}>{i+1}<span>{label}</span></span>)}
+          </div>
           {heroStep === 0 && (
             <>
               <div className="calc-row">
@@ -257,7 +246,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                 />
                 <div
                   style={{ display: 'flex', gap: 6, marginTop: 10 }}
-                  role="radiogroup"
+                  role="group"
                   aria-label="Measure by"
                 >
                   {(['desks', 'sqft', 'sqm'] as HeroUnit[]).map((u) => (
@@ -453,6 +442,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   style={{ padding: '10px 14px' }}
                   type="text"
                   placeholder="Your Name *"
+                  aria-label="Your name" autoComplete="name"
                   value={heroName}
                   onChange={(e) => setHeroName(e.target.value)}
                 />
@@ -461,6 +451,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   style={{ padding: '10px 14px' }}
                   type="text"
                   placeholder="Company *"
+                  aria-label="Company" autoComplete="organization"
                   value={heroCompany}
                   onChange={(e) => setHeroCompany(e.target.value)}
                 />
@@ -469,6 +460,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   style={{ padding: '10px 14px' }}
                   type="email"
                   placeholder="Email *"
+                  aria-label="Email" autoComplete="email"
                   value={heroEmail}
                   onChange={(e) => setHeroEmail(e.target.value)}
                 />
@@ -477,6 +469,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   style={{ padding: '10px 14px' }}
                   type="tel"
                   placeholder="Phone *"
+                  aria-label="Phone" autoComplete="tel"
                   value={heroPhone}
                   onChange={(e) => setHeroPhone(e.target.value)}
                 />
@@ -485,12 +478,13 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   style={{ padding: '10px 14px' }}
                   type="text"
                   placeholder="Message (optional)"
+                  aria-label="Optional message"
                   value={heroMessage}
                   onChange={(e) => setHeroMessage(e.target.value)}
                 />
               </div>
               {heroError && (
-                <p style={{ color: '#b3261e', fontSize: 12, fontWeight: 600, margin: '8px 0 0' }}>
+                <p role="alert" style={{ color: '#b3261e', fontSize: 12, fontWeight: 600, margin: '8px 0 0' }}>
                   {heroError}
                 </p>
               )}
@@ -538,12 +532,11 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
               </p>
               {selectedExtraLabels.length > 0 && (
                 <p style={{ fontSize: 12, color: '#2a0f38', margin: '0 0 8px' }}>
-                  <strong>Your extras:</strong> {selectedExtraLabels.join(', ')}. We&apos;ll
-                  email you prices for these.
+                  <strong>Your extras:</strong> {selectedExtraLabels.join(', ')}. These are quoted separately at the site survey.
                 </p>
               )}
               <p style={{ fontSize: 12, color: '#5a5f7a', margin: 0 }}>
-                One of our FM specialists will contact you very shortly to follow up.
+                For a fixed quote, contact our FM specialists to arrange a free site survey.
               </p>
             </div>
           )}
@@ -679,7 +672,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
             <div className="calc-row">
               <div className="calc-label">
                 <span>{FULL_PRICING_DATA.sizeLabel}</span>
-                <span id="full-size-val">{size.toLocaleString('en-GB')} sq ft</span>
+                <div className="calc-size-input"><input type="number" aria-label="Office size in square feet" min={CALCULATOR_CONFIG.minSize} max={CALCULATOR_CONFIG.maxSize} step={CALCULATOR_CONFIG.stepSize} value={sizeDraft ?? size} onChange={(e)=>{setSizeDraft(e.target.value);const v=Number(e.target.value);if(e.target.value && Number.isFinite(v) && v>=CALCULATOR_CONFIG.minSize && v<=CALCULATOR_CONFIG.maxSize) setSize(v);}} onBlur={()=>{const v=Number(sizeDraft);if(sizeDraft!==null && Number.isFinite(v) && sizeDraft.trim()) setSize(Math.min(CALCULATOR_CONFIG.maxSize,Math.max(CALCULATOR_CONFIG.minSize,Math.round(v/CALCULATOR_CONFIG.stepSize)*CALCULATOR_CONFIG.stepSize)));setSizeDraft(null);}}/><span>sq ft</span></div>
               </div>
               <input
                 type="range"
@@ -691,7 +684,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                 step={CALCULATOR_CONFIG.stepSize}
                 value={size}
                 style={{ background: sliderBackground }}
-                onChange={(e) => setSize(Number(e.target.value))}
+                onChange={(e) => {setSizeDraft(null);setSize(Number(e.target.value));}}
               />
               <div className="range-bounds">
                 <span>{FULL_PRICING_DATA.minLabel}</span>
@@ -703,7 +696,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
               <div className="calc-label">
                 <span>{FULL_PRICING_DATA.daysLabel}</span>
               </div>
-              <div className="days-grid" id="full-days">
+              <div className="days-grid" id="full-days" role="group" aria-label="Visits per week">
                 {CALCULATOR_CONFIG.dayOptions.map((day) => (
                   <motion.button
                     key={day}
@@ -725,7 +718,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
               <div className="calc-label">
                 <span>{FULL_PRICING_DATA.extrasLabel}</span>
               </div>
-              <div className="extras-grid" id="full-extras">
+              <div className="extras-grid" id="full-extras" role="group" aria-label="Optional extras">
                 {CALCULATOR_CONFIG.extras.map((extra) => {
                   const active = selectedExtras.includes(extra.id);
                   return (
@@ -745,6 +738,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                 })}
               </div>
             </div>
+            <button className="calc-reset" type="button" onClick={()=>{setSizeDraft(null);setSize(CALCULATOR_CONFIG.defaultSize);setDays(CALCULATOR_CONFIG.defaultDays);setSelectedExtras([]);}}>Reset estimate</button>
           </Reveal>
 
           <Reveal className="calc-output full-calc-output" delay={0.1}>
@@ -752,6 +746,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
             <motion.div
               className="calc-price"
               id="full-price"
+              aria-live="polite"
               key={estimate.formattedRange}
               initial={{ opacity: 0.4, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
@@ -760,6 +755,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
               {estimate.formattedRange}
             </motion.div>
             <p className="calc-note">{FULL_PRICING_DATA.note}</p>
+            <p className="calc-summary">{size.toLocaleString("en-GB")} sq ft · {days} visit{days===1?"":"s"} per week{selectedExtras.length>0?` · ${selectedExtras.length} selected extra(s)`:""}</p>
             <ul className="full-calc-bullets">
               {FULL_PRICING_DATA.bullets.map((bullet) => (
                 <li key={bullet}>{bullet}</li>

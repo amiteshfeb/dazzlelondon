@@ -1241,7 +1241,7 @@ export const SERVICES_OVERVIEW_DATA: ServicesOverviewData = {
     eyebrow: 'Commercial & Office Cleaning Services · Est. 2011',
     title: 'Commercial & Office Cleaning Services in London',
     lead: 'A fully managed suite of core cleaning and workplace wellbeing solutions — tailored to your building, sector, and hybrid schedule. One supplier, one dedicated account manager, zero guesswork.',
-    primaryCta: { label: 'Get a Free Quote', href: '/contact' },
+    primaryCta: { label: 'Get a Free Quote', href: '/contactus/' },
     secondaryCta: { label: 'Estimate Monthly Cost', href: '/#pricing' },
     trustPills: [
       '£10M Public & Staff Liability',
@@ -1307,6 +1307,6 @@ export const SERVICES_OVERVIEW_DATA: ServicesOverviewData = {
     description:
       'Explore our dedicated London districts and UK regional hubs, or request an itemised proposal from our London team within 30 minutes.',
     primaryCta: { label: 'Explore Locations', href: '/locations' },
-    secondaryCta: { label: 'Contact Us', href: '/contact' },
+    secondaryCta: { label: 'Contact Us', href: '/contactus/' },
   },
 };

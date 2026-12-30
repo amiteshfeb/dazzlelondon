@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   description:
     'Explore Dazzle London’s 12 core commercial cleaning and auxiliary workplace services—from daily office cleaning and daytime porters to washroom consumables, reception management, and office wellbeing.',
   alternates: {
-    canonical: '/services',
+    canonical: '/services/',
   },
   openGraph: {
     title: 'Commercial & Office Cleaning Services in London | Dazzle',
     description:
       'A fully managed suite of core cleaning and workplace wellbeing solutions tailored to London offices, commercial spaces, and multi-site portfolios.',
-    url: '/services',
+    url: '/services/',
     images: [
       {
         url: '/assets/office-cleaning-london-stock.jpg',
@@ -40,7 +40,7 @@ export default function ServicesPage() {
 
   return (
     <>
-      <Header variant="solid" ctaHref="/contact" />
+      <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero">
           <div className="container">

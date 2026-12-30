@@ -155,14 +155,14 @@ const EXPECTED_CORPORATE_RECOMMENDED_SERVICES = [
 ];
 
 const EXPECTED_LONDON_KEY_AREA_HREFS = [
-  '/locations/city-of-london',
-  '/locations/shoreditch',
-  '/locations/west-end',
-  '/locations/canary-wharf',
-  '/locations/holborn',
-  '/locations/kings-cross',
-  '/locations/south-london',
-  '/locations/stratford',
+  '/locations/london/city-of-london/',
+  '/locations/london/shoreditch/',
+  '/locations/london/west-end/',
+  '/locations/london/canary-wharf/',
+  '/locations/london/holborn/',
+  '/locations/london/kings-cross-euston/',
+  '/locations/london/south-london/',
+  '/locations/london/stratford-olympic-park/',
 ];
 
 const REPLACED_ASSET_PATHS = [
@@ -894,8 +894,8 @@ async function main() {
     const blogDetailCss = fs.readFileSync(path.join(ROOT, 'styles', 'pages', 'blog-detail.css'), 'utf8');
     assert.match(
       blogDetailCss,
-      /\.bd-sidebar\s*\{[\s\S]*?position:\s*sticky;[\s\S]*?top:\s*72px;/,
-      'Missing .bd-sidebar sticky top: 72px rule in styles/pages/blog-detail.css'
+      /\.bd-sidebar\s*\{[\s\S]*?position:\s*sticky;[\s\S]*?top:\s*84px;/,
+      'Missing .bd-sidebar sticky top: 84px rule in styles/pages/blog-detail.css'
     );
 
     return '3 assets on disk, 7 data files liability text, services.css filter & blog-detail.css sticky verified';
@@ -920,7 +920,9 @@ async function main() {
       assert.equal(resp.status, 200, `Expected 200 on /locations, got ${resp.status}`);
       const html = await resp.text();
       const hrefs = new Set(extractAnchorHrefs(html));
-      const missing = catalogs.locationSlugs.filter((slug) => !hrefs.has(`/locations/${slug}`));
+      const districtSlugs = new Set(['city-of-london','shoreditch','west-end','canary-wharf','south-london','holborn','kings-cross','stratford']);
+      const specialSlugs = { 'kings-cross':'kings-cross-euston','stratford':'stratford-olympic-park' };
+      const missing = catalogs.locationSlugs.filter((slug) => !hrefs.has(districtSlugs.has(slug) ? `/locations/london/${specialSlugs[slug] ?? slug}/` : `/locations/${slug}/`));
       assert.deepEqual(
         missing,
         [],
@@ -1232,8 +1234,8 @@ async function main() {
             return `4 tiles populated (heights ${minH}–${maxH}px), overflow=${r3.scrollW}<=${r3.innerW}`;
           });
 
-          // R4: /industries centering + /industries/corporate-multi-site-offices links
-          await record(`R4 (${vp.name})`, '/industries .in-standards-grid centered & /industries/corporate-multi-site-offices links all 4 recommendedServices', async () => {
+          // R4: /industries centering + /industries/corporate-and-multi-site-cleaning-london/ links
+          await record(`R4 (${vp.name})`, '/industries .in-standards-grid centered & /industries/corporate-and-multi-site-cleaning-london/ links all 4 recommendedServices', async () => {
             await page.goto(`${baseUrl}/industries`);
             assertCleanDiagnostics(page.diagnostics(), `/industries ${vp.name}`);
             const indImgStats = await scrollAndCheckImages(page);
@@ -1271,8 +1273,8 @@ async function main() {
               );
             }
 
-            await page.goto(`${baseUrl}/industries/corporate-multi-site-offices`);
-            assertCleanDiagnostics(page.diagnostics(), `/industries/corporate-multi-site-offices ${vp.name}`);
+            await page.goto(`${baseUrl}/industries/corporate-and-multi-site-cleaning-london/`);
+            assertCleanDiagnostics(page.diagnostics(), `/industries/corporate-and-multi-site-cleaning-london/ ${vp.name}`);
 
             const corpAudit = await page.evalFn(() => {
               const scrollW = document.documentElement.scrollWidth;
@@ -1288,11 +1290,11 @@ async function main() {
               return { scrollW, innerW, links, spans };
             });
 
-            assert.ok(corpAudit.scrollW <= corpAudit.innerW, `Horizontal overflow on /industries/corporate-multi-site-offices (${vp.name})`);
-            assert.equal(corpAudit.spans, 0, 'Found non-link span.ind-sector-pill on /industries/corporate-multi-site-offices');
+            assert.ok(corpAudit.scrollW <= corpAudit.innerW, `Horizontal overflow on /industries/corporate-and-multi-site-cleaning-london/ (${vp.name})`);
+            assert.equal(corpAudit.spans, 0, 'Found non-link span.ind-sector-pill on /industries/corporate-and-multi-site-cleaning-london/');
             assert.equal(corpAudit.links.length, EXPECTED_CORPORATE_RECOMMENDED_SERVICES.length);
             for (const expected of EXPECTED_CORPORATE_RECOMMENDED_SERVICES) {
-              const found = corpAudit.links.find((l) => l.href === expected.href && l.label.includes(expected.label));
+              const found = corpAudit.links.find((l) => l.href.replace(/\/$/, '') === expected.href.replace(/\/$/, '') && l.label.includes(expected.label));
               assert.ok(
                 found,
                 `Missing hyperlinked recommendedService ${expected.label} -> ${expected.href}; got ${JSON.stringify(corpAudit.links)}`
@@ -1511,15 +1513,15 @@ async function main() {
           }
 
           assert.ok(
-            hrefSet.has('/locations#london-areas'),
+            hrefSet.has('/locations#london-areas') || hrefSet.has('/locations/#london-areas'),
             `Missing /locations#london-areas CTA in .ld-areas-panel on /locations/london`
           );
           return '8 clickable keyArea links + /locations#london-areas CTA verified';
         });
 
-        await record('R6 Regression (desktop-1440)', '/blog/retail-cleaning-welcoming-professional-store .bd-sidebar sticky spacing keeps quote button unclipped', async () => {
-          await desktopPage.goto(`${baseUrl}/blog/retail-cleaning-welcoming-professional-store`);
-          assertCleanDiagnostics(desktopPage.diagnostics(), '/blog/retail-cleaning-welcoming-professional-store');
+        await record('R6 Regression (desktop-1440)', '/blogs/retail-cleaning-guide/ .bd-sidebar sticky spacing keeps quote button unclipped', async () => {
+          await desktopPage.goto(`${baseUrl}/blogs/retail-cleaning-guide/`);
+          assertCleanDiagnostics(desktopPage.diagnostics(), '/blogs/retail-cleaning-guide/');
 
           const stickyAudit = await desktopPage.evalFn(async () => {
             const sidebar = document.querySelector('.bd-sidebar');
@@ -1558,9 +1560,9 @@ async function main() {
             };
           });
 
-          assert.ok(stickyAudit, 'Missing .bd-sidebar on /blog/retail-cleaning-welcoming-professional-store');
+          assert.ok(stickyAudit, 'Missing .bd-sidebar on /blogs/retail-cleaning-guide/');
           assert.equal(stickyAudit.position, 'sticky', `Expected .bd-sidebar position: sticky, got ${stickyAudit.position}`);
-          assert.equal(stickyAudit.top, '72px', `Expected .bd-sidebar top: 72px, got ${stickyAudit.top}`);
+          assert.equal(stickyAudit.top, '84px', `Expected .bd-sidebar top: 84px, got ${stickyAudit.top}`);
           assert.ok(stickyAudit.btnRect, 'Missing quote CTA button inside .bd-sidebar .bd-quote-actions');
           assert.ok(
             stickyAudit.btnRect.height >= 40 &&
@@ -1569,7 +1571,7 @@ async function main() {
             `Quote CTA button clipped in .bd-sidebar: ${JSON.stringify(stickyAudit)}`
           );
 
-          return `sticky top=72px, quote CTA bottom=${stickyAudit.btnRect.bottom}px <= viewport ${stickyAudit.viewportH}px`;
+          return `sticky top=84px, quote CTA bottom=${stickyAudit.btnRect.bottom}px <= viewport ${stickyAudit.viewportH}px`;
         });
       } finally {
         await desktopPage.close();

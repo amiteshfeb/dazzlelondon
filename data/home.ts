@@ -1,4 +1,4 @@
-﻿import type {
+import type {
   CalculatorConfig,
   CaseStudiesSectionData,
   CleaningEstimate,
@@ -48,18 +48,20 @@ export function calculateCleaningEstimate(
 }
 
 export const HERO_DATA: HeroSectionData = {
-  badge: 'Commercial & Office Cleaning | London · Est. 2011',
-  title: "London's most trusted commercial office cleaning company",
-  lead: 'Delivering consistently high standards to 500+ businesses, with a secondary tier of workplace wellbeing solutions that improve the daily experience for your staff and visitors.',
-  primaryCta: { label: 'Get a Free Quote', href: '#quote' },
+  badge: 'Dazzle: Commercial & Office Cleaning | London · Est. 2011',
+  title: 'Commercial cleaning & facilities management that gives you your time back.',
+  lead: 'Helping 500+ businesses across London and the UK reduce operational headaches, simplify supplier management and create exceptional workplaces for their staff and visitors.',
+  primaryCta: { label: 'Get a free quote', href: '#quote' },
   secondaryCta: { label: 'Price my office', href: '#pricing' },
   bgImage: { src: '/assets/img_1e766c26.webp', alt: 'Spotless modern London office' },
   trustPills: [
-    '£10M insured',
+    '£10M Public & Employers’ Liability',
     'DBS-vetted teams',
     'Mobilisation in 7 working days or less',
     'Uniformed staff available',
-    '90-Day Performance Guarantee',
+    '90-Day Trial',
+    'Eco Products used',
+    'B Corp Planet Friendly Suppliers',
     'ISO 9001 · 14001 · 45001 aligned',
   ],
   calculator: {
@@ -93,7 +95,7 @@ export const ESG_DATA: EsgSectionData = {
       imageSrc: '/assets/img_f2655351.webp',
       imageAlt: 'Ecologi Partner',
       title: 'Ecologi Partner',
-      description: 'Carbon-offset cleaning operations, London-wide',
+      description: 'Planting trees with every cleaning contract, helping restore forests worldwide.',
     },
     {
       id: 'living-wage',
@@ -103,24 +105,25 @@ export const ESG_DATA: EsgSectionData = {
       description: 'Accredited employer · every operative, every site',
     },
     {
-      id: 'ev-fleet',
-      imageSrc: '/assets/waste-truck-london.jpg',
-      imageAlt: '100% EV Fleet',
-      title: '100% EV Fleet',
-      description: 'Electric vehicles across all London operations',
+      id: 'eco-friendly',
+      imageSrc: '/assets/eco-friendly-icon.svg',
+      imageAlt: 'Eco-Friendly Cleaning',
+      title: 'Eco-Friendly Cleaning',
+      description: 'Using environmentally friendly cleaning products for healthier, more sustainable workplaces.',
     },
     {
       id: 'b-corp',
       imageSrc: '/assets/img_5f3580b5.webp',
-      imageAlt: 'B Corp Pending',
-      title: 'B Corp Pending',
-      description: 'Certified to the highest ethical business standards',
+      imageAlt: 'B Corp Suppliers',
+      title: 'B Corp Suppliers',
+      description:
+        'Partnering with certified B Corp suppliers who share our commitment to people and planet.',
     },
     {
       id: 'insured',
       metricText: '£10M',
-      title: '£10M insured',
-      description: '£10M Public & Staff Liability',
+      title: 'Fully Insured',
+      description: 'Public & Employers’ Liability Cover',
     },
   ],
 };
@@ -131,10 +134,10 @@ export const STATS_LOGOS_DATA: StatsLogosSectionData = {
     { src: '/assets/img_115a6ec3.webp', alt: 'Vodafone' },
     { src: '/assets/img_71a23c9d.webp', alt: 'Lacoste' },
     { src: '/assets/img_7e6f6363.webp', alt: 'Wayfair' },
-    { src: '/assets/img_b6ffa2ab.webp', alt: 'Client logo' },
+    { src: '/assets/img_b6ffa2ab.webp', alt: 'Vitabiotics' },
     { src: '/assets/img_daafd0bf.webp', alt: 'Bolt' },
-    { src: '/assets/img_737ab7ce.webp', alt: 'Client logo' },
-    { src: '/assets/img_7fc69352.webp', alt: 'Client logo' },
+    { src: '/assets/nicce-official-logo.png', alt: 'NICCE' },
+    { src: '/assets/img_7fc69352.webp', alt: 'Armada Music' },
   ],
   stats: [
     {
@@ -166,7 +169,7 @@ export const STATS_LOGOS_DATA: StatsLogosSectionData = {
 
 export const SERVICES_DATA: ServicesSectionData = {
   id: 'services',
-  title: 'Commercial & office cleaning services across London',
+  title: 'Commercial & office cleaning services across London and the UK',
   subtitle:
     'A fully managed suite of cleaning services — tailored to your building type, sector, and schedule. One supplier. One account manager. Zero guesswork.',
   services: [
@@ -244,9 +247,9 @@ export const SERVICES_DATA: ServicesSectionData = {
 export const TECH_PORTAL_DATA: TechPortalSectionData = {
   id: 'why-us',
   eyebrow: 'Why choose Dazzle',
-  title: 'Proprietary technology & operations',
+  title: 'Powered by technology. Delivered by people.',
   description:
-    'We run our national cleaning operation on a bespoke technology stack — real-time time and attendance, digital audit trails, and client dashboards.',
+    'We combine intelligent workflow automation, advanced recruitment systems and real-time operational monitoring to empower our people, maintain higher standards and deliver a seamless customer experience.',
   brandName: 'dazzle',
   navTabs: ['Dashboard', 'Sites', 'Check-ins', 'Reports'],
   activeTab: 'Dashboard',
@@ -371,31 +374,31 @@ export const INDUSTRIES_DATA: IndustriesSectionData = {
   description:
     'Every sector has different standards, compliance requirements, and occupancy patterns. Our teams are trained specifically for the environment they clean — not sent in with a generic checklist.',
   industries: [
-    { title: 'Corporate Offices', imageSrc: '/assets/img_8a2448d7.webp', imageAlt: 'Corporate Offices', href: '#quote' },
-    { title: 'Financial Services', imageSrc: '/assets/img_7cbbe398.webp', imageAlt: 'Financial Services', href: '#quote' },
+    { title: 'Corporate Offices', imageSrc: '/assets/img_8a2448d7.webp', imageAlt: 'Corporate Offices', href: '/industries/corporate-and-multi-site-cleaning-london' },
+    { title: 'Financial Services', imageSrc: '/assets/img_7cbbe398.webp', imageAlt: 'Financial Services', href: '/industries/financial-services-cleaning-london' },
     {
       title: 'Technology & AI Companies',
       imageSrc: '/assets/img_6af07208.webp',
       imageAlt: 'Technology & AI Companies',
-      href: '#quote',
+      href: '/industries/technology-company-cleaning-london',
     },
     {
       title: 'Law Firms & Legal Services',
       imageSrc: '/assets/img_52c4f188.webp',
       imageAlt: 'Law Firms & Legal Services',
-      href: '#quote',
+      href: 'https://dazzle.london/industries/law-firm-cleaning-london/',
     },
     {
       title: 'Education & Schools',
       imageSrc: '/assets/img_fde9dfad.webp',
       imageAlt: 'Education & Schools',
-      href: '#quote',
+      href: '/industries/school-and-education-cleaning-london',
     },
     {
       title: 'Luxury Retail & Fashion',
       imageSrc: '/assets/img_66b6f9d9.webp',
       imageAlt: 'Luxury Retail & Fashion',
-      href: '#quote',
+      href: 'https://dazzle.london/services/luxury-retail-cleaning-london/',
     },
   ],
   ctaLabel: 'Get a Free Quote',
@@ -405,9 +408,9 @@ export const INDUSTRIES_DATA: IndustriesSectionData = {
 export const LOCATIONS_DATA: LocationsSectionData = {
   id: 'locations',
   eyebrow: 'Where we work',
-  title: 'Commercial cleaning across every London district',
+  title: 'Commercial & office cleaning across London and the UK',
   description:
-    'London-headquartered and London-focused. Dedicated local teams, area supervisors, and account managers for each district — with national coverage for multi-site clients.',
+    'London-based with nationwide coverage. Our dedicated local cleaning teams, area supervisors and account managers deliver consistently high standards, whether you operate from a single office or multiple locations across the UK.',
   defaultArea: 'city',
   districts: [
     {
@@ -536,7 +539,7 @@ export const HOW_IT_WORKS_DATA: HowItWorksSectionData = {
     },
   ],
   guarantees: [
-    { value: '90-Day', label: 'Performance Guarantee' },
+    { value: '90-Day', label: 'Trial' },
     { value: '7 days', label: 'from quote to first clean' },
     { value: '30 minutes', label: 'to respond to your quote request' },
   ],
@@ -544,7 +547,7 @@ export const HOW_IT_WORKS_DATA: HowItWorksSectionData = {
 
 export const REVIEWS_DATA: ReviewsSectionData = {
   eyebrow: 'Client reviews',
-  title: 'What London businesses say about Dazzle',
+  title: 'Trusted by businesses across London and the UK',
   badges: [
     { score: '4.8', starsColor: '#fbbf24', caption: 'Excellent · 108 reviews · Google' },
     { score: '4.9', starsColor: '#00b67a', caption: 'Excellent on Trustpilot · Verified' },
@@ -679,7 +682,7 @@ export const INSIGHTS_DATA: InsightsSectionData = {
   ctaHref: '/blog',
   posts: [
     {
-      slug: 'retail-cleaning-welcoming-professional-store',
+      slug: 'retail-cleaning-guide',
       imageSrc: '/assets/img_e88a280c.webp',
       imageAlt: 'Retail Cleaning',
       date: 'December 2, 2026',
@@ -688,7 +691,7 @@ export const INSIGHTS_DATA: InsightsSectionData = {
         'A clean retail environment is essential for creating a positive customer experience. Retail cleaning helps businesses maintain attractive premises, protect their products, and support staff wellbeing.',
     },
     {
-      slug: 'how-often-should-office-be-cleaned-london-guide',
+      slug: 'office-cleaning-schedule-london',
       imageSrc: '/assets/img_b5305c4d.webp',
       imageAlt: 'How Often Should an Office Be Cleaned',
       date: 'November 3, 2026',
@@ -697,7 +700,7 @@ export const INSIGHTS_DATA: InsightsSectionData = {
         'Ask ten facilities managers how often their office should be cleaned and you’ll get ten different replies. The honest answer is it is contingent upon your footfall and occupancy.',
     },
     {
-      slug: 'office-cleaning-cost-london-2026-pricing-guide',
+      slug: 'office-cleaning-costs-london',
       imageSrc: '/assets/img_416626e6.webp',
       imageAlt: 'Office Cleaning Cost London',
       date: 'October 7, 2026',

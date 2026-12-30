@@ -19,13 +19,13 @@ export const metadata: Metadata = {
   description:
     'Professional, reliable, and sustainable office cleaning services across London. Dedicated Real Living Wage teams, live digital audits, £10M cover, and mobilisation in 7 working days or less.',
   alternates: {
-    canonical: '/services/office-cleaning-london',
+    canonical: '/services/office-cleaning-london/',
   },
   openGraph: {
     title: 'Office Cleaning London | Dazzle',
     description:
       'Professional, reliable, and sustainable office cleaning services across London. Dedicated Real Living Wage teams, live digital audits, and transparent monthly pricing.',
-    url: '/services/office-cleaning-london',
+    url: '/services/office-cleaning-london/',
     images: [
       {
         url: '/assets/office-cleaning-london-team.webp',
@@ -110,7 +110,7 @@ export default function OfficeCleaningLondonPage() {
         <OfficeFaqSection />
         <OfficeQuoteSection />
       </main>
-      <Footer />
+      <Footer showTrustStrip={false} />
       <ScrollReveal />
     </>
   );

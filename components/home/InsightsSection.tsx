@@ -31,7 +31,7 @@ export function InsightsSection() {
                 <div className="blog-body">
                   <span className="blog-date">{post.date}</span>
                   <h3>
-                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    <Link href={`/blogs/${post.slug}/`}>{post.title}</Link>
                   </h3>
                   <p>{post.excerpt}</p>
                 </div>

@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   description:
     'Discover Dazzle’s commercial and office cleaning coverage across 8 central London districts and 4 UK regional hubs—London HQ, Manchester, Leeds, and Birmingham.',
   alternates: {
-    canonical: '/locations',
+    canonical: '/locations/',
   },
   openGraph: {
     title: 'Commercial Cleaning Locations | London & UK Hubs | Dazzle',
     description:
       'Headquartered in Shoreditch EC2A with dedicated supervisors across London commercial districts and regional UK hubs.',
-    url: '/locations',
+    url: '/locations/',
     images: [
       {
         url: '/assets/img_1e766c26.webp',
@@ -39,7 +39,7 @@ export default function LocationsPage() {
 
   return (
     <>
-      <Header variant="solid" ctaHref="/contact" />
+      <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero">
           <div className="container">

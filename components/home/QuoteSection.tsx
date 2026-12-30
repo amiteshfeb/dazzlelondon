@@ -18,7 +18,7 @@ export function QuoteSection() {
     <section className="section section--plum" id={QUOTE_DATA.id}>
       <div className="container">
         <div className="quote-grid">
-          <Reveal y={18}>
+          <Reveal y={18} className="quote-intro-panel">
             <span className="eyebrow">{QUOTE_DATA.eyebrow}</span>
             <h2 className="quote-title">{QUOTE_DATA.title}</h2>
             <p className="quote-desc">{QUOTE_DATA.description}</p>
@@ -26,7 +26,7 @@ export function QuoteSection() {
               <a href={QUOTE_DATA.phoneHref}>📞 {QUOTE_DATA.phoneDisplay}</a>
               <a href={QUOTE_DATA.emailHref}>✉️ {QUOTE_DATA.emailDisplay}</a>
             </div>
-            <Link href="/contact" className="quote-contact-page-link">
+            <Link href="/contactus/" className="quote-contact-page-link">
               Full Contact &amp; Office Details →
             </Link>
           </Reveal>
@@ -77,8 +77,8 @@ export function QuoteSection() {
                   className="field full"
                   type="text"
                   name="postcode"
-                  aria-label="London Postcode or area"
-                  placeholder="London Postcode / area *"
+                  aria-label="Postcode or area"
+                  placeholder="Postcode / area *"
                   required
                 />
                 <select

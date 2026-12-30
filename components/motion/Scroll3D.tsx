@@ -2,7 +2,6 @@
 
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -29,7 +28,6 @@ export function Scroll3D({
   ...rest
 }: Scroll3DProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -46,17 +44,10 @@ export function Scroll3D({
   const mappedY = useTransform(smoothProgress, [0, 1], [y, 0]);
   const mappedScale = useTransform(smoothProgress, [0, 1], [scale, 1]);
 
-  if (shouldReduceMotion) {
-    return (
-      <div ref={ref} className={className}>
-        {children}
-      </div>
-    );
-  }
-
   return (
     <div
       ref={ref}
+      className="scroll3d-shell"
       style={{
         perspective,
         transformStyle: 'preserve-3d',

@@ -18,13 +18,13 @@ export const metadata: Metadata = {
   description:
     'London commercial cleaning guides, 2026 pricing benchmarks, ESG compliance checklists, daytime porter playbooks, and sector insights from Dazzle London.',
   alternates: {
-    canonical: '/blog',
+    canonical: '/blog/',
   },
   openGraph: {
     title: 'Insights & Workplace Cleaning Blog | Dazzle',
     description:
       'London commercial cleaning guides, 2026 pricing benchmarks, ESG compliance checklists, and workplace wellbeing insights.',
-    url: '/blog',
+    url: '/blog/',
     siteName: 'Dazzle London',
     locale: 'en_GB',
     type: 'website',
@@ -84,7 +84,7 @@ export default async function BlogPage({
 
   return (
     <>
-      <Header variant="solid" ctaHref="/contact" />
+      <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero bl-hero">
           <div className="container">
@@ -104,7 +104,7 @@ export default async function BlogPage({
               </p>
 
               <div className="bl-hero-actions">
-                <Button variant="primary" href="/contact" showArrow>
+                <Button variant="primary" href="/contactus/" showArrow>
                   Get a Free Quote
                 </Button>
                 <Button variant="outline" href="#blog-directory" showArrow>
@@ -140,7 +140,7 @@ export default async function BlogPage({
               </div>
 
               <div className="bl-cta-actions">
-                <Button variant="primary" href="/contact" showArrow>
+                <Button variant="primary" href="/contactus/" showArrow>
                   Get a Free Quote
                 </Button>
                 <Button variant="outline" href="/services" showArrow>

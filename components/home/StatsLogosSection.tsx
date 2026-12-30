@@ -7,11 +7,18 @@ export function StatsLogosSection() {
       <div className="container">
         <Reveal className="stats-logos-wrap">
           <h2>{STATS_LOGOS_DATA.title}</h2>
-          <div className="logos-row">
-            {STATS_LOGOS_DATA.logos.map((logo) => (
-              <img key={logo.src} src={logo.src} alt={logo.alt} />
-            ))}
+          <div className="logo-marquee">
+            <div className="logo-track">
+              {[0, 1].map((copy) => (
+                <div className="logo-group" key={copy} aria-hidden={copy === 1 || undefined}>
+                  {STATS_LOGOS_DATA.logos.map((logo) => (
+                    <img key={logo.src} src={logo.src} alt={copy ? '' : logo.alt} />
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
+
         </Reveal>
 
         <Stagger className="stats-cards-grid" staggerDelay={0.08}>

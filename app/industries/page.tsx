@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   description:
     'Explore Dazzle London’s specialist commercial cleaning programmes across 9 sectors — from corporate offices and financial services to tech hubs, retail showrooms, schools, theatres, gyms, and embassies.',
   alternates: {
-    canonical: '/industries',
+    canonical: '/industries/',
   },
   openGraph: {
     title: 'Industries & Sectors We Clean in London | Dazzle',
     description:
       'Specialist commercial cleaning tailored to the compliance, security, and presentation demands of London’s leading sectors.',
-    url: '/industries',
+    url: '/industries/',
     images: [
       {
         url: '/assets/london-corporate-office-cleaning.webp',
@@ -39,7 +39,7 @@ export default function IndustriesPage() {
 
   return (
     <>
-      <Header variant="solid" ctaHref="/contact" />
+      <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero">
           <div className="container">

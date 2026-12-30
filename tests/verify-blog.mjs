@@ -884,10 +884,10 @@ async function main() {
     await record('SSR', 'Homepage GET / -> 200 & links to /blog + 3 featured /blog/<slug> posts', async () => {
       assert.equal(homeResp.status, 200, `Expected 200 on /, got ${homeResp.status}`);
       const hrefs = new Set(extractAnchorHrefs(homeHtml));
-      assert.ok(hrefs.has('/blog'), 'Homepage missing link to /blog');
+      assert.ok(hrefs.has('/blog') || hrefs.has('/blog/'), 'Homepage missing link to /blog');
       for (const p of INSIGHTS_DATA.posts) {
         assert.ok(
-          hrefs.has(`/blog/${p.slug}`),
+          hrefs.has(`/blogs/${p.slug}/`),
           `Homepage missing featured card link to /blog/${p.slug}`
         );
       }
@@ -906,7 +906,7 @@ async function main() {
       assert.equal(h1s.length, 1, `Expected 1 <h1> on /blog, found ${h1s.length}`);
       const canonicals = extractCanonicalHrefs(html);
       assert.ok(
-        canonicals.some((c) => c.endsWith('/blog')),
+        canonicals.some((c) => c.endsWith('/blog/')),
         `Expected canonical ending with /blog, got ${JSON.stringify(canonicals)}`
       );
       return `title="${blogIndexTitle}"`;
@@ -947,7 +947,7 @@ async function main() {
         const hrefs = new Set(extractAnchorHrefs(html));
         for (const slug of q.expectSlugs) {
           assert.ok(
-            hrefs.has(`/blog/${slug}`),
+            hrefs.has(`/blogs/${slug}/`),
             `SSR HTML for ${q.path} missing expected link /blog/${slug}`
           );
         }
@@ -959,7 +959,7 @@ async function main() {
       const seenTitles = new Set([homeTitle, blogIndexTitle]);
 
       for (const post of BLOG_POSTS) {
-        const route = `/blog/${post.slug}`;
+        const route = `/blogs/${post.slug}/`;
         const resp = await fetch(`${baseUrl}${route}`);
         assert.equal(resp.status, 200, `Expected 200 on ${route}, got ${resp.status}`);
         const html = await resp.text();
@@ -1008,7 +1008,7 @@ async function main() {
         const hrefs = new Set(extractAnchorHrefs(html));
         for (const rel of post.relatedSlugs) {
           assert.ok(
-            hrefs.has(`/blog/${rel}`),
+            hrefs.has(`/blogs/${rel}/`),
             `Missing related post link /blog/${rel} on ${route}`
           );
         }
@@ -1017,7 +1017,7 @@ async function main() {
     });
 
     await record('SSR', 'Case-variant & trailing-space/dot slugs do not poison canonical lowercase /blog/[slug] route cache', async () => {
-      const lowerSlug = 'how-often-should-office-be-cleaned-london-guide';
+      const lowerSlug = 'office-cleaning-schedule-london';
       const upperSlug = lowerSlug.toUpperCase();
 
       const upperResp = await fetch(`${baseUrl}/blog/${upperSlug}`);
@@ -1029,7 +1029,7 @@ async function main() {
       const upperHtml = await upperResp.text();
       const upperCanonicals = extractCanonicalHrefs(upperHtml);
       assert.ok(
-        upperCanonicals.some((c) => c.endsWith(`/blog/${lowerSlug}`)),
+        upperCanonicals.some((c) => c.endsWith(`/blogs/${lowerSlug}/`)),
         `Case-variant /blog/${upperSlug} canonical must point to /blog/${lowerSlug}, got ${JSON.stringify(upperCanonicals)}`
       );
 
@@ -1051,7 +1051,7 @@ async function main() {
       const lowerHtml = await lowerResp.text();
       const lowerCanonicals = extractCanonicalHrefs(lowerHtml);
       assert.ok(
-        lowerCanonicals.some((c) => c.endsWith(`/blog/${lowerSlug}`)),
+        lowerCanonicals.some((c) => c.endsWith(`/blogs/${lowerSlug}/`)),
         `Lowercase /blog/${lowerSlug} canonical mismatch: ${JSON.stringify(lowerCanonicals)}`
       );
       return `Case-variant (200), trailing-space/dot probes (404), and canonical /blog/${lowerSlug} (200) verified`;
@@ -1064,7 +1064,7 @@ async function main() {
       assert.match(html, /Article not found/i, '404 page missing "Article not found" heading/copy');
       const hrefs = new Set(extractAnchorHrefs(html));
       const hasStreamedBlogHref =
-        hrefs.has('/blog') || html.includes('"/blog"') || html.includes('\\"href\\":\\"/blog\\"');
+        hrefs.has('/blog') || hrefs.has('/blog/') || html.includes('"/blog"') || html.includes('\\"href\\":\\"/blog\\"');
       assert.ok(hasStreamedBlogHref, '404 response missing link/payload reference back to /blog');
       return 'HTTP 404 + branded not-found UI + /blog link verified';
     });
@@ -1203,11 +1203,16 @@ async function main() {
               const asideSection = aside ? aside.closest('section') : null;
               const lightEyebrow = document.querySelector('.bd-section:not(.section--plum) .eyebrow');
               const lightCardLink = document.querySelector('.bd-section:not(.section--plum) .card-link');
-              const tocLinks = Array.from(document.querySelectorAll('aside a[href^="#"]')).map((a) => ({
-                href: a.getAttribute('href'),
-                exists: Boolean(document.getElementById((a.getAttribute('href') || '').slice(1))),
-              }));
-              const tagLinks = Array.from(document.querySelectorAll('a[href^="/blog?tag="]')).map((a) =>
+              const quoteCta = aside?.querySelector('.bd-quote-actions a.btn--primary');
+              const quoteRect = quoteCta?.getBoundingClientRect();
+              const asideRect = aside?.getBoundingClientRect();
+              const quote = quoteCta && quoteRect && asideRect ? {
+                href: new URL(quoteCta.href).pathname,
+                text: quoteCta.textContent.trim(),
+                height: quoteRect.height,
+                contained: quoteRect.top >= asideRect.top - 2 && quoteRect.bottom <= asideRect.bottom + 2,
+              } : null;
+              const tagLinks = Array.from(document.querySelectorAll('a[href^="/blog?tag="], a[href^="/blog/?tag="]')).map((a) =>
                 a.getAttribute('href')
               );
               const heroCategory = document.querySelector('.bd-hero-category');
@@ -1237,7 +1242,7 @@ async function main() {
                 asidePosition: aside ? getComputedStyle(aside).position : null,
                 sectionOverflowX: asideSection ? getComputedStyle(asideSection).overflowX : null,
                 sectionOverflowY: asideSection ? getComputedStyle(asideSection).overflowY : null,
-                tocLinks,
+                quote,
                 tagLinks,
                 heroCategoryHeight,
                 interactiveTargetCount: interactiveTargets.length,
@@ -1301,18 +1306,16 @@ async function main() {
               assert.ok(
                 stickyScroll.scrollY1 >= stickyScroll.docTop &&
                   stickyScroll.scrollY2 > stickyScroll.scrollY1 &&
-                  stickyScroll.topAt1 >= 88 &&
-                  stickyScroll.topAt1 <= 132 &&
-                  stickyScroll.topAt2 >= 88 &&
-                  stickyScroll.topAt2 <= 132 &&
+                  Math.abs(stickyScroll.topAt1 - 84) <= 2 &&
+                  Math.abs(stickyScroll.topAt2 - 84) <= 2 &&
                   Math.abs(stickyScroll.topAt1 - stickyScroll.topAt2) <= 2,
-                `Sticky <aside> did not remain pinned near top: 108px on scroll (${JSON.stringify(stickyScroll)})`
+                `Sticky <aside> did not remain pinned near top: 84px on scroll (${JSON.stringify(stickyScroll)})`
               );
             }
-            assert.ok(audit.tocLinks.length > 0, 'Expected TOC anchor links in <aside>');
-            for (const link of audit.tocLinks) {
-              assert.ok(link.exists, `Broken TOC anchor link target: ${link.href}`);
-            }
+            assert.ok(audit.quote, 'Expected quote CTA inside simplified sidebar');
+            assert.equal(audit.quote.href, '/contactus/');
+            assert.match(audit.quote.text, /get a free quote/i);
+            assert.ok(audit.quote.height >= 44 && audit.quote.contained, `Quote CTA clipped or undersized: ${JSON.stringify(audit.quote)}`);
             assert.ok(audit.tagLinks.length > 0, 'Expected tag pills linking to /blog?tag=...');
             if (audit.lightEyebrowColor) {
               assert.equal(audit.lightEyebrowColor, 'rgb(184, 16, 92)');
@@ -1320,7 +1323,7 @@ async function main() {
             if (audit.lightCardLinkColor) {
               assert.equal(audit.lightCardLinkColor, 'rgb(184, 16, 92)');
             }
-            return `${imgStats.total} images OK, ${audit.tocLinks.length} TOC anchors valid, overflow ${audit.scrollW}<=${audit.innerW}`;
+            return `${imgStats.total} images OK, quote CTA accessible & unclipped, overflow ${audit.scrollW}<=${audit.innerW}`;
           });
 
           await record(`Browser (${vp.name})`, '/blog/does-not-exist renders branded 404 with zero overflow', async () => {
@@ -1333,7 +1336,7 @@ async function main() {
               scrollW: document.documentElement.scrollWidth,
               innerW: window.innerWidth,
               text: document.body.innerText,
-              hasBlogLink: Boolean(document.querySelector('main a[href="/blog"]')),
+              hasBlogLink: Boolean(document.querySelector('main a[href="/blog"], main a[href="/blog/"]')),
             }));
             assert.ok(info.scrollW <= info.innerW, `Horizontal overflow on 404: ${info.scrollW} > ${info.innerW}`);
             assert.match(info.text, /Article not found/i);
@@ -1351,7 +1354,7 @@ async function main() {
         await record('Browser Interactive', 'Pagination Page 1 <-> Page 2 updates cards, aria-current, disabled states & URL', async () => {
           await page.goto(`${baseUrl}/blog`);
           const page1 = await page.evalFn(() => {
-            const cards = Array.from(document.querySelectorAll('#blog-directory article a[href^="/blog/"]'));
+            const cards = Array.from(document.querySelectorAll('#blog-directory article a[href^="/blogs/"]'));
             const hrefs = [...new Set(cards.map((a) => a.getAttribute('href')))];
             const status = document.querySelector('#blog-directory [aria-live="polite"]')?.textContent?.trim() || '';
             const prev = Array.from(document.querySelectorAll('nav[aria-label="Blog pagination"] button')).find((b) =>
@@ -1385,7 +1388,7 @@ async function main() {
           );
 
           const page2 = await page.evalFn(() => {
-            const cards = Array.from(document.querySelectorAll('#blog-directory article a[href^="/blog/"]'));
+            const cards = Array.from(document.querySelectorAll('#blog-directory article a[href^="/blogs/"]'));
             const hrefs = [...new Set(cards.map((a) => a.getAttribute('href')))];
             const prev = Array.from(document.querySelectorAll('nav[aria-label="Blog pagination"] button')).find((b) =>
               /previous/i.test(b.textContent || '')
@@ -1432,7 +1435,7 @@ async function main() {
               document.querySelectorAll('[aria-label="Filter articles by category"] button')
             ).find((b) => /Office Cleaning/i.test(b.textContent || ''));
             const hrefs = [...new Set(
-              Array.from(document.querySelectorAll('#blog-directory article a[href^="/blog/"]')).map((a) =>
+              Array.from(document.querySelectorAll('#blog-directory article a[href^="/blogs/"]')).map((a) =>
                 a.getAttribute('href')
               )
             )];
@@ -1519,7 +1522,7 @@ async function main() {
           );
 
           const targetHref = await page.evalFn(() =>
-            document.querySelector('#blog-directory article a[href^="/blog/"]')?.getAttribute('href')
+            document.querySelector('#blog-directory article a[href^="/blogs/"]')?.getAttribute('href')
           );
           assert.ok(targetHref, 'Missing post card link in filtered directory');
 
@@ -1546,7 +1549,7 @@ async function main() {
           assert.notEqual(detailCheck.secOverflowY, 'hidden', 'Section overflow-y must not be hidden');
 
           await page.goBack();
-          await page.waitForFunction(() => window.location.pathname === '/blog');
+          await page.waitForFunction(() => window.location.pathname === '/blog/');
           await page.waitForFunction(
             () => new URLSearchParams(window.location.search).get('category') === 'office-cleaning'
           );
@@ -1593,7 +1596,7 @@ async function main() {
           );
 
           const postHref = await page.evalFn(() =>
-            document.querySelector('#blog-directory article a[href^="/blog/"]')?.getAttribute('href')
+            document.querySelector('#blog-directory article a[href^="/blogs/"]')?.getAttribute('href')
           );
           assert.ok(postHref, 'Missing post card link after switching to All Articles');
 
@@ -1602,7 +1605,7 @@ async function main() {
           await page.waitForFunction(() => Boolean(document.querySelector('main article')));
 
           await page.goBack();
-          await page.waitForFunction(() => window.location.pathname === '/blog');
+          await page.waitForFunction(() => window.location.pathname === '/blog/');
           await page.waitForFunction(() => {
             const params = new URLSearchParams(window.location.search);
             const allBtn = Array.from(

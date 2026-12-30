@@ -512,38 +512,36 @@
   color: var(--text-muted);
 }
 
-/* Interactive 4-Zone Cute 3D Switcher Dock */
+/* Interactive 4-Zone Switcher Dock */
 .oc-hero-zone-dock {
   position: relative;
   z-index: 3;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  padding: 8px;
-  border-radius: 20px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border: 1px solid rgba(249, 198, 220, 0.24);
-  box-shadow:
-    0 16px 34px rgba(10, 3, 16, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .oc-zone-btn {
   min-height: 44px;
-  padding: 9px 10px;
-  border-radius: 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
   font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.86);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(249, 198, 220, 0.14);
+  background: transparent;
+  border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+  cursor: pointer;
   transition:
     background 0.2s ease,
     color 0.2s ease,
@@ -554,18 +552,15 @@
 }
 
 .oc-zone-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(247, 161, 196, 0.42);
-  transform: translateY(-1px);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .oc-zone-btn.is-active {
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.45);
-  background: linear-gradient(145deg, #f0478f 0%, #ee2679 52%, #b8105c 100%);
-  box-shadow:
-    0 10px 20px rgba(238, 38, 121, 0.38),
-    inset 0 2px 3px rgba(255, 255, 255, 0.42);
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink-dark) 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 20px rgba(238, 38, 121, 0.35);
 }
 
 .oc-zone-btn:focus-visible {

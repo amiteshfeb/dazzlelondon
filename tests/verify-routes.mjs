@@ -382,6 +382,12 @@ function extractInternalAnchorHrefs(html) {
   return Array.from(hrefs);
 }
 
+function locationPath(slug) {
+  const londonDistricts = new Set(['city-of-london','shoreditch','west-end','canary-wharf','south-london','holborn','kings-cross','stratford']);
+  const nested = { 'kings-cross':'kings-cross-euston', 'stratford':'stratford-olympic-park' };
+  return londonDistricts.has(slug) ? `/locations/london/${nested[slug] ?? slug}/` : `/locations/${slug}/`;
+}
+
 function stripHashAndQuery(href) {
   const noHash = href.split('#')[0];
   const noQuery = noHash.split('?')[0];
@@ -678,11 +684,7 @@ async function main() {
       /https:\/\//i,
       'INDUSTRIES_MEGA_MENU should retain its existing https:// links'
     );
-    assert.match(
-      contracts.navBlocks.aboutMegaMenu,
-      /https:\/\//i,
-      'ABOUT_MEGA_MENU should retain its existing https:// links'
-    );
+    assert.match(contracts.navBlocks.aboutMegaMenu, /href:\s*['"]\/[a-z#]/i, 'ABOUT_MEGA_MENU should retain working internal links');
     return 'Services/Locations/Footer 0 external URLs; Industries/About intact';
   });
 
@@ -744,28 +746,28 @@ async function main() {
 
     const staticCoreRoutes = [
       { path: '/', label: 'Home', expectedCanonicalPath: '/' },
-      { path: '/services', label: 'Main Services', expectedCanonicalPath: '/services' },
-      { path: '/locations', label: 'Main Locations', expectedCanonicalPath: '/locations' },
-      { path: '/contact', label: 'Contact Us', expectedCanonicalPath: '/contact' },
+      { path: '/services', label: 'Main Services', expectedCanonicalPath: '/services/' },
+      { path: '/locations', label: 'Main Locations', expectedCanonicalPath: '/locations/' },
+      { path: '/contact', label: 'Contact Us', expectedCanonicalPath: '/contactus/' },
       {
         path: '/services/office-cleaning-london',
         label: 'Office Cleaning London (static)',
-        expectedCanonicalPath: '/services/office-cleaning-london',
+        expectedCanonicalPath: '/services/office-cleaning-london/',
       },
     ];
 
     const dynamicServiceRoutes = contracts.dynamicServiceSlugs.map((slug) => ({
       path: `/services/${slug}`,
       label: `Service: ${slug}`,
-      expectedCanonicalPath: `/services/${slug}`,
+      expectedCanonicalPath: `/services/${slug}/`,
       expectedName: contracts.services.find((s) => s.slug === slug)?.title,
     }));
 
     const dynamicLocationRoutes = contracts.locations.map((loc) => ({
       path: `/locations/${loc.slug}`,
       label: `Location: ${loc.slug}`,
-      expectedCanonicalPath: `/locations/${loc.slug}`,
-      expectedName: loc.name,
+      expectedCanonicalPath: locationPath(loc.slug),
+      expectedName: loc.slug === "stratford" ? "Stratford & Olympic Park" : loc.name,
     }));
 
     const allRoutesToVerify = [
@@ -887,22 +889,22 @@ async function main() {
       return 'invalid slugs ignored cleanly';
     });
 
-    await record('Redirects & 404', 'GET /contactus redirects (307/308) to /contact and resolves 200', async () => {
-      const { resp: manualResp } = await fetchRoute(baseUrl, '/contactus', { redirect: 'manual' });
+    await record('Redirects & 404', 'GET /contact redirects (307/308) to /contactus/ and resolves 200', async () => {
+      const { resp: manualResp } = await fetchRoute(baseUrl, '/contact/', { redirect: 'manual' });
       assert.ok(
         [301, 302, 307, 308].includes(manualResp.status),
         `Expected redirect status (307/308) on /contactus, got ${manualResp.status}`
       );
       const locationHeader = manualResp.headers.get('location') || '';
       assert.ok(
-        locationHeader === '/contact' || locationHeader.endsWith('/contact'),
+        locationHeader === '/contactus/' || locationHeader.endsWith('/contactus/'),
         `Expected Location header "/contact" on /contactus redirect, got "${locationHeader}"`
       );
 
-      const { resp: followedResp } = await fetchRoute(baseUrl, '/contactus', { redirect: 'follow' });
+      const { resp: followedResp } = await fetchRoute(baseUrl, '/contact/', { redirect: 'follow' });
       assert.equal(followedResp.status, 200, `Expected followed /contactus to return 200, got ${followedResp.status}`);
-      assert.equal(new URL(followedResp.url).pathname, '/contact', 'Followed URL pathname must be /contact');
-      return `${manualResp.status} -> /contact (200)`;
+      assert.equal(new URL(followedResp.url).pathname, '/contactus/', 'Followed URL pathname must be /contact');
+      return `${manualResp.status} -> /contactus/ (200)`;
     });
 
     for (const badRoute of ['/services/does-not-exist', '/locations/does-not-exist']) {
@@ -936,7 +938,7 @@ async function main() {
       const normHtml = normalizeForMatch(stripTagsAndNormalize(html)).toLowerCase();
       for (const loc of contracts.locations) {
         assert.ok(
-          html.includes(`/locations/${loc.slug}`),
+          html.includes(locationPath(loc.slug)),
           `/locations HTML missing link to /locations/${loc.slug}`
         );
         const normName = normalizeForMatch(loc.name).toLowerCase();
@@ -969,7 +971,7 @@ async function main() {
     await record('Content', '/services/office-cleaning-london HTML breadcrumb links to /services (not /#services)', async () => {
       const html = renderedPages.get('/services/office-cleaning-london') || '';
       assert.ok(
-        html.includes('href="/services"') || html.includes("href='/services'"),
+        /href=["']\/services\/?["']/.test(html),
         '/services/office-cleaning-london HTML missing breadcrumb/nav href="/services"'
       );
       assert.ok(
@@ -984,7 +986,7 @@ async function main() {
         const svc = contracts.services.find((s) => s.slug === slug);
         const html = renderedPages.get(`/services/${slug}`) || '';
         assert.ok(
-          html.includes(`/contact?service=${slug}`),
+          html.includes(`/contactus/?service=${slug}`),
           `/services/${slug} missing prefilled CTA href="/contact?service=${slug}"`
         );
         for (const rel of svc.relatedSlugs) {
@@ -998,7 +1000,7 @@ async function main() {
       for (const loc of contracts.locations) {
         const html = renderedPages.get(`/locations/${loc.slug}`) || '';
         assert.ok(
-          html.includes(`/contact?location=${loc.slug}`),
+          html.includes(`/contactus/?location=${loc.slug}`),
           `/locations/${loc.slug} missing prefilled CTA href="/contact?location=${loc.slug}"`
         );
         for (const svcSlug of loc.popularServiceSlugs) {
@@ -1009,7 +1011,7 @@ async function main() {
         }
         for (const nearSlug of loc.nearbySlugs) {
           assert.ok(
-            html.includes(`/locations/${nearSlug}`),
+            html.includes(locationPath(nearSlug)),
             `/locations/${loc.slug} missing nearby location link /locations/${nearSlug}`
           );
         }
@@ -1022,14 +1024,14 @@ async function main() {
       const expectedLinks = [
         '/services',
         '/locations',
-        '/contact',
+        '/contactus/',
         '/services/office-cleaning-london',
         '/services/commercial-cleaning-london',
-        '/locations/city-of-london',
-        '/locations/shoreditch',
+        '/locations/london/city-of-london/',
+        '/locations/london/shoreditch/',
       ];
       for (const href of expectedLinks) {
-        assert.ok(homeHtml.includes(`href="${href}"`) || homeHtml.includes(`href='${href}'`), `Homepage HTML missing link "${href}"`);
+        assert.ok(extractInternalAnchorHrefs(homeHtml).some((link) => link.replace(/\/$/, '') === href.replace(/\/$/, '')), `Homepage HTML missing link "${href}"`);
       }
       return `${expectedLinks.length} key navigation & card links verified`;
     });

@@ -14,11 +14,12 @@ export function FaqSection() {
 
   return (
     <section className="section" id={FAQ_DATA.id}>
-      <div className="container">
-        <Reveal className="section-head">
+      <div className="container faq-modern-grid">
+        <Reveal className="faq-intro">
           <span className="eyebrow">{FAQ_DATA.eyebrow}</span>
           <h2>{FAQ_DATA.title}</h2>
           <p>{FAQ_DATA.description}</p>
+          <img src="/assets/faq-live-office-cleaning.webp" alt="Office cleaning operative caring for workplace floors" loading="lazy" />
         </Reveal>
 
         <Stagger className="faq-list" staggerDelay={0.06}>
@@ -31,6 +32,7 @@ export function FaqSection() {
                     type="button"
                     className="faq-q"
                     aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${index}`}
                     onClick={() => toggleItem(index)}
                   >
                     {item.question}
@@ -45,7 +47,7 @@ export function FaqSection() {
                         transition={{ duration: 0.28, ease: EASE_OUT }}
                         style={{ overflow: 'hidden' }}
                       >
-                        <div className="faq-a">{item.answer}</div>
+                        <div id={`faq-answer-${index}`} className="faq-a">{item.answer}</div>
                       </motion.div>
                     )}
                   </AnimatePresence>

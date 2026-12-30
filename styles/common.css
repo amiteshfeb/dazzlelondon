@@ -2055,3 +2055,14 @@ main .section img {
 .hero-social-proof span { font-weight: 700; color: #fff; }
 .hero-social-proof a { color: rgba(255,255,255,.82); text-decoration: underline; text-underline-offset: 3px; }
 .hero-social-proof a:hover { color: #fff; }
+
+/* Keep identical Scroll3D markup across SSR/client and reduce motion by CSS. */
+@media (prefers-reduced-motion: reduce) { .scroll3d-shell { perspective: none !important; } .scroll3d-shell > div { transform: none !important; } }
+@media(max-width:360px) {
+  .site-header .header-inner { padding-inline:12px; gap:6px; }
+  .site-header .logo img { height:26px; }
+  .site-header .header-actions { gap:5px; }
+  .site-header .header-ratings { gap:5px; }
+  .site-header .rating-pill { gap:3px; font-size:12px; }
+  .site-header .rating-pill img { width:14px; height:14px; }
+}

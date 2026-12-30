@@ -32,7 +32,7 @@ const STANDARD_INDUSTRY_PROCESS = [
 
 export const INDUSTRIES_CATALOG: IndustryEntry[] = [
   {
-    slug: 'corporate-multi-site-offices',
+    slug: 'corporate-and-multi-site-cleaning-london',
     title: 'Corporate & Multi-Site Offices',
     shortTitle: 'Corporate Offices',
     category: 'corporate',
@@ -105,16 +105,16 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       },
     ],
     relatedSlugs: [
-      'financial-services',
-      'technology-ai-companies',
-      'co-working-spaces',
+      'financial-services-cleaning-london',
+      'technology-company-cleaning-london',
+      'co-working-cleaning-london',
     ],
     metaTitle: 'Corporate & Multi-Site Office Cleaning London',
     metaDescription:
       'Consistent daily cleaning and unified portfolio management for London corporate HQs and multi-site office estates.',
   },
   {
-    slug: 'financial-services',
+    slug: 'financial-services-cleaning-london',
     title: 'Financial Services',
     shortTitle: 'Financial Services',
     category: 'corporate',
@@ -187,16 +187,16 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       },
     ],
     relatedSlugs: [
-      'corporate-multi-site-offices',
-      'embassies-sensitive-environments',
-      'technology-ai-companies',
+      'corporate-and-multi-site-cleaning-london',
+      'embassy-cleaning-london',
+      'technology-company-cleaning-london',
     ],
     metaTitle: 'Financial Services Office Cleaning London',
     metaDescription:
       'Security-vetted, ESG-compliant commercial cleaning for banks, asset managers, and financial institutions in London.',
   },
   {
-    slug: 'technology-ai-companies',
+    slug: 'technology-company-cleaning-london',
     title: 'Technology & AI Companies',
     shortTitle: 'Tech & AI',
     category: 'corporate',
@@ -268,16 +268,16 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       },
     ],
     relatedSlugs: [
-      'co-working-spaces',
-      'corporate-multi-site-offices',
-      'financial-services',
+      'co-working-cleaning-london',
+      'corporate-and-multi-site-cleaning-london',
+      'financial-services-cleaning-london',
     ],
     metaTitle: 'Technology & AI Office Cleaning London',
     metaDescription:
       'Flexible, eco-certified cleaning for London tech startups, AI companies, and fast-growing engineering hubs.',
   },
   {
-    slug: 'co-working-spaces',
+    slug: 'co-working-cleaning-london',
     title: 'Co-Working Spaces',
     shortTitle: 'Co-Working',
     category: 'corporate',
@@ -349,8 +349,8 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       },
     ],
     relatedSlugs: [
-      'technology-ai-companies',
-      'corporate-multi-site-offices',
+      'technology-company-cleaning-london',
+      'corporate-and-multi-site-cleaning-london',
       'retail-spaces-showrooms',
     ],
     metaTitle: 'Co-Working Space Cleaning London',
@@ -431,16 +431,16 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       },
     ],
     relatedSlugs: [
-      'theatres-cinemas-visitor-centres',
-      'gyms-health-clubs',
-      'co-working-spaces',
+      'theatres-cinema-cleaning-london',
+      'gym-health-club-cleaning-london',
+      'co-working-cleaning-london',
     ],
     metaTitle: 'Retail & Showroom Cleaning London',
     metaDescription:
       'Showroom-grade cleaning for London retail boutiques, flagship stores, and automotive showrooms.',
   },
   {
-    slug: 'education-settings',
+    slug: 'school-and-education-cleaning-london',
     title: 'Education Settings',
     shortTitle: 'Education',
     category: 'public-retail',
@@ -512,16 +512,16 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       },
     ],
     relatedSlugs: [
-      'gyms-health-clubs',
-      'theatres-cinemas-visitor-centres',
-      'corporate-multi-site-offices',
+      'gym-health-club-cleaning-london',
+      'theatres-cinema-cleaning-london',
+      'corporate-and-multi-site-cleaning-london',
     ],
     metaTitle: 'School & Education Cleaning Services London',
     metaDescription:
       'Enhanced DBS-vetted, child-safe cleaning services for London schools, nurseries, colleges, and universities.',
   },
   {
-    slug: 'theatres-cinemas-visitor-centres',
+    slug: 'theatres-cinema-cleaning-london',
     title: 'Theatres, Cinemas & Visitor Centres',
     shortTitle: 'Venues & Culture',
     category: 'public-retail',
@@ -594,15 +594,15 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
     ],
     relatedSlugs: [
       'retail-spaces-showrooms',
-      'gyms-health-clubs',
-      'education-settings',
+      'gym-health-club-cleaning-london',
+      'school-and-education-cleaning-london',
     ],
     metaTitle: 'Theatre, Cinema & Visitor Centre Cleaning London',
     metaDescription:
       'High-footfall cleaning, rapid turnarounds, and overnight crews for London theatres, cinemas, galleries, and visitor centres.',
   },
   {
-    slug: 'gyms-health-clubs',
+    slug: 'gym-health-club-cleaning-london',
     title: 'Gyms & Health Clubs',
     shortTitle: 'Gyms & Fitness',
     category: 'specialist',
@@ -675,15 +675,15 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
     ],
     relatedSlugs: [
       'retail-spaces-showrooms',
-      'theatres-cinemas-visitor-centres',
-      'education-settings',
+      'theatres-cinema-cleaning-london',
+      'school-and-education-cleaning-london',
     ],
     metaTitle: 'Gym & Health Club Cleaning London',
     metaDescription:
       'Deep cleaning and high-frequency sanitisation for London gyms, boutique fitness studios, and luxury health clubs.',
   },
   {
-    slug: 'embassies-sensitive-environments',
+    slug: 'embassy-cleaning-london',
     title: 'Embassies & Sensitive Environments',
     shortTitle: 'Embassies & Sensitive',
     category: 'specialist',
@@ -756,9 +756,9 @@ export const INDUSTRIES_CATALOG: IndustryEntry[] = [
       },
     ],
     relatedSlugs: [
-      'financial-services',
-      'corporate-multi-site-offices',
-      'education-settings',
+      'financial-services-cleaning-london',
+      'corporate-and-multi-site-cleaning-london',
+      'school-and-education-cleaning-london',
     ],
     metaTitle: 'Embassy & Sensitive Environment Cleaning London',
     metaDescription:
@@ -771,7 +771,7 @@ export const INDUSTRIES_OVERVIEW_DATA: IndustriesOverviewData = {
     eyebrow: 'Sectors & Industries · London & UK · Est. 2011',
     title: 'Specialist commercial cleaning tailored to your industry',
     lead: 'Every sector carries distinct footfall, security, hygiene, and presentation demands. We match vetted London teams and sector-specific SOPs to your exact environment.',
-    primaryCta: { label: 'Get a Free Quote', href: '/contact' },
+    primaryCta: { label: 'Get a Free Quote', href: '/contactus/' },
     secondaryCta: { label: 'Explore Services', href: '/services' },
     trustPills: [
       '500+ London Businesses',
@@ -816,7 +816,7 @@ export const INDUSTRIES_OVERVIEW_DATA: IndustriesOverviewData = {
     title: 'Need a cleaning plan built for your sector?',
     description:
       'Tell us about your building type, square footage, and schedule — our London operations team will arrange a survey and tailored proposal.',
-    primaryCta: { label: 'Request a Sector Quote', href: '/contact' },
+    primaryCta: { label: 'Request a Sector Quote', href: '/contactus/' },
     secondaryCta: { label: 'View Our Services', href: '/services' },
   },
 };

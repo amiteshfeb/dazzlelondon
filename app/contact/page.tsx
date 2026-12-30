@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: CONTACT_PAGE_DATA.metaTitle,
   description: CONTACT_PAGE_DATA.metaDescription,
   alternates: {
-    canonical: '/contact',
+    canonical: '/contactus/',
   },
   openGraph: {
     title: `${CONTACT_PAGE_DATA.metaTitle} | Dazzle`,
     description: CONTACT_PAGE_DATA.metaDescription,
-    url: '/contact',
+    url: '/contactus/',
     siteName: 'Dazzle London',
     locale: 'en_GB',
     type: 'website',
@@ -317,7 +317,7 @@ export default async function ContactPage({
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer showTrustStrip={false} />
       <ScrollReveal />
     </>
   );

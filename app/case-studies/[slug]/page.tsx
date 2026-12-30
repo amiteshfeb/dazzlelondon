@@ -34,12 +34,12 @@ export async function generateMetadata({
     },
     description: study.metaDescription,
     alternates: {
-      canonical: `/case-studies/${study.slug}`,
+      canonical: `/case-studies/${study.slug}/`,
     },
     openGraph: {
       title: study.metaTitle,
       description: study.metaDescription,
-      url: `/case-studies/${study.slug}`,
+      url: `/case-studies/${study.slug}/`,
       siteName: 'Dazzle London',
       locale: 'en_GB',
       type: 'article',
@@ -70,7 +70,7 @@ export default async function CaseStudyDetailPage({
 
   return (
     <>
-      <Header variant="solid" ctaHref="/contact" />
+      <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero csd-hero">
           <div className="container">
@@ -231,7 +231,7 @@ export default async function CaseStudyDetailPage({
                     variant="primary"
                     size="sm"
                     fullWidth
-                    href="/contact"
+                    href="/contactus/"
                     showArrow
                   >
                     Get a Free Quote
@@ -307,7 +307,7 @@ export default async function CaseStudyDetailPage({
                 </p>
               </div>
               <div className="cs-cta-actions">
-                <Button variant="primary" href="/contact" showArrow>
+                <Button variant="primary" href="/contactus/" showArrow>
                   Get a Free Quote
                 </Button>
                 <Button variant="outline" href="/case-studies" showArrow>

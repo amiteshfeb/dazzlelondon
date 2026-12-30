@@ -32,12 +32,12 @@ export async function generateMetadata({
     title: service.metaTitle,
     description: service.metaDescription,
     alternates: {
-      canonical: `/services/${service.slug}`,
+      canonical: `/services/${service.slug}/`,
     },
     openGraph: {
       title: `${service.metaTitle} | Dazzle`,
       description: service.metaDescription,
-      url: `/services/${service.slug}`,
+      url: `/services/${service.slug}/`,
       images: [
         {
           url: service.heroImage.src,
@@ -67,11 +67,11 @@ export default async function ServiceDetailPage({
   }
 
   const relatedServices = getRelatedServices(service.slug);
-  const quoteHref = `/contact?service=${service.slug}`;
+  const quoteHref = `/contactus/?service=${service.slug}`;
 
   return (
     <>
-      <Header variant="solid" ctaHref="/contact" />
+      <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero sd-section">
           <div className="container">

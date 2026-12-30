@@ -7,6 +7,7 @@ import {
   LOCATIONS_CATALOG,
   LOCATIONS_OVERVIEW_DATA,
   LONDON_AREAS_DIRECTORY,
+  getLocationHref,
   LONDON_AREA_REGIONS,
 } from '@/data/locations';
 import type {
@@ -244,7 +245,7 @@ export function LocationsDirectory({
                     </div>
                     <Button
                       variant="link"
-                      href={`/locations/${location.slug}`}
+                      href={getLocationHref(location.slug)}
                       showArrow
                     >
                       Explore {location.name}
@@ -295,7 +296,7 @@ export function LocationsDirectory({
                     </div>
                     <Button
                       variant="link"
-                      href={`/locations/${location.slug}`}
+                      href={getLocationHref(location.slug)}
                       showArrow
                     >
                       View {location.name}

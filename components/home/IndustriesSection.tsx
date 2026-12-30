@@ -11,6 +11,11 @@ export function IndustriesSection() {
           <span className="eyebrow">{INDUSTRIES_DATA.eyebrow}</span>
           <h2>{INDUSTRIES_DATA.title}</h2>
           <p>{INDUSTRIES_DATA.description}</p>
+          <div style={{ marginTop: '24px' }}>
+            <Button variant="primary" href={INDUSTRIES_DATA.ctaHref} showArrow>
+              {INDUSTRIES_DATA.ctaLabel}
+            </Button>
+          </div>
         </Reveal>
 
         <Stagger className="industries-grid" staggerDelay={0.07}>
@@ -32,8 +37,8 @@ export function IndustriesSection() {
         </Stagger>
 
         <Reveal className="industries-cta-wrap" delay={0.1}>
-          <Button variant="primary" href={INDUSTRIES_DATA.ctaHref} showArrow>
-            {INDUSTRIES_DATA.ctaLabel}
+          <Button variant="outline-dark" href="/industries/" showArrow>
+            View All Industries
           </Button>
         </Reveal>
       </div>

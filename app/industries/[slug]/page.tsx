@@ -32,12 +32,12 @@ export async function generateMetadata({
     title: industry.metaTitle,
     description: industry.metaDescription,
     alternates: {
-      canonical: `/industries/${industry.slug}`,
+      canonical: `/industries/${industry.slug}/`,
     },
     openGraph: {
       title: `${industry.metaTitle} | Dazzle`,
       description: industry.metaDescription,
-      url: `/industries/${industry.slug}`,
+      url: `/industries/${industry.slug}/`,
       images: [
         {
           url: industry.heroImage.src,
@@ -67,11 +67,11 @@ export default async function IndustryDetailPage({
   }
 
   const relatedIndustries = getRelatedIndustries(industry.slug);
-  const quoteHref = `/contact?industry=${industry.slug}`;
+  const quoteHref = `/contactus/?industry=${industry.slug}`;
 
   return (
     <>
-      <Header variant="solid" ctaHref="/contact" />
+      <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero ind-section">
           <div className="container">

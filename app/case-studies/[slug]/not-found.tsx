@@ -4,7 +4,7 @@ import { Button, Footer, Header } from '@/components/common';
 export default function CaseStudyNotFound() {
   return (
     <>
-      <Header variant="solid" ctaHref="/contact" />
+      <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section
           className="section"

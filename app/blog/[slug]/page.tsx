@@ -37,12 +37,12 @@ export async function generateMetadata({
     },
     description: post.metaDescription,
     alternates: {
-      canonical: `/blog/${post.slug}`,
+      canonical: `/blogs/${post.slug}/`,
     },
     openGraph: {
       title: post.metaTitle,
       description: post.metaDescription,
-      url: `/blog/${post.slug}`,
+      url: `/blogs/${post.slug}/`,
       siteName: 'Dazzle London',
       locale: 'en_GB',
       type: 'article',
@@ -79,20 +79,9 @@ export default async function BlogPostPage({
   const relatedPosts = getRelatedBlogPosts(post.slug, 3);
   const { newer, older } = getAdjacentBlogPosts(post.slug);
 
-  const tocItems = post.sections.filter(
-    (
-      section
-    ): section is typeof section & { id: string; heading: string } =>
-      'heading' in section &&
-      typeof section.heading === 'string' &&
-      section.heading.length > 0 &&
-      typeof section.id === 'string' &&
-      section.id.length > 0
-  );
-
   return (
     <>
-      <Header variant="solid" ctaHref="/contact" />
+      <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero bd-hero">
           <div className="container">
@@ -267,7 +256,7 @@ export default async function BlogPostPage({
                   >
                     {newer && (
                       <Link
-                        href={`/blog/${newer.slug}`}
+                        href={`/blogs/${newer.slug}/`}
                         className="bd-post-nav-card bd-post-nav-card--prev"
                       >
                         <span className="bd-post-nav-dir">
@@ -280,7 +269,7 @@ export default async function BlogPostPage({
                     )}
                     {older && (
                       <Link
-                        href={`/blog/${older.slug}`}
+                        href={`/blogs/${older.slug}/`}
                         className="bd-post-nav-card bd-post-nav-card--next"
                       >
                         <span className="bd-post-nav-dir">
@@ -297,50 +286,8 @@ export default async function BlogPostPage({
 
               <aside
                 className="bd-sidebar"
-                aria-label="Article navigation and related guides"
+                aria-label="Request a quote"
               >
-                {tocItems.length > 0 && (
-                  <div className="bd-side-card">
-                    <h2 className="bd-side-heading">In this article</h2>
-                    <nav aria-label="Table of contents">
-                      <ul className="bd-toc-list">
-                        {tocItems.map((item) => (
-                          <li key={item.id}>
-                            <a
-                              href={`#${item.id}`}
-                              className="bd-toc-link"
-                            >
-                              {item.heading}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </nav>
-                  </div>
-                )}
-
-                <div className="bd-side-card">
-                  <h2 className="bd-side-heading">Article details</h2>
-                  <dl className="bd-facts-list">
-                    <div className="bd-fact-row">
-                      <dt>Category</dt>
-                      <dd>{post.categoryLabel}</dd>
-                    </div>
-                    <div className="bd-fact-row">
-                      <dt>Reading time</dt>
-                      <dd>{post.readTimeMinutes} min read</dd>
-                    </div>
-                    <div className="bd-fact-row">
-                      <dt>Published</dt>
-                      <dd>
-                        <time dateTime={post.publishedAt}>
-                          {post.dateDisplay}
-                        </time>
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-
                 <div className="bd-quote-card">
                   <span className="eyebrow">30-Minute Response SLA</span>
                   <h2>Need a tailored London cleaning quote?</h2>
@@ -354,7 +301,7 @@ export default async function BlogPostPage({
                       variant="primary"
                       size="sm"
                       fullWidth
-                      href="/contact"
+                      href="/contactus/"
                       showArrow
                     >
                       Get a Free Quote
@@ -404,7 +351,7 @@ export default async function BlogPostPage({
                 </p>
               </div>
               <div className="bd-cta-actions">
-                <Button variant="primary" href="/contact" showArrow>
+                <Button variant="primary" href="/contactus/" showArrow>
                   Get a Free Quote
                 </Button>
                 <Button variant="outline" href="/blog" showArrow>

@@ -1,4 +1,4 @@
-﻿import { CONTACT_INFO } from '@/data/navigation';
+import { CONTACT_INFO } from '@/data/navigation';
 import type {
   LocationEntry,
   LocationsOverviewData,
@@ -1050,7 +1050,7 @@ export const LOCATIONS_OVERVIEW_DATA: LocationsOverviewData = {
     eyebrow: 'London HQ & UK Regional Hubs',
     title: 'Commercial Cleaning Across London & UK Hubs',
     lead: 'Headquartered in Shoreditch EC2A with dedicated local supervisors across every major London commercial district — plus regional hubs in Manchester, Leeds, and Birmingham.',
-    primaryCta: { label: 'Request a Site Survey', href: '/contact' },
+    primaryCta: { label: 'Request a Site Survey', href: '/contactus/' },
     secondaryCta: { label: 'Explore Services', href: '/services' },
     trustPills: [
       'London HQ · Est. 2011',
@@ -1083,7 +1083,7 @@ export const LOCATIONS_OVERVIEW_DATA: LocationsOverviewData = {
       'Mobilisation in 7 working days or less',
     ],
     primaryCta: { label: 'Office Cleaning London', href: '/services/office-cleaning-london' },
-    secondaryCta: { label: 'Contact Our Team', href: '/contact' },
+    secondaryCta: { label: 'Contact Our Team', href: '/contactus/' },
   },
 };
 
@@ -1117,7 +1117,7 @@ const LONDON_AREA_SEEDS: LondonAreaSeed[] = [
   { slug: 'fenchurch-street', name: 'Fenchurch Street', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC3M · EC3N', parentDistrictSlug: 'city-of-london' },
   { slug: 'bishopsgate', name: 'Bishopsgate', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC2N · EC2M', parentDistrictSlug: 'city-of-london' },
   { slug: 'monument', name: 'Monument', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC3R · EC4R', parentDistrictSlug: 'city-of-london' },
-  { slug: 'bank', name: 'Bank', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC2V · EC3V', parentDistrictSlug: 'city-of-london' },
+  { slug: 'bank-station', name: 'Bank', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC2V · EC3V', parentDistrictSlug: 'city-of-london' },
   { slug: 'st-pauls', name: "St Paul's", regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC4M · EC4V', parentDistrictSlug: 'city-of-london' },
   { slug: 'blackfriars', name: 'Blackfriars', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC4V · EC4Y', parentDistrictSlug: 'city-of-london' },
   { slug: 'farringdon', name: 'Farringdon', regionId: 'city', regionLabel: 'City of London', postcodeHint: 'EC1M · EC1R', parentDistrictSlug: 'holborn' },
@@ -1171,17 +1171,28 @@ const LONDON_AREA_SEEDS: LondonAreaSeed[] = [
 
 export const LONDON_AREAS_DIRECTORY: LondonAreaItem[] = LONDON_AREA_SEEDS.map((seed) => ({
   ...seed,
-  href: `/locations/${seed.parentDistrictSlug}`,
-  quoteHref: `/contact?location=${seed.parentDistrictSlug}&area=${seed.slug}`,
+  href: `/locations/london/${seed.slug}/`,
+  quoteHref: `/contactus/?location=${seed.parentDistrictSlug}&area=${seed.slug}`,
 }));
 
 export const LONDON_KEY_AREA_HREFS: Record<string, string> = {
-  'City of London (EC2–EC4)': '/locations/city-of-london',
-  'Shoreditch & Old Street (EC2A)': '/locations/shoreditch',
-  'West End & Mayfair (W1, WC2)': '/locations/west-end',
-  'Canary Wharf (E14)': '/locations/canary-wharf',
-  'Holborn & Midtown (WC1)': '/locations/holborn',
-  "King's Cross (N1C, NW1)": '/locations/kings-cross',
-  'South London & Victoria (SE1, SW1)': '/locations/south-london',
-  'Stratford & East London (E15, E20)': '/locations/stratford',
+  'City of London (EC2–EC4)': '/locations/london/city-of-london/',
+  'Shoreditch & Old Street (EC2A)': '/locations/london/shoreditch/',
+  'West End & Mayfair (W1, WC2)': '/locations/london/west-end/',
+  'Canary Wharf (E14)': '/locations/london/canary-wharf/',
+  'Holborn & Midtown (WC1)': '/locations/london/holborn/',
+  "King's Cross (N1C, NW1)": '/locations/london/kings-cross-euston/',
+  'South London & Victoria (SE1, SW1)': '/locations/london/south-london/',
+  'Stratford & East London (E15, E20)': '/locations/london/stratford-olympic-park/',
 };
+
+/** Preferred live-site URL for a catalog location; flat district paths remain redirect aliases. */
+export function getLocationHref(slug: string): string {
+  const location = getLocationBySlug(slug);
+  if (location?.kind === 'london-district') {
+    const area = LONDON_AREAS_DIRECTORY.find((item) => item.slug === slug)
+      ?? LONDON_AREAS_DIRECTORY.find((item) => item.parentDistrictSlug === slug && ['kings-cross-euston', 'stratford-olympic-park'].includes(item.slug));
+    if (area) return area.href;
+  }
+  return `/locations/${slug}/`;
+}

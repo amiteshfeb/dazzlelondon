@@ -33,13 +33,6 @@ export function HeroSection() {
               >
                 {HERO_DATA.primaryCta.label}
               </Button>
-              <Button
-                variant="outline"
-                href={HERO_DATA.secondaryCta.href}
-                showArrow
-              >
-                {HERO_DATA.secondaryCta.label}
-              </Button>
             </div>
           </StaggerItem>
           <StaggerItem y={12}>

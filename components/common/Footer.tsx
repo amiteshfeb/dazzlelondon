@@ -13,10 +13,54 @@ import {
 import type { FooterColumn, SocialLink } from '@/types/dazzle';
 
 export interface FooterProps {
+  showTrustStrip?: boolean;
   showSocialsBar?: boolean;
   columns?: FooterColumn[];
   socialLinks?: SocialLink[];
 }
+
+const TRUST_STRIP_ITEMS = [
+  {
+    stars: '★★★★★',
+    starsColor: '#fbbf24',
+    prefix: '',
+    value: '4.8',
+    suffix: '/5',
+    label: '108 Google reviews',
+  },
+  {
+    stars: '★★★★★',
+    starsColor: '#00b67a',
+    prefix: '',
+    value: '4.9',
+    suffix: '/5',
+    label: 'Trustpilot rating',
+  },
+  {
+    stars: '',
+    starsColor: '',
+    prefix: '',
+    value: '500+',
+    suffix: '',
+    label: 'London businesses served',
+  },
+  {
+    stars: '',
+    starsColor: '',
+    prefix: 'Est.',
+    value: '2011',
+    suffix: '',
+    label: '14+ years in London',
+  },
+  {
+    stars: '',
+    starsColor: '',
+    prefix: '',
+    value: '30',
+    suffix: 'mins',
+    label: 'Quote response time',
+  },
+];
 
 const EXTERNAL_OR_PROTOCOL_RE = /^(https?:\/\/|tel:|mailto:)/i;
 const EXTERNAL_HTTP_RE = /^https?:\/\//i;
@@ -45,6 +89,7 @@ function FooterNavLink({
 }
 
 export function Footer({
+  showTrustStrip = true,
   showSocialsBar = true,
   columns = FOOTER_COLUMNS,
   socialLinks = SOCIAL_LINKS,
@@ -56,6 +101,101 @@ export function Footer({
 
   return (
     <>
+      {showTrustStrip && (
+        <section
+          aria-label="Trust statistics"
+          style={{
+            background: '#1c0a24',
+            padding: '28px 0',
+            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+          }}
+        >
+          <div className="container">
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+                gap: '16px',
+              }}
+            >
+              {TRUST_STRIP_ITEMS.map((item) => (
+                <div
+                  key={item.label}
+                  style={{
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    borderRadius: '14px',
+                    padding: '20px 22px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    minHeight: '112px',
+                  }}
+                >
+                  {item.stars ? (
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        color: item.starsColor,
+                        fontSize: '12px',
+                        letterSpacing: '2px',
+                        marginBottom: '6px',
+                      }}
+                    >
+                      {item.stars}
+                    </div>
+                  ) : null}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'baseline',
+                      gap: '4px',
+                      color: '#ffffff',
+                      lineHeight: 1.1,
+                    }}
+                  >
+                    {item.prefix ? (
+                      <span
+                        style={{
+                          fontSize: '13px',
+                          fontWeight: 500,
+                          color: 'rgba(255, 255, 255, 0.72)',
+                        }}
+                      >
+                        {item.prefix}
+                      </span>
+                    ) : null}
+                    <strong style={{ fontSize: '28px', fontWeight: 700 }}>
+                      {item.value}
+                    </strong>
+                    {item.suffix ? (
+                      <span
+                        style={{
+                          fontSize: '14px',
+                          fontWeight: 600,
+                          color: 'rgba(255, 255, 255, 0.72)',
+                        }}
+                      >
+                        {item.suffix}
+                      </span>
+                    ) : null}
+                  </div>
+                  <div
+                    style={{
+                      marginTop: '6px',
+                      fontSize: '13px',
+                      color: 'rgba(255, 255, 255, 0.78)',
+                    }}
+                  >
+                    {item.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {showSocialsBar && (
         <Reveal className="socials-bar" y={12} duration={0.45}>
           <div className="container socials-inner">

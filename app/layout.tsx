@@ -19,11 +19,15 @@ const sora = Sora({
 export const metadata: Metadata = {
   metadataBase: new URL('https://dazzle.london'),
   title: {
-    default: 'Commercial & Office Cleaning | London · Est. 2011',
+    default: 'Dazzle: Commercial & Office Cleaning | London · Est. 2011',
     template: '%s | Dazzle',
   },
   description:
     "London's most trusted commercial office cleaning company. Delivering consistently high standards to 500+ businesses across London since 2011.",
+  robots: {
+    index: false,
+    follow: false,
+  },
   icons: {
     icon: 'https://dazzle.london/wp-content/uploads/2020/09/fav.png',
     shortcut: 'https://dazzle.london/wp-content/uploads/2020/09/fav.png',
@@ -33,7 +37,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Commercial & Office Cleaning | London · Est. 2011',
+    title: 'Dazzle: Commercial & Office Cleaning | London · Est. 2011',
     description:
       "London's most trusted commercial office cleaning company. Delivering consistently high standards to 500+ businesses across London since 2011.",
     url: '/',
@@ -43,7 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Commercial & Office Cleaning | London · Est. 2011',
+    title: 'Dazzle: Commercial & Office Cleaning | London · Est. 2011',
     description:
       "London's most trusted commercial office cleaning company. Delivering consistently high standards to 500+ businesses across London since 2011.",
   },
