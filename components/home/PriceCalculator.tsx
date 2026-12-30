@@ -239,31 +239,12 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
 
           {heroStep === 0 && (
             <div className="calc-row">
-              <div className="calc-label">
+              <div className="calc-label" style={{ marginBottom: 10 }}>
                 <span>{calculator.sizeLabel}</span>
-                <span id="hero-size-val">
-                  {heroAmount.toLocaleString('en-GB')}
-                  {activeUnit.suffix}
-                </span>
               </div>
-              <input
-                type="range"
-                className="range"
-                id="hero-size"
-                aria-label={calculator.sizeLabel}
-                min={activeUnit.min}
-                max={activeUnit.max}
-                step={activeUnit.step}
-                value={heroAmount}
-                style={{ background: heroSliderBg }}
-                onChange={(e) => {
-                  setHeroNotSure(false);
-                  setHeroAmount(Number(e.target.value));
-                }}
-              />
               <div
                 className="calc-unit-tabs"
-                style={{ marginTop: 12, marginBottom: 0 }}
+                style={{ marginTop: 0, marginBottom: 14 }}
                 role="group"
                 aria-label="Measure by"
               >
@@ -294,6 +275,45 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   Not sure
                 </button>
               </div>
+              <div className="calc-label" style={{ justifyContent: 'flex-end', marginBottom: 6 }}>
+                <div className="calc-inline-number">
+                  <input
+                    id="hero-size-val"
+                    type="number"
+                    aria-label={`Office size in ${activeUnit.tab}`}
+                    min={activeUnit.min}
+                    max={activeUnit.max}
+                    step={activeUnit.step}
+                    value={heroAmount}
+                    onChange={(e) => {
+                      setHeroNotSure(false);
+                      const v = Number(e.target.value);
+                      if (Number.isFinite(v)) setHeroAmount(v);
+                    }}
+                    onBlur={() =>
+                      setHeroAmount((prev) =>
+                        Math.min(activeUnit.max, Math.max(activeUnit.min, Number.isFinite(prev) ? prev : activeUnit.defaultVal))
+                      )
+                    }
+                  />
+                  <span>{activeUnit.suffix.trim()}</span>
+                </div>
+              </div>
+              <input
+                type="range"
+                className="range"
+                id="hero-size"
+                aria-label={calculator.sizeLabel}
+                min={activeUnit.min}
+                max={activeUnit.max}
+                step={activeUnit.step}
+                value={heroAmount}
+                style={{ background: heroSliderBg }}
+                onChange={(e) => {
+                  setHeroNotSure(false);
+                  setHeroAmount(Number(e.target.value));
+                }}
+              />
             </div>
           )}
 
@@ -466,13 +486,13 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
           )}
 
           {heroStep === 4 && (
-            <div className="calc-row">
-              <div className="calc-label">
-                <span>
+            <div className="calc-row calc-result-panel">
+              <div className="calc-result-head">
+                <h3 className="calc-result-title">
                   {heroNotSure
                     ? `Thanks, ${heroName.trim().split(' ')[0] || 'there'}. Let's book your site survey.`
                     : `Thanks, ${heroName.trim().split(' ')[0] || 'there'}. Here's your estimate.`}
-                </span>
+                </h3>
                 <button
                   type="button"
                   className="calc-back-btn"

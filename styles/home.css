@@ -3114,3 +3114,14 @@
 @media(max-width:1024px){.tech-visual{grid-template-columns:1fr 2.2fr}.tech-people-card{display:none}.nationwide-banner{grid-template-columns:85px 1fr}.nationwide-benefits{grid-column:1/-1}.process-modern .guarantee-item{padding:16px}}
 @media(max-width:760px){.tech-visual{display:flex;flex-direction:column;align-items:stretch}.tech-capabilities{grid-template-columns:1fr;gap:8px}.tech-capability{padding:12px}.tech-dash-side{display:none}.tech-dash-body{grid-template-columns:1fr}.tech-dash-content{padding:12px}.tech-dash-top{padding:12px;gap:7px}.tech-kpis>div{padding:8px}.tech-people-card{display:flex;align-items:center;align-self:stretch}.tech-people-card img{width:40%;height:120px}.nationwide-banner{grid-template-columns:1fr;text-align:center;gap:14px;padding:22px}.nationwide-icon{width:72px;margin:auto}.nationwide-benefits{gap:3px}.nationwide-benefits>div{padding:7px 3px}.nationwide-benefits strong{font-size:11px}.process-modern .guarantees-bar{grid-template-columns:1fr}.process-modern .guarantee-item+.guarantee-item{border-left:0;border-top:1px solid #f5d5e7}.review-carousel-grid{grid-template-columns:1fr}.review-carousel-grid article:not(:first-child){display:none}.faq-modern-grid{grid-template-columns:1fr;gap:24px}.faq-intro img{max-height:220px}.quote-intro-panel{padding:22px}.full-calc-output{padding:22px}.logo-group{gap:30px}.logo-group img{width:110px;height:32px}.calc-size-input input{width:75px}}
 @media(max-width:360px){.tech-dash-top>span:nth-child(2){display:none}.calc-progress>span>span{font-size:9px}.nationwide-benefits svg{width:25px}.full-calc-output{padding:16px}}
+
+/* Step 5 result heading */
+.calc-result-panel { margin-top: 8px; }
+.calc-result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.calc-result-title { margin: 0; font-family: var(--font-sora), Sora, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.25; color: var(--violet-950, #1c0a26); }
+
+/* Editable inline size number above slider */
+.calc-inline-number { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border, #e9e2ee); border-radius: 10px; background: var(--surface-alt, #f8f5fa); }
+.calc-inline-number:focus-within { border-color: var(--pink, #ee2679); box-shadow: 0 0 0 3px rgba(238, 38, 121, 0.12); background: #ffffff; }
+.calc-inline-number input { width: 82px; border: 0; background: transparent; text-align: right; font-family: var(--font-sora), Sora, sans-serif; font-size: 16px; font-weight: 700; color: var(--violet-950, #1c0a26); outline: none; }
+.calc-inline-number span { font-size: 13px; font-weight: 600; color: var(--text-muted, #5d4f66); }
