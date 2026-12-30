@@ -30,7 +30,6 @@ export function WhyDifferentSection() {
               src={WHY_DIFFERENT_DATA.imageSrc}
               alt={WHY_DIFFERENT_DATA.imageAlt}
             />
-            <div className="why-photo-overlay" aria-hidden="true" />
           </Scroll3D>
 
           <Stagger className="why-list" staggerDelay={0.07}>

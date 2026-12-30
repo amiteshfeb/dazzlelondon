@@ -39,7 +39,11 @@ export default function HomePage() {
         <CaseStudiesSection />
         <HowItWorksSection />
         <ReviewsSection />
-        <PriceCalculator mode="full" />
+        <section className="section section--blush" id="pricing">
+          <div className="container">
+            <PriceCalculator mode="hero" />
+          </div>
+        </section>
         <FaqSection />
         <InsightsSection />
         <QuoteSection />

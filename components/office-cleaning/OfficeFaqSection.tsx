@@ -18,7 +18,7 @@ export function OfficeFaqSection() {
         <Reveal className="section-head">
           <span className="eyebrow">{OFFICE_FAQ_DATA.eyebrow}</span>
           <h2>{OFFICE_FAQ_DATA.title}</h2>
-          <p>{OFFICE_FAQ_DATA.description}</p>
+          {OFFICE_FAQ_DATA.description && <p>{OFFICE_FAQ_DATA.description}</p>}
         </Reveal>
 
         <Stagger className="oc-faq-list" staggerDelay={0.06}>

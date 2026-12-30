@@ -92,14 +92,14 @@ const HERO_EXTRA_OPTIONS = [
   { value: 'sanitary-bins', label: 'Sanitary bins' },
   { value: 'windows', label: 'Window cleaning' },
   { value: 'carpets', label: 'Carpet cleaning' },
-  { value: 'reception', label: 'Reception Management' },
+  { value: 'reception', label: 'Reception Management Solutions' },
   { value: 'waste', label: 'Waste Management' },
   { value: 'handyman', label: 'Handy Man' },
-  { value: 'fruit-snacks', label: 'Fruit & Healthy Snacks' },
+  { value: 'fruit-snacks', label: 'Fruit Boxes & Healthy Box Snacks' },
 ];
 
 export function PriceCalculator({ mode }: PriceCalculatorProps) {
-  const [heroStep, setHeroStep] = useState<number>(0); // 0=size/days, 1=extras, 2=details, 3=result
+  const [heroStep, setHeroStep] = useState<number>(0); // 0=size, 1=visits, 2=extras, 3=details, 4=result
   const [heroUnit, setHeroUnit] = useState<HeroUnit>('sqft');
   const [heroAmount, setHeroAmount] = useState<number>(HERO_UNITS.sqft.defaultVal);
   const [heroNotSure, setHeroNotSure] = useState<boolean>(false);
@@ -176,8 +176,8 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
       const extrasLabels = HERO_EXTRA_OPTIONS.filter((o) =>
         heroExtras.includes(o.value)
       ).map((o) => o.label);
-      // The prototype does not submit a lead or collect personal details in analytics.
-      pushDataLayer('calculator_estimate_view', {
+      // Push calculator_lead event (lead endpoint/email sending intentionally skipped).
+      pushDataLayer('calculator_lead', {
         unit: heroNotSure ? 'not_sure' : heroUnit,
         amount: heroNotSure ? null : heroAmount,
         days,
@@ -185,30 +185,35 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
         extrasToQuote: extrasLabels,
         estimate: heroNotSure ? null : heroMonthly,
       });
-      setHeroStep(3);
+      setHeroStep(4);
     };
 
     const goToStep = (next: number) => {
       setHeroStep(next);
-      pushDataLayer('calculator_step', { step: next + 1, surveyRequired: heroNotSure });
+      if (next <= 3) {
+        pushDataLayer('calculator_step', { step: next + 1, surveyRequired: heroNotSure });
+      }
     };
 
     const handleHeroCta = () => {
       if (heroStep === 0) goToStep(1);
       else if (heroStep === 1) goToStep(2);
-      else if (heroStep === 2) handleHeroSubmit();
+      else if (heroStep === 2) goToStep(3);
+      else if (heroStep === 3) handleHeroSubmit();
     };
 
     const heroCtaLabel =
       heroStep === 0
-        ? calculator.ctaLabel
+        ? 'Next'
         : heroStep === 1
-          ? 'Next: Your details'
+          ? 'Next'
           : heroStep === 2
-            ? heroNotSure
-              ? 'Book my free site survey'
-              : 'Show my estimate'
-            : 'Call 020 3551 9997';
+            ? 'Next'
+            : heroStep === 3
+              ? heroNotSure
+                ? 'Book my free site survey'
+                : 'Show my estimate'
+              : 'Call 020 3551 9997';
 
     const activeVisitOption =
       HERO_VISIT_OPTIONS.find((v) => v.days === days) ?? HERO_VISIT_OPTIONS[1];
@@ -219,196 +224,137 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
     return (
       <aside className="calc-card" aria-label="Quick price estimate">
         <div className="calc-left">
-          <div className="calc-progress" aria-label={`Step ${heroStep+1} of 4`}>
-            {['Size & frequency','Extras','Your details','Estimate'].map((label,i)=><span key={label} className={i===heroStep?'current':i<heroStep?'complete':''} aria-current={i===heroStep?'step':undefined}>{i+1}<span>{label}</span></span>)}
+          <div className="calc-progress" aria-label={`Step ${Math.min(heroStep + 1, 5)} of 5`}>
+            {['Size', 'Visits', 'Extras', 'Details', 'Estimate'].map((label, i) => (
+              <span
+                key={label}
+                className={i === heroStep ? 'current' : i < heroStep ? 'complete' : ''}
+                aria-current={i === heroStep ? 'step' : undefined}
+              >
+                {i + 1}
+                <span>{label}</span>
+              </span>
+            ))}
           </div>
+
           {heroStep === 0 && (
-            <>
-              <div className="calc-row">
-                <div className="calc-label">
-                  <span>{calculator.sizeLabel}</span>
-                  <span id="hero-size-val">
-                    {heroAmount.toLocaleString('en-GB')}
-                    {activeUnit.suffix}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  className="range"
-                  id="hero-size"
-                  aria-label={calculator.sizeLabel}
-                  min={activeUnit.min}
-                  max={activeUnit.max}
-                  step={activeUnit.step}
-                  value={heroAmount}
-                  style={{ background: heroSliderBg }}
-                  onChange={(e) => setHeroAmount(Number(e.target.value))}
-                />
-                <div
-                  style={{ display: 'flex', gap: 6, marginTop: 10 }}
-                  role="group"
-                  aria-label="Measure by"
-                >
-                  {(['desks', 'sqft', 'sqm'] as HeroUnit[]).map((u) => (
-                    <button
-                      key={u}
-                      type="button"
-                      aria-pressed={!heroNotSure && heroUnit === u}
-                      onClick={() => {
-                        setHeroNotSure(false);
-                        setHeroUnit(u);
-                        setHeroAmount(HERO_UNITS[u].defaultVal);
-                      }}
-                      style={{
-                        border:
-                          !heroNotSure && heroUnit === u
-                            ? '1px solid #ee2679'
-                            : '1px solid #e9e2ee',
-                        background:
-                          !heroNotSure && heroUnit === u ? '#fbe8f1' : '#f8f5fa',
-                        color: !heroNotSure && heroUnit === u ? '#8e1f5e' : '#5a5f7a',
-                        borderRadius: 999,
-                        padding: '4px 10px',
-                        fontSize: 12,
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                      }}
-                    >
-                      {HERO_UNITS[u].tab}
-                    </button>
-                  ))}
+            <div className="calc-row">
+              <div className="calc-label">
+                <span>{calculator.sizeLabel}</span>
+                <span id="hero-size-val">
+                  {heroAmount.toLocaleString('en-GB')}
+                  {activeUnit.suffix}
+                </span>
+              </div>
+              <input
+                type="range"
+                className="range"
+                id="hero-size"
+                aria-label={calculator.sizeLabel}
+                min={activeUnit.min}
+                max={activeUnit.max}
+                step={activeUnit.step}
+                value={heroAmount}
+                style={{ background: heroSliderBg }}
+                onChange={(e) => {
+                  setHeroNotSure(false);
+                  setHeroAmount(Number(e.target.value));
+                }}
+              />
+              <div
+                className="calc-unit-tabs"
+                style={{ marginTop: 12, marginBottom: 0 }}
+                role="group"
+                aria-label="Measure by"
+              >
+                {(['desks', 'sqft', 'sqm'] as HeroUnit[]).map((u) => (
                   <button
+                    key={u}
                     type="button"
-                    aria-pressed={heroNotSure}
+                    aria-pressed={!heroNotSure && heroUnit === u}
+                    className={!heroNotSure && heroUnit === u ? 'calc-unit-tab active' : 'calc-unit-tab'}
                     onClick={() => {
-                      setHeroNotSure(true);
-                      goToStep(1);
-                    }}
-                    style={{
-                      border: heroNotSure ? '1px solid #ee2679' : '1px solid #e9e2ee',
-                      background: heroNotSure ? '#fbe8f1' : '#f8f5fa',
-                      color: heroNotSure ? '#8e1f5e' : '#5a5f7a',
-                      borderRadius: 999,
-                      padding: '4px 10px',
-                      fontSize: 12,
-                      fontWeight: 600,
-                      cursor: 'pointer',
+                      setHeroNotSure(false);
+                      setHeroUnit(u);
+                      setHeroAmount(HERO_UNITS[u].defaultVal);
                     }}
                   >
-                    Not sure
+                    {HERO_UNITS[u].tab}
                   </button>
-                </div>
-              </div>
-
-              <div className="calc-row">
-                <div className="calc-label">
-                  <span>{calculator.daysLabel}</span>
-                </div>
-                <p style={{ fontSize: 11, color: '#5a5f7a', margin: '0 0 8px' }}>
-                  Contracts start from 10 cleaning hours a week.
-                </p>
-                <div
-                  className="days-grid"
-                  id="hero-days"
-                  style={{ gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}
+                ))}
+                <button
+                  type="button"
+                  aria-pressed={heroNotSure}
+                  className={heroNotSure ? 'calc-unit-tab active' : 'calc-unit-tab'}
+                  onClick={() => {
+                    setHeroNotSure(true);
+                    goToStep(1);
+                  }}
                 >
-                  {HERO_VISIT_OPTIONS.map((opt) => (
-                    <motion.button
-                      key={opt.days}
-                      type="button"
-                      className={days === opt.days ? 'day-btn active' : 'day-btn'}
-                      data-days={opt.days}
-                      aria-pressed={days === opt.days}
-                      onClick={() => setDays(opt.days)}
-                      whileTap={{ scale: 0.95 }}
-                      transition={{ duration: 0.12, ease: EASE_OUT }}
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        minHeight: 44,
-                        padding: '6px 10px',
-                        fontSize: 12,
-                        lineHeight: 1.25,
-                      }}
-                    >
-                      <span>{opt.label}</span>
-                      {opt.popular && (
-                        <span
-                          style={{
-                            fontSize: 10,
-                            fontWeight: 700,
-                            opacity: 0.85,
-                          }}
-                        >
-                          Most popular
-                        </span>
-                      )}
-                    </motion.button>
-                  ))}
-                </div>
+                  Not sure
+                </button>
               </div>
-            </>
+            </div>
           )}
 
           {heroStep === 1 && (
             <div className="calc-row">
               <div className="calc-label">
-                <span>Anything extra? (optional)</span>
+                <span>How often should we clean?</span>
                 <button
                   type="button"
+                  className="calc-back-btn"
                   onClick={() => setHeroStep(0)}
-                  style={{
-                    border: 0,
-                    background: 'none',
-                    color: '#8e1f5e',
-                    fontSize: 12,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    padding: 0,
-                  }}
                 >
                   ← Back
                 </button>
               </div>
+              <p className="calc-hint">
+                Contracts start from 10 cleaning hours a week.
+              </p>
               <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 1fr',
-                  gap: 6,
-                }}
+                className="days-grid"
+                id="hero-days"
+                style={{ gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}
               >
-                {HERO_EXTRA_OPTIONS.map((opt) => {
-                  const active = heroExtras.includes(opt.value);
-                  return (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggleHeroExtra(opt.value)}
-                      style={{
-                        border: active ? '1px solid #ee2679' : '1px solid #e9e2ee',
-                        background: active ? '#fbe8f1' : '#f8f5fa',
-                        color: '#2a0f38',
-                        borderRadius: 10,
-                        padding: '8px 10px',
-                        fontSize: 12,
-                        fontWeight: 600,
-                        textAlign: 'left',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                      }}
-                    >
-                      <span>{opt.label}</span>
-                      <span style={{ color: '#ee2679', fontWeight: 700 }}>
-                        {active ? '✓' : '+'}
+                {HERO_VISIT_OPTIONS.map((opt) => (
+                  <motion.button
+                    key={opt.days}
+                    type="button"
+                    className={days === opt.days ? 'day-btn active' : 'day-btn'}
+                    data-days={opt.days}
+                    aria-pressed={days === opt.days}
+                    onClick={() => {
+                      setDays(opt.days);
+                      goToStep(2);
+                    }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ duration: 0.12, ease: EASE_OUT }}
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      minHeight: 48,
+                      padding: '8px 10px',
+                      fontSize: 12,
+                      lineHeight: 1.25,
+                    }}
+                  >
+                    <span>{opt.label}</span>
+                    {opt.popular && (
+                      <span
+                        style={{
+                          fontSize: 10,
+                          fontWeight: 700,
+                          opacity: 0.85,
+                        }}
+                      >
+                        Most popular
                       </span>
-                    </button>
-                  );
-                })}
+                    )}
+                  </motion.button>
+                ))}
               </div>
             </div>
           )}
@@ -416,19 +362,43 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
           {heroStep === 2 && (
             <div className="calc-row">
               <div className="calc-label">
-                <span>Your details</span>
+                <span>Anything extra? (optional)</span>
                 <button
                   type="button"
+                  className="calc-back-btn"
                   onClick={() => setHeroStep(1)}
-                  style={{
-                    border: 0,
-                    background: 'none',
-                    color: '#8e1f5e',
-                    fontSize: 12,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    padding: 0,
-                  }}
+                >
+                  ← Back
+                </button>
+              </div>
+              <div className="calc-extras-list">
+                {HERO_EXTRA_OPTIONS.map((opt) => {
+                  const active = heroExtras.includes(opt.value);
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      aria-pressed={active}
+                      className={active ? 'calc-extra-chip active' : 'calc-extra-chip'}
+                      onClick={() => toggleHeroExtra(opt.value)}
+                    >
+                      <span>{opt.label}</span>
+                      <span>{active ? '✓' : '+'}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {heroStep === 3 && (
+            <div className="calc-row">
+              <div className="calc-label">
+                <span>Last step: your details</span>
+                <button
+                  type="button"
+                  className="calc-back-btn"
+                  onClick={() => setHeroStep(2)}
                 >
                   ← Back
                 </button>
@@ -442,7 +412,8 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   style={{ padding: '10px 14px' }}
                   type="text"
                   placeholder="Your Name *"
-                  aria-label="Your name" autoComplete="name"
+                  aria-label="Your name"
+                  autoComplete="name"
                   value={heroName}
                   onChange={(e) => setHeroName(e.target.value)}
                 />
@@ -450,8 +421,9 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   className="field"
                   style={{ padding: '10px 14px' }}
                   type="text"
-                  placeholder="Company *"
-                  aria-label="Company" autoComplete="organization"
+                  placeholder="Company Name *"
+                  aria-label="Company name"
+                  autoComplete="organization"
                   value={heroCompany}
                   onChange={(e) => setHeroCompany(e.target.value)}
                 />
@@ -459,8 +431,9 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   className="field"
                   style={{ padding: '10px 14px' }}
                   type="email"
-                  placeholder="Email *"
-                  aria-label="Email" autoComplete="email"
+                  placeholder="Your e-mail *"
+                  aria-label="Your e-mail"
+                  autoComplete="email"
                   value={heroEmail}
                   onChange={(e) => setHeroEmail(e.target.value)}
                 />
@@ -469,7 +442,8 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   style={{ padding: '10px 14px' }}
                   type="tel"
                   placeholder="Phone *"
-                  aria-label="Phone" autoComplete="tel"
+                  aria-label="Phone"
+                  autoComplete="tel"
                   value={heroPhone}
                   onChange={(e) => setHeroPhone(e.target.value)}
                 />
@@ -484,19 +458,24 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                 />
               </div>
               {heroError && (
-                <p role="alert" style={{ color: '#b3261e', fontSize: 12, fontWeight: 600, margin: '8px 0 0' }}>
+                <p role="alert" className="calc-error">
                   {heroError}
                 </p>
               )}
             </div>
           )}
 
-          {heroStep === 3 && (
+          {heroStep === 4 && (
             <div className="calc-row">
               <div className="calc-label">
-                <span>Thanks, {heroName.trim().split(' ')[0] || 'there'}!</span>
+                <span>
+                  {heroNotSure
+                    ? `Thanks, ${heroName.trim().split(' ')[0] || 'there'}. Let's book your site survey.`
+                    : `Thanks, ${heroName.trim().split(' ')[0] || 'there'}. Here's your estimate.`}
+                </span>
                 <button
                   type="button"
+                  className="calc-back-btn"
                   onClick={() => {
                     setHeroStep(0);
                     setHeroNotSure(false);
@@ -508,35 +487,23 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                     setHeroMessage('');
                     setHeroError('');
                   }}
-                  style={{
-                    border: 0,
-                    background: 'none',
-                    color: '#8e1f5e',
-                    fontSize: 12,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    padding: 0,
-                  }}
                 >
-                  Start again
+                  Restart
                 </button>
               </div>
-              <p style={{ fontSize: 13, color: '#2a0f38', margin: '0 0 8px' }}>
+              <p className="calc-result-copy">
                 {heroNotSure
                   ? 'Office size to confirm'
                   : `${heroAmount.toLocaleString('en-GB')}${activeUnit.suffix}`}{' '}
                 · {activeVisitOption.label.toLowerCase()}
-                {selectedExtraLabels.length > 0
-                  ? ` + ${selectedExtraLabels.length} extra(s)`
-                  : ''}
               </p>
               {selectedExtraLabels.length > 0 && (
-                <p style={{ fontSize: 12, color: '#2a0f38', margin: '0 0 8px' }}>
-                  <strong>Your extras:</strong> {selectedExtraLabels.join(', ')}. These are quoted separately at the site survey.
+                <p className="calc-result-extras">
+                  <strong>Your extras:</strong> {selectedExtraLabels.join(', ')}. We&apos;ll email you prices for these.
                 </p>
               )}
-              <p style={{ fontSize: 12, color: '#5a5f7a', margin: 0 }}>
-                For a fixed quote, contact our FM specialists to arrange a free site survey.
+              <p className="calc-result-followup">
+                One of our FM specialists will contact you very shortly to follow up.
               </p>
             </div>
           )}
@@ -552,13 +519,13 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                 height={14}
                 aria-hidden="true"
               />{' '}
-              {heroStep === 3
+              {heroStep === 4
                 ? heroNotSure
                   ? 'FREE SITE SURVEY'
                   : 'ESTIMATE ONLY'
                 : calculator.outputLabel}
             </small>
-            {heroStep < 3 ? (
+            {heroStep < 4 ? (
               <>
                 <div className="calc-price" id="hero-price" style={{ fontSize: 22 }}>
                   {heroNotSure
@@ -586,18 +553,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                 <p className="calc-note">
                   Free and no obligation. Fixed price after the survey.
                 </p>
-                <ul
-                  style={{
-                    listStyle: 'none',
-                    padding: 0,
-                    margin: '10px 0 0',
-                    fontSize: 12,
-                    color: '#fff',
-                    display: 'grid',
-                    gap: 4,
-                    textAlign: 'left',
-                  }}
-                >
+                <ul className="calc-check-list">
                   <li>✓ We need to see your office to price it accurately</li>
                   <li>✓ Free and no obligation. Fixed price after the survey</li>
                 </ul>
@@ -621,18 +577,7 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
                   Estimate, not a quote. Cleaning only, excludes extras and equipment
                   hire. Fixed price after a free site survey.
                 </p>
-                <ul
-                  style={{
-                    listStyle: 'none',
-                    padding: 0,
-                    margin: '10px 0 0',
-                    fontSize: 12,
-                    color: '#fff',
-                    display: 'grid',
-                    gap: 4,
-                    textAlign: 'left',
-                  }}
-                >
+                <ul className="calc-check-list">
                   <li>✓ Includes all products and cleaning materials</li>
                   <li>
                     ✓ About {heroEstimate.perVisitNeeded} hours per visit (
@@ -647,10 +592,10 @@ export function PriceCalculator({ mode }: PriceCalculatorProps) {
           </div>
           <Button
             variant="primary"
-            href={heroStep === 3 ? 'tel:02035519997' : undefined}
+            href={heroStep === 4 ? 'tel:02035519997' : undefined}
             fullWidth
-            showArrow={heroStep < 3}
-            onClick={heroStep < 3 ? handleHeroCta : undefined}
+            showArrow={heroStep < 4}
+            onClick={heroStep < 4 ? handleHeroCta : undefined}
             className="calc-cta-btn"
           >
             {heroCtaLabel}

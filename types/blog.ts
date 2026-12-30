@@ -22,17 +22,21 @@ export interface BlogAuthor {
   avatarSrc: string;
 }
 
+export type BlogHeadingLevel = 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+
 export type BlogParagraphSection =
   | {
       type: 'paragraph';
       id?: string;
       heading?: undefined;
+      headingLevel?: BlogHeadingLevel;
       body: string[];
     }
   | {
       type: 'paragraph';
       id: string;
       heading: string;
+      headingLevel?: BlogHeadingLevel;
       body: string[];
     };
 
@@ -40,6 +44,7 @@ export interface BlogListSection {
   type: 'list';
   id: string;
   heading: string;
+  headingLevel?: BlogHeadingLevel;
   ordered?: boolean;
   intro?: string;
   items: {

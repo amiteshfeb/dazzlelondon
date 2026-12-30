@@ -11,6 +11,7 @@ export function BlogArticleContent({ sections }: BlogArticleContentProps) {
       {sections.map((section, index) => {
         if (section.type === 'paragraph') {
           const key = section.id ?? `paragraph-${index}`;
+          const HeadingTag = section.headingLevel ?? 'h2';
           return (
             <section
               key={key}
@@ -18,7 +19,9 @@ export function BlogArticleContent({ sections }: BlogArticleContentProps) {
               className="bd-article-section"
             >
               {section.heading && (
-                <h2 className="bd-section-heading">{section.heading}</h2>
+                <HeadingTag className="bd-section-heading">
+                  {section.heading}
+                </HeadingTag>
               )}
               {section.body.map((paragraph, pIdx) => (
                 <p key={pIdx} className="bd-paragraph">
@@ -31,13 +34,16 @@ export function BlogArticleContent({ sections }: BlogArticleContentProps) {
 
         if (section.type === 'list') {
           const ListTag = section.ordered ? 'ol' : 'ul';
+          const HeadingTag = section.headingLevel ?? 'h2';
           return (
             <section
               key={section.id}
               id={section.id}
               className="bd-article-section"
             >
-              <h2 className="bd-section-heading">{section.heading}</h2>
+              <HeadingTag className="bd-section-heading">
+                {section.heading}
+              </HeadingTag>
               {section.intro && (
                 <p className="bd-paragraph bd-list-intro">{section.intro}</p>
               )}

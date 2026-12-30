@@ -665,39 +665,33 @@ export const OFFICE_ESTIMATE_DATA: OfficeEstimateData = {
 export const OFFICE_FAQ_DATA: OfficeFaqData = {
   id: 'faq',
   eyebrow: 'FAQs',
-  title: 'Questions about office cleaning in London',
-  description:
-    'Clear answers for office managers, operations directors, and facilities teams.',
+  title: 'FAQs – Office Cleaning London',
+  description: '',
   items: [
     {
       question: 'How much does office cleaning cost in London?',
       answer:
-        'Office cleaning pricing in London depends on your square footage, weekly visit frequency, occupancy density, and specialist add-ons such as consumables or carpet care. Use our interactive monthly estimator above for an instant guide range, then request a fixed, itemised quote tailored to your floorplan.',
+        'Pricing depends on office size, frequency, and requirements. We provide clear pricing following a site survey.',
     },
     {
       question: 'Do you clean outside working hours?',
       answer:
-        'Yes. Most London offices choose early morning (before 08:30), evening (after 18:00), or weekend schedules so workspaces are spotless before staff arrive. We also provide discreet daytime porter and housekeeping cover for high-traffic reception, kitchen, and meeting suites.',
+        'Yes. We offer early morning, evening, overnight, and daytime cleaning.',
     },
     {
-      question: 'Are your office cleaners DBS checked and vetted?',
+      question: 'Are your cleaners DBS checked?',
       answer:
-        'All Dazzle cleaning operatives undergo full right-to-work verification, reference checks, and site-specific induction training. Enhanced DBS screening is provided as standard wherever your sector, landlord, or security policy requires it.',
+        'All staff are vetted and trained. DBS checks are provided where required.',
     },
     {
-      question: 'Can you manage multiple offices across London?',
+      question: 'Can you manage multiple offices?',
       answer:
-        'Yes. We support multi-site London portfolios across the City, Canary Wharf, West End, Shoreditch, Holborn, and King’s Cross under a single contract, one dedicated account manager, and unified digital audit reporting.',
+        'Yes. We specialise in multi-site corporate cleaning contracts.',
     },
     {
-      question: 'Do you supply cleaning materials, equipment, and consumables?',
+      question: 'Do you supply materials and equipment?',
       answer:
-        'Yes. We supply eco-certified cleaning products, colour-coded microfibre systems, and HEPA-filtered equipment, and can also manage automated washroom and kitchen consumables replenishment—toilet tissue, hand soap, sanitisers, and bin liners—on one consolidated invoice.',
-    },
-    {
-      question: 'How quickly can you start a new office cleaning contract?',
-      answer:
-        'Once your specification is agreed, our Governance and Operations teams typically complete site-specific RAMS, security clearance, and team onboarding in 7 working days or less.',
+        'Yes. All products, equipment, and consumables can be included.',
     },
   ],
 };

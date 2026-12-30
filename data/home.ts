@@ -641,36 +641,72 @@ export const FAQ_DATA: FaqSectionData = {
     {
       question: 'What is the difference between office cleaning and commercial cleaning in London?',
       answer:
-        'Office cleaning focuses on workspaces such as desks, kitchens, meeting rooms, and washrooms. Commercial cleaning encompasses a broader range of premises including retail stores, gyms, schools, medical facilities, and high-footfall venues.',
+        'Office cleaning refers specifically to the cleaning of office environments — desks, meeting rooms, kitchens, washrooms, and communal areas within a workplace. Commercial cleaning is a broader term that covers any business premises including retail stores, gyms, schools, cinemas, warehouses, car showrooms, and hospitality venues. Dazzle provides both office cleaning and commercial cleaning across London, with sector-trained teams for each environment type.',
     },
     {
       question: 'How much does commercial cleaning cost in London?',
       answer:
-        'Costs depend on square footage, visit frequency, sector requirements, and any specialist extras. Use our interactive calculator above for an instant monthly estimate before requesting a fixed, itemised quote.',
+        'Commercial cleaning costs in London depend on office size, cleaning frequency, sector requirements, and service scope. As a general benchmark in 2026, a small London office cleaned three times per week typically starts from around £300–£500 per month. Larger offices cleaned daily with additional services are priced individually. Any London cleaning quote below £20 per hour typically indicates non-compliance with Real Living Wage requirements or underinsurance. Dazzle provides fully transparent, itemised quotes with no hidden charges — request yours and receive a response within 30 minutes.',
     },
     {
       question: 'Do you offer daily office cleaning in London?',
       answer:
-        'Yes — from 1 to 7 days per week, including out-of-hours evening, early morning, and weekend cleaning schedules.',
+        "Yes. Daily office cleaning is our most common contract type for larger London offices, co-working spaces, and high-footfall commercial premises. We provide daily cleaning operatives across all London districts including the City of London, Shoreditch, Canary Wharf, West End, Holborn, King's Cross, and South London. Early morning starts and out-of-hours cleaning are both available, so your workspace is ready before your team arrives each day.",
     },
     {
       question: 'Can office cleaning be carried out during working hours?',
       answer:
-        'Yes. Our daytime operatives and dedicated porters maintain standards throughout the working day with minimal disruption.',
+        'Yes. Daytime cleaning is increasingly common in London offices, particularly those operating hybrid working patterns where attendance fluctuates. Dazzle provides dedicated daytime cleaning operatives and porters who maintain standards throughout the working day — covering high-traffic areas, washrooms, kitchens, and reception spaces in real time. Daytime cleaning also means quality issues are identified and resolved immediately rather than discovered the following morning.',
     },
     {
       question: 'What accreditations should a London commercial cleaning company hold?',
       answer:
-        'Look for SafeContractor Gold, Real Living Wage accreditation, ISO 9001/14001/45001 alignment, and at least £10M Public & Staff Liability insurance — all held by Dazzle.',
+        'When appointing a commercial cleaning company in London, the key accreditations to verify are: SafeContractor Gold (health and safety compliance — the highest level), Real Living Wage employer accreditation (ensures staff are paid fairly and legally), and public liability insurance of at least £5 million (Dazzle carries £10 million). For ESG-conscious organisations, look for Ecologi partnership, B Corp certification or pending status, and a verifiable sustainability policy. Also look for ISO-aligned quality management processes — covering ISO 9001 (quality), ISO 14001 (environment), and ISO 45001 (health and safety) — or formal ISO certification. Dazzle operates on all three ISO-aligned frameworks and is currently working towards formal certification. Always request certificates directly rather than relying on website claims alone.',
     },
     {
       question: 'How quickly can you start a new office cleaning contract in London?',
       answer:
-        'Our Governance and Operations teams can mobilise most new London contracts in 7 working days or less.',
+        'Dazzle mobilises new office cleaning contracts in London within 5–7 working days of a signed contract as standard. For urgent situations — a new office move, contractor failure, or emergency requirement — we regularly onboard clients within the same week. A 30-day trial period is available on new contracts so you can verify our standards before committing long term.',
+    },
+    {
+      question: 'How do you ensure cleaning quality and consistency across multiple London sites?',
+      answer:
+        'Dazzle operates on a bespoke technology stack that provides real-time time and attendance tracking at every London site. Every client has a named account manager supported by on-the-ground area supervisors. Digital audit trails, scheduled site visits, and quarterly account reviews are standard across all contracts. We also rank number one on Google for cleaning jobs in London, which means we attract and retain the best cleaning operatives — and low staff turnover is the single biggest driver of consistent quality.',
+    },
+    {
+      question: 'Are your commercial cleaning staff DBS-checked, vetted, and uniformed?',
+      answer:
+        'Yes. Every Dazzle operative undergoes a full DBS check and thorough vetting before entering any client premises. On selected contracts — particularly financial services, law firms, and premium corporate environments — we provide uniformed operatives. We carry £10 million public liability insurance as standard. All staff receive ongoing training in health and safety, COSHH compliance, and data protection protocols.',
+    },
+    {
+      question: 'Do you provide commercial cleaning for financial services firms and law firms in London?',
+      answer:
+        'Yes. Dazzle has extensive experience cleaning for financial services firms, investment offices, and law firms across the City of London, Canary Wharf, and Holborn. These environments demand higher vetting standards, confidentiality protocols, out-of-hours flexibility, and uniformed staff — all of which Dazzle provides as standard. Our SafeContractor Gold accreditation is a common prerequisite for financial and legal sector procurement teams.',
     },
     {
       question: 'Is Dazzle a Real Living Wage employer?',
-      answer: 'Yes. Every member of our cleaning team is paid the Real Living Wage across every site we serve.',
+      answer:
+        'Yes. Dazzle is an accredited Real Living Wage employer. Every operative is paid the Real Living Wage — not the National Minimum Wage — because fairly paid staff deliver consistently better results and stay longer. Our staff retention rate is among the highest in the London commercial cleaning sector. This also matters to clients with Living Wage or ESG supply chain commitments, which is increasingly standard for London corporates and financial institutions.',
+    },
+    {
+      question: 'Do you supply and manage office consumables in London?',
+      answer:
+        "Yes. Full consumables management is one of Dazzle's most popular add-on services. We supply and manage toilet tissue, paper hand towels, hand soap, kitchen roll, sanitiser, and all washroom and kitchen consumables across your London office. We monitor stock levels, handle ordering, and manage replenishment — so your facilities team never has to think about it. One supplier, one invoice, fully managed at competitive rates.",
+    },
+    {
+      question: "What is Dazzle's approach to sustainability and ESG in commercial cleaning?",
+      answer:
+        'Dazzle is committed to genuine, measurable sustainability — not greenwashing. We operate a 100% electric vehicle fleet across London, are an Ecologi carbon-offset partner, and use chemical-free electrostatic cleaning technology that uses only water, salt, and electrostatic charge. We use dissolvable sachet concentrates with zero plastic packaging. As an accredited Real Living Wage employer and B Corp pending business, our ESG framework covers environmental impact, social responsibility, and governance. Full ESG documentation is available for procurement teams on request.',
+    },
+    {
+      question: 'Is Dazzle ISO certified?',
+      answer:
+        "Dazzle's operations are built on ISO-aligned frameworks across quality management (ISO 9001), environmental management (ISO 14001), and occupational health and safety (ISO 45001). We are currently working towards formal ISO certification across all three standards. Our quality and compliance position is independently verified through SafeContractor Gold Partnership accreditation — the highest accreditation level in the commercial cleaning sector — alongside £10 million public liability insurance and full COSHH compliance documentation. Process documentation is available for procurement and supply chain teams on request.",
+    },
+    {
+      question: 'What quality management standards does Dazzle operate to?',
+      answer:
+        'Our quality management approach is built on ISO 9001-aligned processes — covering defined cleaning specifications, documented procedures, regular auditing, corrective action protocols, and continuous improvement cycles. In practice this means every Dazzle client receives a written cleaning specification, a named account manager, monthly quality audits, real-time GPS time and attendance tracking, and a formal review process. On the environmental side, our operations align with ISO 14001 principles — supported by our EV fleet, Ecologi partnership, and zero-plastic consumables programme. We are working towards formal certification across ISO 9001, ISO 14001, and ISO 45001, and currently hold SafeContractor Gold Partnership as our primary independently verified compliance credential.',
     },
   ],
 };
