@@ -18,7 +18,11 @@ export function HeroSection() {
             <div className="hero-badge">{HERO_DATA.badge}</div>
           </StaggerItem>
           <StaggerItem y={18}>
-            <h1>{HERO_DATA.title}</h1>
+            <h1>
+              Commercial Cleaning &amp;
+              <br />
+              <span className="hero-title-accent">Facilities Management</span>
+            </h1>
           </StaggerItem>
           <StaggerItem y={14}>
             <p className="hero-lead">{HERO_DATA.lead}</p>

@@ -122,14 +122,16 @@ export function Footer({
                 <div
                   key={item.label}
                   style={{
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    background:
+                      'radial-gradient(circle at 88% 15%, rgba(238, 38, 121, 0.16) 0%, transparent 60%), linear-gradient(155deg, rgba(247, 161, 196, 0.09) 0%, rgba(255, 255, 255, 0.04) 100%)',
+                    border: '1px solid rgba(247, 161, 196, 0.24)',
                     borderRadius: '14px',
                     padding: '20px 22px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'center',
                     minHeight: '112px',
+                    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)',
                   }}
                 >
                   {item.stars ? (
