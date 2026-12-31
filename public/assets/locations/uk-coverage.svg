@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 620" role="img" aria-labelledby="title desc">
+<title id="title">United Kingdom coverage illustration</title>
+<desc id="desc">Stylised dotted UK map. London headquarters is marked separately in the page.</desc>
+<defs>
+  <pattern id="dots" width="7.1" height="7.1" patternUnits="userSpaceOnUse"><circle cx="3.55" cy="3.55" r="1.85" fill="#d4a8c6" opacity=".93"/></pattern>
+  <radialGradient id="marker"><stop offset="0" stop-color="#f7d6e2" stop-opacity=".9"/><stop offset=".3" stop-color="#d783a9" stop-opacity=".48"/><stop offset="1" stop-color="#d783a9" stop-opacity="0"/></radialGradient>
+</defs>
+<!-- Decorative stylised coastline, not a boundary or office-location dataset. -->
+<g fill="url(#dots)">
+<path d="M190 54 L204 62 219 58 239 55 248 62 261 53 259 76 246 96 231 106 231 116 247 120 265 115 282 117 274 140 262 155 250 167 245 181 223 193 221 207 236 211 250 223 255 242 243 259 241 275 258 294 271 308 278 328 282 351 297 368 312 390 316 408 332 420 350 422 365 434 370 450 363 467 350 482 326 489 334 504 344 522 334 538 312 548 288 548 275 559 247 555 224 548 203 555 173 566 145 580 122 593 97 601 77 600 97 582 107 569 123 553 145 546 157 533 145 522 128 517 121 507 135 489 151 481 166 480 168 464 159 453 150 439 166 428 171 414 153 402 147 390 153 377 165 371 156 355 164 341 183 334 194 319 195 302 188 288 173 286 166 273 174 257 188 244 181 231 165 230 151 221 146 211 131 217 119 208 137 190 149 183 138 174 124 180 113 168 130 155 127 141 113 143 103 133 113 120 123 113 114 103 125 91 140 86 143 75 158 67 174 69 Z"/>
+<path d="M14 302 24 284 43 280 60 282 69 290 83 288 98 298 100 319 91 332 74 339 66 349 49 343 33 346 19 337 13 324 4 316Z"/>
+<path d="M90 69 98 54 105 48 110 65 106 81 95 99 87 114 82 122 76 117 80 102Z M68 115 75 124 70 137 65 153 58 169 54 161 59 143Z M221 31 226 20 237 15 244 4 252 8 254 19 243 30 239 42 228 45Z M198 48 198 39 209 34 215 40 212 50Z M130 255 140 250 142 260 133 272 127 267Z M134 338 144 333 147 341 139 350Z M244 571 252 568 258 575 249 581 240 578Z"/>
+</g>
+<!-- Static regional coverage accents, purely illustrative. -->
+<g fill="url(#marker)">
+<circle cx="211" cy="157" r="18"/><circle cx="183" cy="216" r="18"/>
+<circle cx="50" cy="317" r="18"/><circle cx="253" cy="283" r="18"/>
+<circle cx="279" cy="363" r="18"/><circle cx="225" cy="414" r="18"/>
+<circle cx="295" cy="456" r="18"/><circle cx="189" cy="481" r="18"/>
+<circle cx="230" cy="526" r="18"/><circle cx="159" cy="550" r="18"/>
+</g>
+<g fill="#edc2d4" opacity=".92">
+<circle cx="211" cy="157" r="3.5"/><circle cx="183" cy="216" r="3.5"/>
+<circle cx="50" cy="317" r="3.5"/><circle cx="253" cy="283" r="3.5"/>
+<circle cx="279" cy="363" r="3.5"/><circle cx="225" cy="414" r="3.5"/>
+<circle cx="295" cy="456" r="3.5"/><circle cx="189" cy="481" r="3.5"/>
+<circle cx="230" cy="526" r="3.5"/><circle cx="159" cy="550" r="3.5"/>
+</g>
+</svg>
