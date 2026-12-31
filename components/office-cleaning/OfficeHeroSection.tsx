@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import React, { useState } from 'react';
-import { Button } from '@/components/common';
+import { Button, HeroSocialLinks } from '@/components/common';
 import { OFFICE_HERO_DATA } from '@/data/office-cleaning';
 import type { HeroZoneId } from '@/types/office-cleaning';
 
@@ -60,6 +60,7 @@ export function OfficeHeroSection() {
                 </span>
               ))}
             </div>
+            <HeroSocialLinks />
           </div>
 
           <div className="oc-hero-3d-wrap">

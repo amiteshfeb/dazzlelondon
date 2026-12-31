@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { EASE_OUT, Reveal, Stagger, StaggerItem } from '@/components/motion';
+import { EASE_OUT, Reveal } from '@/components/motion';
 import { FAQ_DATA } from '@/data/home';
 
 export function FaqSection() {
@@ -12,50 +12,69 @@ export function FaqSection() {
     setOpenIndex((prev) => (prev === index ? null : index));
   };
 
+  const midpoint = Math.ceil(FAQ_DATA.items.length / 2);
+  const leftItems = FAQ_DATA.items.slice(0, midpoint);
+  const rightItems = FAQ_DATA.items.slice(midpoint);
+
+  const renderItem = (item: (typeof FAQ_DATA.items)[number], index: number) => {
+    const isOpen = openIndex === index;
+    return (
+      <div key={item.question} className={isOpen ? 'faq-item open' : 'faq-item'}>
+        <button
+          type="button"
+          className="faq-q"
+          aria-expanded={isOpen}
+          aria-controls={`faq-answer-${index}`}
+          onClick={() => toggleItem(index)}
+        >
+          {item.question}
+        </button>
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              key="answer"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.28, ease: EASE_OUT }}
+              style={{ overflow: 'hidden' }}
+            >
+              <div id={`faq-answer-${index}`} className="faq-a">
+                {item.answer}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    );
+  };
+
   return (
-    <section className="section" id={FAQ_DATA.id}>
-      <div className="container faq-modern-grid">
-        <Reveal className="faq-intro">
-          <span className="eyebrow">{FAQ_DATA.eyebrow}</span>
-          <h2>{FAQ_DATA.title}</h2>
-          <p>{FAQ_DATA.description}</p>
-          <img src="/assets/faq-live-office-cleaning.webp" alt="Office cleaning operative caring for workplace floors" loading="lazy" />
+    <section className="section faq-section-ux" id={FAQ_DATA.id}>
+      <div className="container">
+        <Reveal className="faq-top-row">
+          <div className="faq-top-copy">
+            <span className="eyebrow">{FAQ_DATA.eyebrow}</span>
+            <h2>{FAQ_DATA.title}</h2>
+            <p>{FAQ_DATA.description}</p>
+          </div>
+          <div className="faq-top-media">
+            <img
+              src="/assets/faq-live-office-cleaning.webp"
+              alt="Office cleaning operative caring for workplace floors"
+              loading="lazy"
+            />
+          </div>
         </Reveal>
 
-        <Stagger className="faq-list" staggerDelay={0.06}>
-          {FAQ_DATA.items.map((item, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <StaggerItem key={item.question}>
-                <div className={isOpen ? 'faq-item open' : 'faq-item'}>
-                  <button
-                    type="button"
-                    className="faq-q"
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-answer-${index}`}
-                    onClick={() => toggleItem(index)}
-                  >
-                    {item.question}
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        key="answer"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: EASE_OUT }}
-                        style={{ overflow: 'hidden' }}
-                      >
-                        <div id={`faq-answer-${index}`} className="faq-a">{item.answer}</div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
+        <div className="faq-panes">
+          <div className="faq-pane">
+            {leftItems.map((item, idx) => renderItem(item, idx))}
+          </div>
+          <div className="faq-pane">
+            {rightItems.map((item, idx) => renderItem(item, idx + midpoint))}
+          </div>
+        </div>
       </div>
     </section>
   );

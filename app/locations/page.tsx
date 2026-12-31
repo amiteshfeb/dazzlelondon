@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import '@/styles/home.css';
 import '@/styles/pages/locations.css';
-import { Button, Footer, Header } from '@/components/common';
+import { Button, Footer, Header, HeroSocialLinks } from '@/components/common';
 import { ScrollReveal } from '@/components/common/ScrollReveal';
+import { PriceCalculator } from '@/components/home';
 import { LocationsDirectory } from '@/components/locations';
 import { LOCATIONS_CATALOG, LOCATIONS_OVERVIEW_DATA } from '@/data/locations';
 
@@ -42,7 +44,7 @@ export default function LocationsPage() {
       <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero">
-          <div className="container">
+          <div className="container hero-grid">
             <div className="page-hero-content">
               <nav className="breadcrumbs" aria-label="Breadcrumb">
                 <Link href="/">Home</Link>
@@ -71,7 +73,9 @@ export default function LocationsPage() {
                   </span>
                 ))}
               </div>
+              <HeroSocialLinks />
             </div>
+            <PriceCalculator mode="hero" />
           </div>
         </section>
 

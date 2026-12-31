@@ -1,8 +1,7 @@
-import { Button } from '@/components/common';
+import { Button, HeroSocialLinks } from '@/components/common';
 import { PriceCalculator } from '@/components/home/PriceCalculator';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { HERO_DATA } from '@/data/home';
-import { SOCIAL_LINKS } from '@/data/navigation';
 
 export function HeroSection() {
   return (
@@ -52,12 +51,7 @@ export function HeroSection() {
             </div>
           </StaggerItem>
           <StaggerItem y={10}>
-            <div className="hero-social-proof" aria-label="Dazzle social channels">
-              <span>Follow Dazzle London</span>
-              {SOCIAL_LINKS.slice(0, 4).map((social) => (
-                <a key={social.label} href={social.href}>{social.label}</a>
-              ))}
-            </div>
+            <HeroSocialLinks />
           </StaggerItem>
         </Stagger>
 

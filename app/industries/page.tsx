@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import '@/styles/home.css';
 import '@/styles/pages/industries.css';
-import { Button, Footer, Header } from '@/components/common';
+import { Button, Footer, Header, HeroSocialLinks } from '@/components/common';
 import { ScrollReveal } from '@/components/common/ScrollReveal';
+import { PriceCalculator } from '@/components/home';
 import { IndustriesDirectory } from '@/components/industries';
 import { INDUSTRIES_CATALOG, INDUSTRIES_OVERVIEW_DATA } from '@/data/industries';
 
@@ -42,7 +44,7 @@ export default function IndustriesPage() {
       <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero">
-          <div className="container">
+          <div className="container hero-grid">
             <div className="page-hero-content">
               <nav className="breadcrumbs" aria-label="Breadcrumb">
                 <Link href="/">Home</Link>
@@ -71,7 +73,9 @@ export default function IndustriesPage() {
                   </span>
                 ))}
               </div>
+              <HeroSocialLinks />
             </div>
+            <PriceCalculator mode="hero" />
           </div>
         </section>
 

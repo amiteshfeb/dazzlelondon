@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import '@/styles/pages/case-studies.css';
-import { Button, Footer, Header } from '@/components/common';
+import { Button, Footer, Header, HeroSocialLinks } from '@/components/common';
 import { ScrollReveal } from '@/components/common/ScrollReveal';
 import { CASE_STUDIES } from '@/data/case-studies';
 
@@ -59,6 +59,7 @@ export default function CaseStudiesPage() {
                   Browse Case Studies
                 </Button>
               </div>
+              <HeroSocialLinks />
             </div>
           </div>
         </section>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import '@/styles/pages/contact.css';
-import { Button, Footer, Header } from '@/components/common';
+import { Button, Footer, Header, HeroSocialLinks } from '@/components/common';
 import { ScrollReveal } from '@/components/common/ScrollReveal';
 import { ContactForm } from '@/components/contact';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion';
@@ -113,6 +113,7 @@ export default async function ContactPage({
                   <span>{CONTACT_PAGE_DATA.channels.emailDisplay}</span>
                 </a>
               </div>
+              <HeroSocialLinks />
             </div>
           </div>
         </section>

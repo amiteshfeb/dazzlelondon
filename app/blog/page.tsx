@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import '@/styles/pages/blog.css';
 import { BlogDirectory } from '@/components/blog';
-import { Button, Footer, Header } from '@/components/common';
+import { Button, Footer, Header, HeroSocialLinks } from '@/components/common';
 import { ScrollReveal } from '@/components/common/ScrollReveal';
 import {
   BLOG_CATEGORIES,
@@ -111,6 +111,7 @@ export default async function BlogPage({
                   Browse All Guides
                 </Button>
               </div>
+              <HeroSocialLinks />
             </div>
           </div>
         </section>

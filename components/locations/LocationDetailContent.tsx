@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import '@/styles/pages/location-detail.css';
-import { Button, Footer, Header } from '@/components/common';
+import { Button, Footer, Header, HeroSocialLinks } from '@/components/common';
 import { ScrollReveal } from '@/components/common/ScrollReveal';
 import { getRelatedLocations, getLocationHref, LONDON_KEY_AREA_HREFS } from '@/data/locations';
 import { getServiceBySlug } from '@/data/services';
@@ -45,6 +45,7 @@ export function LocationDetailContent({ location, parentSlug, areaSlug }: { loca
                     All Locations
                   </Button>
                 </div>
+                <HeroSocialLinks />
               </div>
 
               <div className="ld-hero-media">

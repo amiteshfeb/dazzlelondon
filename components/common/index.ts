@@ -1,6 +1,9 @@
 export { Button } from './Button';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './Button';
+export { EstimateSection } from './EstimateSection';
+export type { EstimateSectionProps } from './EstimateSection';
 export { Header } from './Header';
+export { HeroSocialLinks } from './HeroSocialLinks';
 export type { HeaderProps } from './Header';
 export { MegaMenu } from './MegaMenu';
 export type { MegaMenuProps } from './MegaMenu';

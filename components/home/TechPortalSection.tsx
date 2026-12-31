@@ -1,3 +1,4 @@
+import { TechEcosystemArt } from '@/components/home/TechEcosystemArt';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { TECH_PORTAL_DATA } from '@/data/home';
 
@@ -17,20 +18,7 @@ export function TechPortalSection() {
           <p>{TECH_PORTAL_DATA.description}</p>
         </Reveal>
         <Reveal className="tech-visual-image" y={18}>
-          <img
-            src="/assets/powered-by-technology.png"
-            alt="Powered by technology. Delivered by people."
-            style={{
-              display: 'block',
-              width: '100%',
-              maxWidth: '1040px',
-              height: 'auto',
-              margin: '0 auto 32px',
-              borderRadius: '20px',
-              border: '1px solid rgba(255, 255, 255, 0.14)',
-              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.35)',
-            }}
-          />
+          <TechEcosystemArt />
         </Reveal>
         <Stagger className="tech-features" staggerDelay={0.06}>
           {TECH_PORTAL_DATA.features.map((feat) => (

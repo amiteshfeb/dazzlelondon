@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import '@/styles/home.css';
 import '@/styles/pages/office-cleaning.css';
 import { Footer, Header } from '@/components/common';
 import { ScrollReveal } from '@/components/common/ScrollReveal';

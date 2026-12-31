@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import '@/styles/home.css';
 import '@/styles/pages/industry-detail.css';
-import { Button, Footer, Header } from '@/components/common';
+import { Button, EstimateSection, Footer, Header } from '@/components/common';
 import { ScrollReveal } from '@/components/common/ScrollReveal';
 import {
   DYNAMIC_INDUSTRY_SLUGS,
@@ -333,6 +334,12 @@ export default async function IndustryDetailPage({
             </div>
           </div>
         </section>
+
+        <EstimateSection
+          id="pricing"
+          title={`Estimate your ${industry.shortTitle.toLowerCase()} cleaning cost`}
+          subtitle="Adjust your office size, weekly cleaning visits, and optional extras for a transparent monthly estimate."
+        />
 
         <section className="section section--plum ind-section" id="industry-cta">
           <div className="container">

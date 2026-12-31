@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import '@/styles/home.css';
 import '@/styles/pages/service-detail.css';
-import { Button, Footer, Header } from '@/components/common';
+import { Button, EstimateSection, Footer, Header } from '@/components/common';
 import { ScrollReveal } from '@/components/common/ScrollReveal';
 import {
   DYNAMIC_SERVICE_SLUGS,
@@ -307,6 +308,12 @@ export default async function ServiceDetailPage({
             </div>
           </div>
         </section>
+
+        <EstimateSection
+          id="pricing"
+          title={`Estimate your ${service.shortTitle.toLowerCase()} cost`}
+          subtitle="Adjust your office size, weekly cleaning visits, and optional extras for a transparent monthly estimate."
+        />
 
         <section className="section section--plum sd-section" id="service-cta">
           <div className="container">

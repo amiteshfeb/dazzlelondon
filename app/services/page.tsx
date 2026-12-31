@@ -1,10 +1,11 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import '@/styles/home.css';
 import '@/styles/pages/services.css';
-import { Button, Footer, Header, SocialIcon } from '@/components/common';
+import { Button, EstimateSection, Footer, Header, HeroSocialLinks } from '@/components/common';
 import { ScrollReveal } from '@/components/common/ScrollReveal';
+import { PriceCalculator } from '@/components/home';
 import { ServicesDirectory } from '@/components/services';
-import { SOCIAL_LINKS } from '@/data/navigation';
 import { SERVICES_CATALOG, SERVICES_OVERVIEW_DATA } from '@/data/services';
 
 export const metadata: Metadata = {
@@ -43,7 +44,7 @@ export default function ServicesPage() {
       <Header variant="solid" ctaHref="/contactus/" />
       <main id="top">
         <section className="page-hero">
-          <div className="container">
+          <div className="container hero-grid">
             <div className="page-hero-content">
               <nav className="breadcrumbs" aria-label="Breadcrumb">
                 <Link href="/">Home</Link>
@@ -73,25 +74,9 @@ export default function ServicesPage() {
                 ))}
               </div>
 
-              <div className="sv-hero-socials">
-                <span className="sv-hero-socials-label">Follow &amp; connect:</span>
-                <nav className="sv-hero-social-list" aria-label="Dazzle London social profiles">
-                  {SOCIAL_LINKS.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sv-hero-social-link"
-                      aria-label={`Dazzle London on ${social.label}`}
-                    >
-                      <SocialIcon iconKey={social.iconKey} size={16} />
-                      <span className="sv-hero-social-text">{social.label}</span>
-                    </a>
-                  ))}
-                </nav>
-              </div>
+              <HeroSocialLinks />
             </div>
+            <PriceCalculator mode="hero" />
           </div>
         </section>
 
@@ -118,6 +103,8 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
+
+        <EstimateSection id="pricing" />
 
         <section className="section section--plum sv-section" id="services-cta">
           <div className="container">
